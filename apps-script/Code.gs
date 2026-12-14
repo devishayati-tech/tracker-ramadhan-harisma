@@ -1,5 +1,5 @@
 /**
- * Backend Tracker Ramadhan 1448 H HARISMA (v2: kode per peran)
+ * Backend Tracker Ramadhan 1448 H HARISMA (v4)
  * Terpasang di Apps Script spreadsheet LIST DONATUR. Jalankan setup() sekali setelah update,
  * lalu Deploy > Manage deployments > Edit > New version.
  *
@@ -12,10 +12,11 @@
 const SH = {
   state: ['Tracker', ['key', 'value', 'diubah', 'oleh']],
   task: ['Tugas Tambahan', ['id', 'kegiatan', 'tugas', 'selesai', 'dibuat', 'diubah', 'oleh']],
-  don: ['Donatur Tracker', ['id', 'nama', 'tim', 'jenis', 'keterangan', 'status', 'nominal', 'diubah', 'oleh']],
-  fin: ['Keuangan', ['id', 'jenis', 'kegiatan', 'uraian', 'nominal', 'tanggal', 'dicatat', 'oleh']],
+  don: ['Donatur Tracker', ['id', 'nama', 'tim', 'jenis', 'keterangan', 'status', 'nominal', 'diubah', 'oleh', 'tgl_serah', 'kontak_terakhir', 'petugas', 'catatan']],
+  fin: ['Keuangan', ['id', 'jenis', 'kegiatan', 'uraian', 'nominal', 'tanggal', 'dicatat', 'oleh', 'nota']],
   ann: ['Pengumuman', ['id', 'judul', 'tanggal', 'waktu', 'tempat', 'isi', 'dibuat', 'oleh']],
-  not: ['Notulensi', ['id', 'tanggal', 'judul', 'hadir', 'izin', 'isi', 'dibuat', 'oleh']]
+  not: ['Notulensi', ['id', 'tanggal', 'judul', 'hadir', 'izin', 'isi', 'dibuat', 'oleh', 'absensi']],
+  pan: ['Panitia', ['id', 'nama', 'dibuat', 'oleh']]
 };
 const STATUS = ['Belum dihubungi', 'Proposal diserahkan', 'Menunggu jawaban', 'Diterima', 'Ditolak'];
 const ROLES = {
@@ -39,6 +40,7 @@ const FIN_JENIS = ['anggaran', 'pengeluaran', 'pemasukan'];
 const TIM_LABELS = ['Top Man (Imarah)', 'Fikrah', 'Atha', 'Qudwah', 'Widad', 'Khidmah'];
 const TEAM_OF_LABEL = { 'Fikrah': 'fikrah', 'Atha': 'atha', 'Qudwah': 'qudwah', 'Widad': 'widad', 'Khidmah': 'khidmah' };
 const NOPE = 'Kode kamu tidak punya akses untuk ini';
+const NOTA_MIME = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
 /* ---------- setup & kode ---------- */
 
@@ -56,6 +58,12 @@ function setup() {
   const nt = sheet_(SH.not);
   nt.getRange('B2:B').setNumberFormat('@');
   if (nt.getLastRow() < 2 && typeof seedNotulensi === 'function') seedNotulensi(nt);
+  const pan = sheet_(SH.pan);
+  if (pan.getLastRow() < 2 && typeof seedPanitia === 'function') seedPanitia(pan);
+  // isi absensi rapat 13 Des bila belum ada
+  const r13 = findRow_(nt, 'r13des2026');
+  if (r13 && !String(nt.getRange(r13, 9).getValue()) && typeof absensi13Des === 'function') nt.getRange(r13, 9).setValue(JSON.stringify(absensi13Des()));
+  sheet_(SH.don).getRange('J2:K').setNumberFormat('yyyy-mm-dd');
   buatKode_();
   lihatKode();
 }
@@ -126,7 +134,7 @@ function doPost(e) {
       case 'donor': {
         const s = sheet_(SH.don), r = findRow_(s, b.id);
         if (!r) throw new Error('Donatur tidak ditemukan');
-        const row = s.getRange(r, 1, 1, 7).getValues()[0];
+        const row = s.getRange(r, 1, 1, 13).getValues()[0];
         const cur = String(row[5] || STATUS[0]);
         const st = STATUS.indexOf(b.status) >= 0 ? b.status : cur;
         if (R.lv === 'bendahara') {
@@ -137,6 +145,19 @@ function doPost(e) {
           s.getRange(r, 6).setValue(st);
           s.getRange(r, 8, 1, 2).setValues([[now, who]]);
         }
+        if (st !== cur) {
+          s.getRange(r, 11).setValue(now);
+          if (st === 'Proposal diserahkan' && !row[9]) s.getRange(r, 10).setValue(now);
+        }
+        break;
+      }
+      case 'donorNote': {
+        const s = sheet_(SH.don), r = findRow_(s, b.id);
+        if (!r) throw new Error('Donatur tidak ditemukan');
+        if (!canDonor_(role, String(s.getRange(r, 3).getValue()))) throw new Error(NOPE);
+        s.getRange(r, 12, 1, 2).setValues([[clean_(b.petugas, 80), clean_(b.catatan, 500)]]);
+        if (b.followup) s.getRange(r, 11).setValue(now);
+        s.getRange(r, 8, 1, 2).setValues([[now, who]]);
         break;
       }
       case 'addDonor': {
@@ -148,7 +169,7 @@ function doPost(e) {
         const s = sheet_(SH.don);
         const dup = rows_(s).some(r => String(r[1]).trim().toLowerCase() === nama.toLowerCase() && String(r[2]) === tim);
         if (dup) throw new Error('Donatur "' + nama + '" sudah ada di tim ' + tim);
-        s.appendRow(['d_' + newId_(), nama, tim, b.jenis === 'Perusahaan' ? 'Perusahaan' : 'Warga', clean_(b.keterangan, 150), STATUS[0], 0, now, who]);
+        s.appendRow(['d_' + newId_(), nama, tim, b.jenis === 'Perusahaan' ? 'Perusahaan' : 'Warga', clean_(b.keterangan, 150), STATUS[0], 0, now, who, '', '', clean_(b.petugas, 80), '']);
         break;
       }
       case 'delDonor': {
@@ -164,7 +185,45 @@ function doPost(e) {
         const jenis = String(b.jenis), keg = String(b.kegiatan), n = Math.round(Number(b.nominal) || 0);
         if (FIN_JENIS.indexOf(jenis) < 0 || FIN_KEG.indexOf(keg) < 0) throw new Error('Jenis atau kegiatan tidak valid');
         if (n <= 0) throw new Error('Nominal harus lebih dari 0');
-        sheet_(SH.fin).appendRow([newId_(), jenis, keg, clean_(b.uraian, 200), n, date_(b.tanggal), now, who]);
+        const nota = b.file ? saveNota_(b.file, keg + ' - ' + clean_(b.uraian, 60)) : '';
+        sheet_(SH.fin).appendRow([newId_(), jenis, keg, clean_(b.uraian, 200), n, date_(b.tanggal), now, who, nota]);
+        break;
+      }
+      case 'finNota': {
+        if (R.lv !== 'bendahara') throw new Error(NOPE);
+        const s = sheet_(SH.fin), r = findRow_(s, b.id);
+        if (!r) throw new Error('Transaksi tidak ditemukan');
+        if (!b.file) throw new Error('File nota kosong');
+        const row = s.getRange(r, 1, 1, 4).getValues()[0];
+        s.getRange(r, 9).setValue(saveNota_(b.file, row[2] + ' - ' + String(row[3]).slice(0, 60)));
+        break;
+      }
+      case 'taskMeta': {
+        const id = String(b.id || '');
+        let prog = '', m;
+        if ((m = id.match(/^t_([a-z]+)_\d+$/))) prog = m[1];
+        else {
+          const s = sheet_(SH.task), r = findRow_(s, id);
+          if (r) prog = String(s.getRange(r, 2).getValue());
+        }
+        if (!prog) throw new Error('Tugas tidak ditemukan');
+        if (!canTask_(role, prog)) throw new Error(NOPE);
+        const meta = { pj: clean_(b.pj, 60).trim(), due: date_(b.due) };
+        upsert_(sheet_(SH.state), 'p_' + id, ['p_' + id, JSON.stringify(meta), now, who]);
+        break;
+      }
+      case 'savePanitia': {
+        if (!canMeet_(role)) throw new Error(NOPE);
+        const nama = clean_(b.nama, 60).trim();
+        if (!nama) throw new Error('Nama kosong');
+        const s = sheet_(SH.pan);
+        if (rows_(s).some(r => String(r[1]).trim().toLowerCase() === nama.toLowerCase())) throw new Error('Nama "' + nama + '" sudah ada');
+        s.appendRow([newId_(), nama, now, who]);
+        break;
+      }
+      case 'delPanitia': {
+        if (!canMeet_(role)) throw new Error(NOPE);
+        delRow_(sheet_(SH.pan), b.id);
         break;
       }
       case 'delFin': {
@@ -188,7 +247,15 @@ function doPost(e) {
         if (!canMeet_(role)) throw new Error(NOPE);
         if (!clean_(b.isi, 20000).trim()) throw new Error('Isi notulensi kosong');
         const id = b.id ? clean_(b.id, 40) : newId_();
-        upsert_(sheet_(SH.not), id, [id, date_(b.tanggal), clean_(b.judul, 150), Math.max(0, Number(b.hadir) || 0), Math.max(0, Number(b.izin) || 0), clean_(b.isi, 20000), now, who]);
+        const abs = {};
+        if (b.absensi && typeof b.absensi === 'object') Object.keys(b.absensi).slice(0, 200).forEach(k => {
+          const v = String(b.absensi[k]);
+          if (['H', 'I', 'A'].indexOf(v) >= 0) abs[clean_(k, 60)] = v;
+        });
+        const vals = Object.keys(abs).map(k => abs[k]);
+        const hadir = vals.length ? vals.filter(v => v === 'H').length : Math.max(0, Number(b.hadir) || 0);
+        const izin = vals.length ? vals.filter(v => v === 'I').length : Math.max(0, Number(b.izin) || 0);
+        upsert_(sheet_(SH.not), id, [id, date_(b.tanggal), clean_(b.judul, 150), hadir, izin, clean_(b.isi, 20000), now, who, vals.length ? JSON.stringify(abs) : '']);
         break;
       }
       case 'delNot': {
@@ -246,11 +313,12 @@ function payload_(role) {
   }));
   const donors = rows_(sheet_(SH.don)).filter(r => r[0]).map(r => ({
     id: String(r[0]), nama: String(r[1]), tim: String(r[2]), jenis: String(r[3]),
-    keterangan: String(r[4] || ''), status: String(r[5] || STATUS[0]), nominal: Number(r[6]) || 0
+    keterangan: String(r[4] || ''), status: String(r[5] || STATUS[0]), nominal: Number(r[6]) || 0,
+    tgl_serah: dstr_(r[9]), kontak: dstr_(r[10]), petugas: String(r[11] || ''), catatan: String(r[12] || '')
   }));
   const keuangan = rows_(sheet_(SH.fin)).filter(r => r[0]).map(r => ({
     id: String(r[0]), jenis: String(r[1]), kegiatan: String(r[2]), uraian: String(r[3] || ''),
-    nominal: Number(r[4]) || 0, tanggal: dstr_(r[5])
+    nominal: Number(r[4]) || 0, tanggal: dstr_(r[5]), hasNota: !!r[8], nota: role ? String(r[8] || '') : ''
   }));
   const pengumuman = rows_(sheet_(SH.ann)).filter(r => r[0]).map(r => ({
     id: String(r[0]), judul: String(r[1] || ''), tanggal: dstr_(r[2]), waktu: tstr_(r[3]),
@@ -258,8 +326,9 @@ function payload_(role) {
   }));
   const notulensi = rows_(sheet_(SH.not)).filter(r => r[0]).map(r => ({
     id: String(r[0]), tanggal: dstr_(r[1]), judul: String(r[2] || ''), hadir: Number(r[3]) || 0,
-    izin: Number(r[4]) || 0, isi: String(r[5] || '')
+    izin: Number(r[4]) || 0, isi: String(r[5] || ''), absensi: parse_(r[8])
   }));
+  const panitia = rows_(sheet_(SH.pan)).filter(r => r[0]).map(r => ({ id: String(r[0]), nama: String(r[1]) }));
   // Pengunjung tanpa kode hanya menerima angka ringkasan donatur, tanpa nama/alamat
   const summary = {
     count: donors.length,
@@ -268,7 +337,7 @@ function payload_(role) {
   };
   const out = {
     ok: true, role: role ? Object.assign({ id: role }, ROLES[role]) : null,
-    state: state, tasks: tasks, keuangan: keuangan, pengumuman: pengumuman, notulensi: notulensi, summary: summary
+    state: state, tasks: tasks, keuangan: keuangan, pengumuman: pengumuman, notulensi: notulensi, panitia: panitia, summary: summary
   };
   if (role) out.donors = donors;
   return out;
@@ -328,6 +397,28 @@ function dstr_(v) {
 function tstr_(v) {
   if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'HH.mm');
   return String(v || '');
+}
+function parse_(v) {
+  try { const o = JSON.parse(String(v || '')); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+}
+function saveNota_(file, label) {
+  const mime = String(file.mime || '');
+  if (NOTA_MIME.indexOf(mime) < 0) throw new Error('Nota harus berupa foto (JPG/PNG/WEBP) atau PDF');
+  const data = String(file.data || '');
+  if (!data || data.length > 10000000) throw new Error('File nota terlalu besar (maks. sekitar 7 MB)');
+  const props = PropertiesService.getScriptProperties();
+  let folder = null;
+  const fid = props.getProperty('NOTA_FOLDER');
+  if (fid) { try { folder = DriveApp.getFolderById(fid); } catch (e) { folder = null; } }
+  if (!folder) {
+    folder = DriveApp.createFolder('Nota Tracker Ramadhan HARISMA');
+    props.setProperty('NOTA_FOLDER', folder.getId());
+  }
+  const ext = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf' }[mime];
+  const name = (Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd') + ' ' + label).replace(/[\\/:*?"<>|]/g, '-').slice(0, 120) + ext;
+  const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(data), mime, name));
+  try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+  return f.getUrl();
 }
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
