@@ -36,6 +36,7 @@ const PROG_TEAM = {
 };
 const FIN_KEG = Object.keys(PROG_TEAM).concat(['umum']);
 const FIN_JENIS = ['anggaran', 'pengeluaran', 'pemasukan'];
+const TIM_LABELS = ['Top Man (Imarah)', 'Fikrah', 'Atha', 'Qudwah', 'Widad', 'Khidmah'];
 const TEAM_OF_LABEL = { 'Fikrah': 'fikrah', 'Atha': 'atha', 'Qudwah': 'qudwah', 'Widad': 'widad', 'Khidmah': 'khidmah' };
 const NOPE = 'Kode kamu tidak punya akses untuk ini';
 
@@ -136,6 +137,26 @@ function doPost(e) {
           s.getRange(r, 6).setValue(st);
           s.getRange(r, 8, 1, 2).setValues([[now, who]]);
         }
+        break;
+      }
+      case 'addDonor': {
+        const tim = String(b.tim || '');
+        if (TIM_LABELS.indexOf(tim) < 0) throw new Error('Tim tidak valid');
+        if (!canDonor_(role, tim)) throw new Error(NOPE);
+        const nama = clean_(b.nama, 120).trim();
+        if (!nama) throw new Error('Nama donatur kosong');
+        const s = sheet_(SH.don);
+        const dup = rows_(s).some(r => String(r[1]).trim().toLowerCase() === nama.toLowerCase() && String(r[2]) === tim);
+        if (dup) throw new Error('Donatur "' + nama + '" sudah ada di tim ' + tim);
+        s.appendRow(['d_' + newId_(), nama, tim, b.jenis === 'Perusahaan' ? 'Perusahaan' : 'Warga', clean_(b.keterangan, 150), STATUS[0], 0, now, who]);
+        break;
+      }
+      case 'delDonor': {
+        if (R.lv === 'divisi') throw new Error(NOPE);
+        const s = sheet_(SH.don), r = findRow_(s, b.id);
+        if (!r) break;
+        if (String(s.getRange(r, 6).getValue()) === 'Diterima' && R.lv !== 'bendahara') throw new Error('Donatur berstatus "Diterima" hanya bisa dihapus bendahara');
+        s.deleteRow(r);
         break;
       }
       case 'addFin': {
