@@ -65,6 +65,17 @@ const API_URL='https://script.google.com/macros/s/XXXXXXXX/exec';
 3. Buka **Settings → Pages**, pilih *Source: Deploy from a branch*, branch `main`, folder `/ (root)`, lalu **Save**.
 4. Tunggu 1–2 menit. Halaman akan tersedia di `https://<username>.github.io/tracker-ramadhan-harisma/`.
 
+## Fitur tambahan (v4)
+
+- **Bagikan ke WhatsApp**: tiap pengumuman rapat punya tombol kirim ke WA dan salin teks.
+- **PJ dan tenggat tugas**: klik ✎ di samping tugas. Tugas yang lewat tenggat atau tinggal 3 hari muncul di kotak "Perlu perhatian".
+- **Nota pengeluaran**: bendahara bisa melampirkan foto/PDF nota. File disimpan di Google Drive folder "Nota Tracker Ramadhan HARISMA" (link hanya terlihat oleh pemegang kode).
+- **Cetak laporan keuangan**: tombol di bagian Keuangan, bisa disimpan sebagai PDF untuk Report DKM dan LPJ.
+- **Absensi rapat**: sekretaris klik nama panitia (hadir → izin → alpa). Jumlah hadir/izin terisi otomatis dan ada rekap kehadiran tiap anggota. Daftar panitia disimpan di sheet "Panitia".
+- **Tindak lanjut donatur**: catat petugas, catatan, dan tanggal kontak. Donatur berstatus "Proposal diserahkan"/"Menunggu jawaban" yang lebih dari 7 hari tanpa kabar ditandai "Perlu follow-up".
+
+Fitur nota memakai Google Drive, jadi Apps Script perlu izin Drive (diminta saat menjalankan `setup()`).
+
 ## Memakai halaman
 
 - Pengurus klik **Masuk panitia** di menu atas lalu memasukkan kodenya. Kode diingat di browser masing-masing; klik **Keluar** untuk menghapusnya.
