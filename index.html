@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracker Ramadhan 1448 H HARISMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Satisfy&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6e9,#0e1d14);--card:light-dark(#fffdf6,#15281c);--ink:light-dark(#1b2a20,#f1ead6);--mut:light-dark(#5d6b60,#a9b3a3);--g:light-dark(#1d4a2f,#2f6b45);--gd:#123220;--gold:#d4a537;--line:light-dark(#e6dcc3,#2a3f30);--soft:light-dark(#eef3e6,#1b3323);--red:light-dark(#b23b2e,#ef8a7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0}
+.sub{color:var(--mut);margin:6px 0 24px;max-width:70ch}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--gd);color:#f1ead6}
+nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:8px}
+nav b{font-weight:700;margin-right:10px}nav a{color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}nav a:hover{background:#ffffff1a}
+#sync{margin-left:auto;font-size:13px;opacity:.85;padding-left:12px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="w"><b>HARISMA · Ramadhan 1448 H</b><a href="#kegiatan">Kegiatan</a><a href="#rapat">Timeline rapat</a><a href="#dana">Dana &amp; donatur</a><a href="#notulen">Notulensi</a><span id="sync">Menghubungkan…</span></div></nav>
+
+<style>
+.hero{background:var(--g);color:#f6efd9;padding:48px 0 56px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;color:#fff}
+.tag{font-family:Satisfy,cursive;font-size:clamp(24px,3vw,32px);color:var(--gold);margin:6px 0 20px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
+.cd div{background:#0f2c1c;border:1px solid #d4a53755;border-radius:16px;padding:14px 8px;text-align:center}
+.cd b{display:block;font-size:clamp(30px,5.5vw,54px);font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#e8dcb6}
+.note{font-size:13px;color:#dfe8d6;margin-top:12px;max-width:60ch}
+.next{margin-top:18px;display:inline-flex;gap:10px;align-items:center;background:var(--gold);color:#1b2a20;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+.art svg{width:100%;height:auto;display:block;max-height:360px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.art{order:-1;max-width:260px;margin:0 auto}}
+</style>
+<header class="hero"><div class="w">
+ <div>
+  <h1>Menuju Ramadhan 1448 H</h1>
+  <p class="tag">Niat, Aksi, Wujudkan Amal</p>
+  <div class="cd" aria-live="off"><div><b id="cdD">–</b><span>hari</span></div><div><b id="cdH">–</b><span>jam</span></div><div><b id="cdM">–</b><span>menit</span></div><div><b id="cdS">–</b><span>detik</span></div></div>
+  <p class="note">Menuju 1 Ramadhan 1448 H, perkiraan Senin 8 Februari 2027 (hisab BMKG, KHGT Muhammadiyah, dan BRIN sepakat). Tanggal resmi menunggu sidang isbat Kemenag. Tarawih pertama diperkirakan Ahad malam, 7 Februari 2027.</p>
+  <div class="next" id="next">Agenda terdekat: –</div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 400 360">
+   <circle cx="300" cy="80" r="46" fill="#f3d27a"/><circle cx="320" cy="66" r="44" fill="#1d4a2f"/>
+   <g fill="#d4a537"><circle cx="70" cy="60" r="3"/><circle cx="210" cy="30" r="2.5"/><circle cx="370" cy="170" r="2.5"/><circle cx="40" cy="170" r="2"/><circle cx="250" cy="120" r="2"/></g>
+   <line x1="110" y1="0" x2="110" y2="70" stroke="#d4a537" stroke-width="2"/>
+   <g transform="translate(110 70)"><path d="M-14 0h28l6 10h-40z" fill="#d4a537"/><rect x="-16" y="10" width="32" height="42" rx="6" fill="#f3d27a" stroke="#d4a537" stroke-width="3"/><path d="M-6 18q6 10 0 26q12-13 0-26" fill="#e58a2b"/><path d="M-14 52h28l-6 8h-16z" fill="#d4a537"/></g>
+   <g fill="#123220">
+    <rect x="40" y="250" width="320" height="110"/>
+    <path d="M120 250q80-120 160 0z"/><rect x="196" y="118" width="8" height="24"/><circle cx="200" cy="114" r="6"/>
+    <rect x="52" y="170" width="22" height="90"/><path d="M52 170l11-26 11 26z"/>
+    <rect x="326" y="170" width="22" height="90"/><path d="M326 170l11-26 11 26z"/>
+   </g>
+   <g fill="#f3d27a"><path d="M184 360v-50q16-22 32 0v50z"/><rect x="90" y="285" width="16" height="26" rx="8"/><rect x="130" y="285" width="16" height="26" rx="8"/><rect x="254" y="285" width="16" height="26" rx="8"/><rect x="294" y="285" width="16" height="26" rx="8"/></g>
+  </svg>
+ </div>
+</div></header>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-30px;position:relative}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px #0000000d}
+.fig b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--g);line-height:1.1}
+:root[data-theme=dark] .fig b{color:#9ed3a9}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig b{color:#9ed3a9}}
+.fig span{font-size:14px;color:var(--mut)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width .5s}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="w"><div class="figs">
+ <div class="fig"><b id="fProg">–</b><span>progres keseluruhan</span><div class="bar"><i id="fProgBar"></i></div></div>
+ <div class="fig"><b id="fDana">–</b><span id="fDanaL">dana terkumpul</span><div class="bar"><i id="fDanaBar"></i></div></div>
+ <div class="fig"><b id="fDon">–</b><span>donatur sudah diserahi proposal</span><div class="bar"><i id="fDonBar"></i></div></div>
+ <div class="fig"><b id="fDead">–</b><span>hari menuju deadline proposal (10 Jan)</span></div>
+</div></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.st{border-top:5px solid var(--line);padding-top:10px}.st.done{border-color:var(--g)}.st.now{border-color:var(--gold)}
+.st b{display:block;font-size:15px}.st small{display:block;color:var(--mut);font-size:13px}.st em{font-style:normal;font-size:13px;font-weight:600;color:var(--g)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pc h3{font-size:20px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.b0{background:#f6d7d2;color:#7a2318}.b1{background:#f8e7b8;color:#5f4500}.b2{background:#dbe9d3;color:#1d4a2f}.b3{background:#1d4a2f;color:#fff}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pc li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.pc li:last-child{border:0}
+.pc input[type=checkbox]{width:22px;height:22px;accent-color:#1d4a2f;margin:1px 0 0;flex:none;cursor:pointer}
+.pc li.ok span{color:var(--mut);text-decoration:line-through}
+.pc li .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;min-width:32px;min-height:32px}
+.add{display:flex;gap:6px}.add input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:44px}
+.add button,.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.info{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 10px}
+</style>
+<section id="kegiatan"><div class="w">
+ <h2>Progres tiap kegiatan</h2>
+ <p class="sub">Centang tugas yang sudah selesai; progres dan status kartu dihitung dari checklist dan langsung terlihat oleh semua panitia. Tugas awal diambil dari notulensi rapat 13 Desember 2026.</p>
+ <div class="steps" id="evSteps"></div>
+ <div class="filters" id="teamF"></div>
+ <div class="grid" id="progs"></div>
+</div></section>
+
+<style>
+#rapat{background:var(--soft)}
+.tl{display:grid;gap:0;max-width:820px}
+.tr{display:grid;grid-template-columns:110px 28px minmax(0,1fr);gap:12px;align-items:start}
+.tr .d{font-weight:700;color:var(--g);padding-top:12px;font-size:15px}
+.tr .dot{position:relative;align-self:stretch}.tr .dot::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--line)}
+.tr .dot input{position:relative;width:24px;height:24px;margin:12px 0 0 2px;accent-color:#1d4a2f;cursor:pointer}
+.tr .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0}
+.tr.ok .c{opacity:.7}.tr.ok .c b{text-decoration:line-through}
+.tr .c small{display:block;color:var(--mut);font-size:13px}
+.tr.late .c{border-color:var(--red)}
+</style>
+<section id="rapat"><div class="w">
+ <h2>Timeline rapat dan tenggat</h2>
+ <p class="sub">Dari roadmap Ramadhan. Centang bila agenda sudah terlaksana; agenda yang lewat tanggal tetapi belum dicentang diberi garis merah.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.brow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.brow .t{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}.brow .t i{display:block;height:100%;background:var(--g)}
+.brow b{font-variant-numeric:tabular-nums;font-weight:600}
+.tot{border-top:2px solid var(--ink);margin-top:10px;padding-top:10px;display:grid;gap:4px;font-size:15px}
+.tot div{display:flex;justify-content:space-between;gap:10px}.tot .big{font-size:20px;font-weight:800;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td select,td input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:40px;width:100%}
+#dt td:nth-child(4){min-width:11.5em}#dt td:nth-child(5){min-width:8.5em}
+td input{text-align:right;font-variant-numeric:tabular-nums}
+.tp{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.tp.c{background:#f8e7b8;color:#5f4500}
+.srch{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;flex:1 1 200px}
+.st-ok{color:#1d4a2f;font-weight:600}
+.dsum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin:12px 0}
+.dsum b{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section id="dana"><div class="w">
+ <h2>Dana dan donatur</h2>
+ <p class="sub">Anggaran dari proposal (Bab III). Ubah status dan isi nominal tiap donatur; dana terkumpul menghitung donasi berstatus “Diterima” ditambah dana awal DKM. Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027.</p>
+ <div class="dgrid">
+  <div>
+   <h3 style="font-size:20px;margin-bottom:8px">Rencana anggaran per kegiatan</h3>
+   <div id="budget"></div>
+   <div class="tot" id="btot"></div>
+  </div>
+  <div>
+   <h3 style="font-size:20px;margin-bottom:8px">Daftar donatur</h3>
+   <form class="filters" id="login"><input class="srch" id="kode" type="password" placeholder="Kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button></form>
+   <p class="info" id="loginInfo">Daftar donatur dan perubahan data hanya untuk panitia. Masukkan kode panitia untuk membuka dan mengedit.</p>
+   <div class="filters" id="donF"></div>
+   <div class="filters" id="qrow"><input class="srch" id="q" type="search" placeholder="Cari nama donatur…" aria-label="Cari donatur"></div>
+   <div class="dsum" id="dsum"></div>
+   <table class="stack" id="dt"><thead><tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th></tr></thead><tbody></tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#notulen{background:var(--g);color:#f6efd9}
+#notulen h2{color:#fff}#notulen .sub{color:#dfe8d6}
+.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.ng{grid-template-columns:1fr}}
+.nc{background:#0f2c1c;border:1px solid #d4a53744;border-radius:18px;padding:18px}
+.nc h3{font-size:18px;color:var(--gold);margin-bottom:10px}
+.nc ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.att{display:flex;gap:24px;margin-bottom:10px}.att b{font-size:40px;font-weight:800;color:#fff;line-height:1;display:block}.att span{font-size:13px;color:#dfe8d6}
+details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--gold);min-height:32px}
+.bph{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:#dfe8d6}.bph b{color:#fff;font-weight:600}
+footer{padding:24px 0;font-size:13px;color:var(--mut)}
+</style>
+<section id="notulen"><div class="w">
+ <h2>Notulensi rapat terakhir</h2>
+ <p class="sub">Rapat umum Ahad, 13 Desember 2026: pemaparan konsep kegiatan, konsep funding, dan pembagian donatur.</p>
+ <div class="ng">
+  <div class="nc"><h3>Kehadiran</h3>
+   <div class="att"><div><b>26</b><span>hadir</span></div><div><b>6</b><span>izin</span></div></div>
+   <details><summary>Lihat nama</summary><p>Hadir: A Richo, A Wandi, Senia, Shakira, A Adri, A Putra, Teh Najah, Teh Hisa, A Sahril, Raffa, Andra, Syahla, Rifia, Azra, Keysha, Aaleyah, Annisa Salsabila, Teh Dhea, Samudera, Sandi, A Shidiq, Aldi, Zilal, Risky, Teh Tanti, Teh Vaniya.</p><p>Izin: Teh Lia, Deswita, Denissa, Anisa Dwi, Teh Hani, Rosya.</p></details>
+  </div>
+  <div class="nc"><h3>Catatan untuk semua tim</h3><ul>
+   <li>Segera isi list logistik dari tim Khidmah; batas pengisian akhir Januari.</li>
+   <li>Pelaporan dan pengajuan tiap tim dikonfirmasi ke sekretaris, memakai kop surat BPH (template menyusul).</li>
+   <li>Seluruh panitia diharapkan memahami program kerja tiap tim.</li>
+  </ul></div>
+  <div class="nc"><h3>Penempatan donatur</h3><ul>
+   <li>Proposal ke warga disampaikan bersamaan dengan pembagian data takjil, tetap didampingi RT.</li>
+   <li>Penyampaian ke perusahaan minimal 2 orang, jangan terlalu banyak.</li>
+   <li>Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027.</li>
+  </ul></div>
+ </div>
+ <div class="bph"><span>Ketua Pelaksana <b>Richo Hasbilah</b></span><span>Wakil Ketua <b>Wandi Raihan</b></span><span>Sekretaris <b>Denissa Ayu F., Senia</b></span><span>Bendahara <b>Shakira Keyla P.</b></span></div>
+</div></section>
+<footer><div class="w">HARISMA Masjid Al-Muslimin · Pasirluyu, Regol, Bandung · Sumber: proposal Ramadhan 1448 H, roadmap Ramadhan, notulensi 13 Des 2026, LIST DONATUR (Google Sheets). Data tersimpan di Google Sheets panitia lewat Apps Script.</footer>
+
+<script>
+{
+// ====== GANTI dengan URL Web App Apps Script (lihat README) ======
+const API_URL='https://script.google.com/macros/s/AKfycbwJUcKRNSLMaGegnwYhgRbGrZsZ-eY6Ab43QLfdnBo94VL8lMA1_S6BJduvsoyGOQnj/exec';
+// ==================================================================
+const TARGET=new Date('2027-02-08T00:00:00+07:00');
+const TEAMS=[['fikrah','Fikrah'],['atha','Atha'],['qudwah','Qudwah'],['widad','Widad'],['khidmah','Khidmah'],['bph','BPH']];
+const TN=Object.fromEntries(TEAMS);
+// [id, nama, tim, tanggal tampil, tanggal ISO (mulai), anggaran, info, [[tugas, selesai?]]]
+const P=[
+['kajian','Kajian Ramadhan','qudwah','7 Feb & 28 Feb 2027','2027-02-07',3987000,'Kajian 1: “Membasuh Debu Hati Sebelum Bulan Suci, Merawat Ibadah yang Tak Sekadar Musiman”. Kajian 2: “Senja Ramadhan Bukanlah Akhir Perjalanan, Menjaga Cahaya Ibadah di Hari-Hari Setelahnya”.',[['Tema kajian 1 ditetapkan',1],['Tema kajian 2 ditetapkan',1],['Pilih konsep: pretest–materi–posttest atau FGD 4 kelompok',0],['Pemateri disesuaikan dengan alur dan dikonfirmasi',0],['Pamflet publikasi (40 lembar), backdrop, spanduk',0]]],
+['lomba','Lomba Menyambut Ramadhan','fikrah','12–14 Feb 2027','2027-02-12',1276000,'10 cabang: Mewarnai, Kaligrafi, Da\'i, Puisi, Adzan, Tahfidz, MTQ, Fashion show, Cerdas cermat, Short movie (tema NAWA, 3–5 menit per kelas). Karaoke di puncak acara sebagai hiburan.',[['10 cabang lomba dan pembagian 3 hari',1],['Kategori kelas tiap lomba ditetapkan',1],['Informasi lomba disebar ke santri sebelum puasa',0],['Juri tiap cabang dikonfirmasi',0],['Piala (24), sertifikat (32), bingkisan (40) disiapkan',0]]],
+['kulsub','Kuliah Subuh (Kulsub)','fikrah','Selama Ramadhan','2027-02-08',485000,'Wajib kelas 4–9. Senin–Kamis dan Sabtu; Jumat libur, Ahad games. Hafalan kelas 1–4 juz 30, kelas 5–9 Surat Al-Qalam.',[['Sasaran peserta dan jadwal 5 hari per pekan',1],['Pola materi: 3 teori, 1 praktik, 1 alumni',1],['Sistem hafalan berkelompok dengan mentor',1],['Pembagian kelompok sesuai kelancaran membaca',0],['Pemateri alumni dihubungi',0],['Putuskan daily quest / side quest',0]]],
+['takjil','Takjil','atha','Selama Ramadhan','2027-02-08',900000,'Sistem tahun lalu: jadwal takjil warga per RT dan piket panitia per divisi bergantian. Piket standby pukul 15.30.',[['Konsep dan teknis pelaksanaan',1],['Tanggal penyerahan data ke RT, finalisasi, dan pembagian jadwal',1],['Cetak data warga dan surat pengantar takjil',0],['Data warga dibagikan ke RT untuk persetujuan',0],['Perbaiki jadwal warga yang tidak sesuai',0],['Jadwal takjil dibagikan ke warga',0],['Absensi harian Google Sheets disiapkan',0],['Jadwal piket panitia per divisi',0]]],
+['berbagi','Ramadhan Berbagi','atha','7 Mar 2027','2027-03-07',23655000,'Santunan 30 anak yatim dan paket sembako untuk 200 kaum dhuafa.',[['Konsep kegiatan disusun',0],['Data 30 anak yatim',0],['Data 200 penerima dhuafa',0],['Pengadaan paket dan goodie bag',0]]],
+['tarawih','Tarawih','qudwah','Selama Ramadhan','2027-02-07',0,'Ustadz/imam sama seperti tahun lalu. Petugas doa, kamilin, dan penghitung dari Harisma dan volunteer.',[['Imam/ustadz ditetapkan',1],['Sumber petugas doa, kamilin, penghitung',1],['Jadwal petugas harian',0],['Kelas 9 sebagai cadangan 10 hari terakhir',0]]],
+['mabit','MABIT','widad','20–21 Feb 2027','2027-02-20',4306000,'Sasaran kelas 6–9. HTM peserta Rp25.000, panitia Rp20.000. Bedah short movie 15–20 menit, materi dan diskusi 30–40 menit.',[['Finalisasi rundown',1],['Rangkaian kegiatan disepakati tim',1],['Tanggal sounding, pendaftaran, pembagian kelompok, TM',1],['Sosialisasi dan pendaftaran peserta',0],['Surat untuk peserta diajukan ke sekre',0],['Konsep keseluruhan final',0]]],
+['bukber','Buka Bersama & Kajian','widad','28 Feb 2027','2027-02-28',12500000,'Buka bersama jamaah Masjid Al-Muslimin (500 porsi), dirancang bersama tim Qudwah.',[['Konsep bersama tim Qudwah',0],['Rundown',0],['Vendor makanan 500 porsi',0]]],
+['kreatif','Kreatif','khidmah','Sepanjang program','2026-12-01',254000,'Kelola Instagram dan TikTok, konten edukasi Islami, dan dokumentasi seluruh kegiatan.',[['Jobdesk tiap anggota',1],['Pengelolaan Instagram berjalan',1],['Konten edukasi Islami diproduksi',0],['Talent dari panitia untuk konten',0],['Dokumentasi tiap kegiatan',0]]],
+['logistik','Logistik','khidmah','Deadline akhir Jan 2027','2027-01-31',0,'Spreadsheet kebutuhan logistik diisi oleh tiap tim.',[['Pembagian tugas penyediaan logistik',1],['Link spreadsheet kebutuhan dibagikan',1],['Fikrah mengisi list logistik',0],['Atha mengisi list logistik',0],['Qudwah mengisi list logistik',0],['Widad mengisi list logistik',0]]],
+['tarling','Takbir Keliling','bph','9 Mar 2027 (jika sesuai)','2027-03-09',0,'Pelaksanaan menyesuaikan penetapan 1 Syawal.',[['Kepastian pelaksanaan',0],['Rute dan perizinan',0]]]
+];
+const EV=[['Kajian','7 Feb','2027-02-07'],['Lomba','12–14 Feb','2027-02-12'],['MABIT','20–21 Feb','2027-02-20'],['Bukber & Kajian','28 Feb','2027-02-28'],['Berbagi','7 Mar','2027-03-07'],['Tarling','9 Mar','2027-03-09'],['Idul Fitri','9/10 Mar','2027-03-09']];
+const MT=[['m1','2026-11-21','Rancangan RAB tiap tim','Pukul 12.00'],['m2','2026-11-27','Pengkajian dan penyusunan RAB',''],['m3','2026-12-06','Finalisasi proposal',''],['m4','2026-12-07','Pencetakan proposal',''],['m5','2026-12-13','Rapat umum','Pemaparan konsep kegiatan dan funding, pembagian donatur'],['m6','2026-12-27','Rapat umum','Follow up progress'],['m7','2027-01-10','Deadline pengajuan proposal ke donatur','Semua tim'],['m8','2027-01-24','Rapat umum','Follow up progress'],['m9','2027-01-31','Report DKM (TOPMAN)',''],['m10','2027-01-31','Deadline list logistik tiap tim','Dari tim Khidmah']];
+const ST=['Belum dihubungi','Proposal diserahkan','Menunggu jawaban','Diterima','Ditolak'];
+const DANA_AWAL=5000000,TOTAL=P.reduce((s,p)=>s+p[5],0);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const rpS=n=>n>=1e6?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':rp(n);
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const dleft=s=>Math.round((day(s)-today())/864e5);
+const fmtD=s=>day(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+
+let S={},TASKS=[],DONORS=[],SUM=null,AUTH=false,team='all',dteam='all',pend=false,busy=0;
+let KEY='';try{KEY=localStorage.getItem('harisma_kode')||''}catch(e){}
+const val=(id,def)=>S[id]!==undefined?S[id]:def;
+const canWrite=()=>AUTH&&!!API_URL;
+function setSync(t){$('sync').textContent=t}
+
+/* ---- koneksi Apps Script ---- */
+function apply(j){S=j.state||{};TASKS=(j.tasks||[]).sort((a,b)=>(a.at||0)-(b.at||0));AUTH=!!j.auth;DONORS=j.donors||[];SUM=j.summary||null;
+ if(KEY&&!AUTH){try{localStorage.removeItem('harisma_kode')}catch(e){}$('loginInfo').textContent='Kode panitia salah. Coba lagi.';KEY=''}
+ renderAuth();renderDonF();renderAll()}
+async function load(){if(!API_URL||busy)return;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(KEY));const j=await r.json();if(busy)return;apply(j);setSync(AUTH?'Tersinkron · mode panitia':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
+async function api(body){if(!canWrite())return;busy++;setSync('Menyimpan…');
+ try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key:KEY})});const j=await r.json();busy--;if(!j.ok)throw new Error(j.error||'Gagal');if(!busy)apply(j);setSync('Tersimpan')}
+ catch(e){busy=Math.max(0,busy-1);setSync('Gagal menyimpan: '+e.message);load()}}
+function save(k,v){S[k]=v;renderAll();api({action:'set',k,v})}
+
+/* countdown */
+function tick(){let ms=TARGET-Date.now();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('cdD').textContent=d;$('cdH').textContent=String(h).padStart(2,'0');$('cdM').textContent=String(m).padStart(2,'0');$('cdS').textContent=String(s).padStart(2,'0')}
+tick();setInterval(tick,1000);
+
+function progOf(p){const items=p[7].map((t,i)=>({id:'t_'+p[0]+'_'+i,t:t[0],d:!!val('t_'+p[0]+'_'+i,!!t[1]),c:0})).concat(TASKS.filter(t=>t.p===p[0]).map(t=>({id:t.id,t:t.t,d:!!t.done,c:1})));const done=items.filter(i=>i.d).length;return{items,pct:items.length?Math.round(done/items.length*100):0,done}}
+function badge(p){return p===0?['b0','Belum dikonsep']:p<50?['b1','Perancangan']:p<100?['b2','Persiapan']:['b3','Siap']}
+
+function renderSteps(){$('evSteps').innerHTML=EV.map(([n,d,iso])=>{const L=dleft(iso);const cls=L<0?'done':L<=14?'now':'';return`<div class="st ${cls}"><b>${n}</b><small>${d}</small><em>${L<0?'Selesai':L===0?'Hari ini':L+' hari lagi'}</em></div>`}).join('')}
+function renderFilters(){$('teamF').innerHTML=[['all','Semua tim'],...TEAMS].map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${team===k}">${n}</button>`).join('')}
+function renderProgs(){
+ const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#progs')&&ae.tagName==='INPUT'&&ae.type==='text'){pend=true;return}
+ const w=canWrite();
+ $('progs').innerHTML=P.filter(p=>team==='all'||p[2]===team).map(p=>{const g=progOf(p),[bc,bl]=badge(g.pct);
+ return`<article class="pc"><div class="meta"><span class="badge ${bc}">${bl}</span><span>Tim ${TN[p[2]]}</span><span>${p[3]}</span>${p[5]?`<span>Anggaran ${rp(p[5])}</span>`:''}</div>
+ <h3>${p[1]}</h3><div><div class="meta" style="justify-content:space-between"><span>${g.done}/${g.items.length} tugas</span><b style="color:var(--ink)">${g.pct}%</b></div><div class="bar"><i style="width:${g.pct}%"></i></div></div>
+ <p class="info">${esc(p[6])}</p>
+ <ul>${g.items.map(i=>`<li class="${i.d?'ok':''}"><input type="checkbox" data-k="${esc(i.id)}" data-c="${i.c}" ${i.d?'checked':''} ${w?'':'disabled'} aria-label="${esc(i.t)}"><span>${esc(i.t)}</span>${i.c&&w?`<button class="x" data-del="${esc(i.id)}" aria-label="Hapus tugas">✕</button>`:''}</li>`).join('')}</ul>
+ ${w?`<form class="add" data-p="${p[0]}"><input type="text" placeholder="Tambah tugas…" aria-label="Tambah tugas ${p[1]}" maxlength="120"><button>Tambah</button></form>`:''}</article>`}).join('')}
+
+function renderTL(){const w=canWrite();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{const ok=!!val(id,dleft(iso)<0);const late=!ok&&dleft(iso)<0;const L=dleft(iso);
+ return`<div class="tr ${ok?'ok':''} ${late?'late':''}"><div class="d">${fmtD(iso)}</div><div class="dot"><input type="checkbox" data-m="${id}" ${ok?'checked':''} ${w?'':'disabled'} aria-label="${esc(t)} selesai"></div><div class="c"><b>${t}</b><small>${s?s+' · ':''}${L<0?(ok?'Terlaksana':'Lewat tanggal'):L===0?'Hari ini':L+' hari lagi'}</small></div></div>`}).join('')}
+
+function summary(){if(AUTH){const got=DONORS.reduce((s,d)=>d.status==='Diterima'?s+(+d.nominal||0):s,0);return{count:DONORS.length,reached:DONORS.filter(d=>d.status&&d.status!=='Belum dihubungi').length,received:got}}return SUM||{count:0,reached:0,received:0}}
+function renderBudget(){
+ const sm=summary(),got=sm.received;
+ const max=Math.max(...P.map(p=>p[5]));
+ $('budget').innerHTML=P.filter(p=>p[5]).sort((a,b)=>b[5]-a[5]).map(p=>`<div class="brow"><span>${p[1]}</span><div class="t"><i style="width:${p[5]/max*100}%"></i></div><b>${rpS(p[5])}</b></div>`).join('');
+ const need=TOTAL-DANA_AWAL;
+ $('btot').innerHTML=`<div><span>Total anggaran</span><b>${rp(TOTAL)}</b></div><div><span>Dana awal DKM Al-Muslimin</span><b>${rp(DANA_AWAL)}</b></div><div><span>Kebutuhan dari donatur</span><b>${rp(need)}</b></div><div><span>Donasi diterima</span><b>${rp(got)}</b></div><div class="big"><span>Sisa kebutuhan</span><span>${rp(Math.max(0,need-got))}</span></div>`;
+ const tot=DANA_AWAL+got;$('fDana').textContent=rpS(tot);$('fDanaL').textContent='terkumpul dari '+rpS(TOTAL)+' (termasuk dana awal DKM)';$('fDanaBar').style.width=Math.min(100,tot/TOTAL*100)+'%';
+ $('fDon').textContent=sm.count?sm.reached+'/'+sm.count:'–';$('fDonBar').style.width=sm.count?sm.reached/sm.count*100+'%':'0';
+}
+function renderAuth(){const on=AUTH;for(const id of['donF','qrow','dsum','dt'])$(id).style.display=on?'':'none';
+ $('login').style.display=on?'none':'';$('loginInfo').style.display=on?'none':'';
+ if(!API_URL){$('login').style.display='none';$('loginInfo').style.display='';$('loginInfo').textContent='API_URL belum diisi. Ikuti README untuk menghubungkan Google Sheets.'}}
+function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')+(AUTH?'<button class="chip" id="logout">Keluar</button>':'')}
+function renderDonors(){
+ if(!AUTH)return;
+ const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#dt tbody')){pend=true;return}
+ const q=$('q').value.trim().toLowerCase();
+ const rows=DONORS.filter(d=>(dteam==='all'||d.tim===dteam)&&(!q||String(d.nama).toLowerCase().includes(q)));
+ $('dt').tBodies[0].innerHTML=rows.map(d=>{const st=d.status||ST[0],nom=+d.nominal||0,c=d.jenis==='Perusahaan';return`<tr><td><b>${esc(d.nama)}</b> <span class="tp ${c?'c':'w'}">${esc(d.jenis)}</span></td><td>${esc(d.tim)}</td><td>${esc(c?'':d.keterangan||'')}</td><td><select data-ds="${esc(d.id)}" aria-label="Status ${esc(d.nama)}">${ST.map(l=>`<option ${st===l?'selected':''}>${l}</option>`).join('')}</select></td><td><input inputmode="numeric" data-dn="${esc(d.id)}" value="${nom?nom.toLocaleString('id-ID'):''}" placeholder="0" aria-label="Nominal ${esc(d.nama)}"></td></tr>`}).join('')||'<tr><td colspan="5">Tidak ada donatur yang cocok.</td></tr>';
+ const cnt=l=>DONORS.filter(d=>(d.status||ST[0])===l).length;
+ const pledged=DONORS.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak').reduce((s,d)=>s+(+d.nominal||0),0);
+ $('dsum').innerHTML=`<span><b>${DONORS.length}</b> donatur (${DONORS.filter(d=>d.jenis==='Perusahaan').length} perusahaan, ${DONORS.filter(d=>d.jenis!=='Perusahaan').length} warga)</span><span><b>${cnt(ST[0])}</b> belum dihubungi</span><span><b>${cnt('Diterima')}</b> diterima</span>${pledged?`<span>Komitmen belum diterima: <b>${rp(pledged)}</b></span>`:''}`;
+}
+function renderTop(){
+ const ps=P.map(p=>progOf(p).pct);const avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);$('fProg').textContent=avg+'%';$('fProgBar').style.width=avg+'%';
+ const L=dleft('2027-01-10');$('fDead').textContent=L>=0?L:'Lewat';
+ const up=[...MT.map(m=>[m[1],m[2]]),...EV.map(e=>[e[2],e[0]])].filter(x=>dleft(x[0])>=0).sort((a,b)=>day(a[0])-day(b[0]))[0];
+ $('next').textContent=up?`Agenda terdekat: ${up[1]} · ${fmtD(up[0])} (${dleft(up[0])===0?'hari ini':dleft(up[0])+' hari lagi'})`:'Selamat Idul Fitri';
+}
+function renderAll(){renderSteps();renderProgs();renderTL();renderBudget();renderDonors();renderTop()}
+renderFilters();renderAuth();renderDonF();renderAll();
+
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!document.activeElement?.closest?.('#dt tbody,#progs')){pend=false;renderAll()}},0));
+$('teamF').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;team=b.dataset.t;renderFilters();renderProgs()});
+$('donF').addEventListener('click',e=>{if(e.target.id==='logout'){KEY='';AUTH=false;try{localStorage.removeItem('harisma_kode')}catch(_){}$('loginInfo').textContent='Daftar donatur dan perubahan data hanya untuk panitia. Masukkan kode panitia untuk membuka dan mengedit.';renderAuth();renderDonF();renderAll();load();return}
+ const b=e.target.closest('[data-dt]');if(!b)return;dteam=b.dataset.dt;renderDonF();renderDonors()});
+$('login').addEventListener('submit',e=>{e.preventDefault();KEY=$('kode').value.trim();if(!KEY)return;try{localStorage.setItem('harisma_kode',KEY)}catch(_){}$('kode').value='';$('loginInfo').textContent='Memeriksa kode…';load()});
+$('q').addEventListener('input',renderDonors);
+$('progs').addEventListener('change',e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;
+ if(c.dataset.c==='1'){const t=TASKS.find(x=>x.id===c.dataset.k);if(!t)return;t.done=c.checked;renderAll();api({action:'task',id:t.id,done:t.done})}
+ else save(c.dataset.k,c.checked)});
+$('progs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;TASKS=TASKS.filter(t=>t.id!==id);renderAll();api({action:'delTask',id})});
+$('progs').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form');const inp=f.querySelector('input');const t=inp.value.trim();if(!t)return;
+ const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);TASKS.push({id,p:f.dataset.p,t,done:false,at:Date.now()});inp.value='';inp.blur();pend=false;renderAll();
+ api({action:'addTask',id,p:f.dataset.p,t})});
+$('tl').addEventListener('change',e=>{const c=e.target.closest('[data-m]');if(c)save(c.dataset.m,c.checked)});
+$('dt').addEventListener('change',e=>{const s=e.target.closest('[data-ds]');const n=e.target.closest('[data-dn]');if(!s&&!n)return;
+ const id=(s||n).dataset.ds||(s||n).dataset.dn;const d=DONORS.find(x=>x.id===id);if(!d)return;
+ if(s)d.status=s.value;else{d.nominal=Number(n.value.replace(/\D/g,''))||0;n.blur();pend=false}
+ renderAll();api({action:'donor',id,status:d.status||ST[0],nominal:+d.nominal||0})});
+
+if(API_URL){setSync('Memuat…');load();setInterval(()=>{if(!document.hidden)load()},30000)}else setSync('Belum terhubung ke Google Sheets');
+}
+</script>
+</body>
+</html>
