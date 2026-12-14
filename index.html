@@ -7,16 +7,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Satisfy&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf6e9,#0e1d14);--card:light-dark(#fffdf6,#15281c);--ink:light-dark(#1b2a20,#f1ead6);--mut:light-dark(#5d6b60,#a9b3a3);--g:light-dark(#1d4a2f,#2f6b45);--gd:#123220;--gold:#d4a537;--line:light-dark(#e6dcc3,#2a3f30);--soft:light-dark(#eef3e6,#1b3323);--red:light-dark(#b23b2e,#ef8a7c)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6e9,#0e1d14);--card:light-dark(#fffdf6,#15281c);--ink:light-dark(#1b2a20,#f1ead6);--mut:light-dark(#5d6b60,#a9b3a3);--g:light-dark(#1d4a2f,#2f6b45);--gd:#123220;--gold:#d4a537;--line:light-dark(#e6dcc3,#2a3f30);--soft:light-dark(#eef3e6,#1b3323);--red:light-dark(#b23b2e,#ef8a7c);--hi:light-dark(#1d4a2f,#9ed3a9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:700}h3{font-size:20px}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0}
 .sub{color:var(--mut);margin:6px 0 24px;max-width:70ch}
-button,select,input{font:inherit;font-size:16px;color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}[hidden]{display:none!important}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:var(--mut)}
+.lnk{border:0;background:none;color:var(--hi);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px;font-size:14px}.lnk.red{color:var(--red)}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}.btn:disabled{opacity:.6;cursor:wait}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.frm .full{grid-column:1/-1}
+.frm label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+.frm input,.frm select,.frm textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px;color:var(--ink);width:100%}
+.frm textarea{min-height:120px;resize:vertical}
+@media(max-width:600px){.frm{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:20px}
+.box>summary{cursor:pointer;font-weight:600;color:var(--hi);min-height:28px}
+.lock{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 12px;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,11 +36,18 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--gd);color:#f1ead6}
 nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:8px}
-nav b,nav a,#sync{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}nav a:hover{background:#ffffff1a}
+nav b,nav a,#sync,#who{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}nav a:hover{background:#ffffff1a}
 #sync{margin-left:auto;font-size:13px;opacity:.85;padding-left:12px}
+#who{display:flex;gap:6px;align-items:center}#who .lnk{color:var(--gold)}
+.rb{background:var(--gold);color:#1b2a20;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+#loginPanel{background:var(--gd);color:#f1ead6;border-top:1px solid #ffffff22}
+#loginPanel .w{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#loginPanel input{border:1px solid #ffffff44;background:#0b2416;color:#fff;border-radius:10px;padding:9px 12px;min-height:44px;flex:1 1 220px}
+#loginPanel p{margin:0;font-size:13px;flex-basis:100%;color:#dfe8d6}
 @media(max-width:900px){nav{position:static}}
 </style>
-<nav><div class="w"><b>HARISMA · Ramadhan 1448 H</b><a href="#kegiatan">Kegiatan</a><a href="#rapat">Timeline rapat</a><a href="#dana">Dana &amp; donatur</a><a href="#notulen">Notulensi</a><span id="sync">Menghubungkan…</span></div></nav>
+<nav><div class="w"><b>HARISMA · Ramadhan 1448 H</b><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
+<div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Tiap pengurus punya kode sendiri. Tanpa kode, halaman tetap bisa dilihat kecuali daftar donatur.</p></form></div>
 
 <style>
 .hero{background:var(--g);color:#f6efd9;padding:48px 0 56px;position:relative;overflow:hidden}
@@ -73,30 +91,52 @@ nav b,nav a,#sync{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:
 <style>
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-30px;position:relative}
 .fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px #0000000d}
-.fig b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--g);line-height:1.1}
-:root[data-theme=dark] .fig b{color:#9ed3a9}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig b{color:#9ed3a9}}
+.fig b{display:block;font-size:clamp(24px,3.2vw,34px);font-weight:800;color:var(--hi);line-height:1.1}
 .fig span{font-size:14px;color:var(--mut)}
 .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width .5s}
 @media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w"><div class="figs">
- <div class="fig"><b id="fProg">–</b><span>progres keseluruhan</span><div class="bar"><i id="fProgBar"></i></div></div>
- <div class="fig"><b id="fDana">–</b><span id="fDanaL">dana terkumpul</span><div class="bar"><i id="fDanaBar"></i></div></div>
- <div class="fig"><b id="fDon">–</b><span>donatur sudah diserahi proposal</span><div class="bar"><i id="fDonBar"></i></div></div>
- <div class="fig"><b id="fDead">–</b><span>hari menuju deadline proposal (10 Jan)</span></div>
+ <div class="fig"><b id="fProg">–</b><span>progres keseluruhan kegiatan</span><div class="bar"><i id="fProgBar"></i></div></div>
+ <div class="fig"><b id="fDana">–</b><span id="fDanaL">dana masuk</span><div class="bar"><i id="fDanaBar"></i></div></div>
+ <div class="fig"><b id="fReal">–</b><span id="fRealL">realisasi belanja</span><div class="bar"><i id="fRealBar"></i></div></div>
+ <div class="fig"><b id="fDon">–</b><span>donatur sudah dihubungi</span><div class="bar"><i id="fDonBar"></i></div></div>
 </div></div>
 
 <style>
+#annList{display:grid;gap:12px}
+.ann{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:16px}
+.annD{background:var(--g);color:#fff;border-radius:12px;text-align:center;padding:8px 4px;align-self:start}.annD b{display:block;font-size:28px;line-height:1}.annD span{font-size:13px}
+.ann h3{font-size:19px}.ann .meta{color:var(--mut);font-size:14px;margin:4px 0 0}.ann .pre{margin:8px 0 0;font-size:15px}
+.acts{display:flex;gap:6px;margin-top:6px}
+.past{margin-top:6px}.past summary{cursor:pointer;color:var(--mut);font-weight:600;min-height:32px}.past .ann{opacity:.8;margin-top:10px;border-left-color:var(--line)}
+</style>
+<section id="pengumuman"><div class="w">
+ <h2>Pengumuman rapat</h2>
+ <p class="sub">Jadwal rapat terdekat dari sekretaris. Rapat yang sudah lewat tersimpan di bawah.</p>
+ <details class="box" id="annBox" hidden><summary>Buat atau ubah pengumuman</summary>
+  <form class="frm" id="annF"><input type="hidden" id="annId">
+   <label class="full">Judul<input id="annJudul" required maxlength="150" placeholder="Rapat Umum: follow up progress"></label>
+   <label>Tanggal<input id="annTgl" type="date" required></label>
+   <label>Waktu<input id="annWaktu" maxlength="60" placeholder="19.30 WIB / ba'da Isya"></label>
+   <label class="full">Tempat<input id="annTempat" maxlength="120" placeholder="Masjid Al-Muslimin"></label>
+   <label class="full">Isi / agenda<textarea id="annIsi" maxlength="3000"></textarea></label>
+   <div class="full"><button class="btn" id="annBtn">Simpan pengumuman</button> <button type="button" class="lnk" id="annReset">Kosongkan</button></div>
+  </form></details>
+ <div id="annList"></div>
+</div></section>
+
+<style>
+#kegiatan{background:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:28px}
 .st{border-top:5px solid var(--line);padding-top:10px}.st.done{border-color:var(--g)}.st.now{border-color:var(--gold)}
-.st b{display:block;font-size:15px}.st small{display:block;color:var(--mut);font-size:13px}.st em{font-style:normal;font-size:13px;font-weight:600;color:var(--g)}
+.st b{display:block;font-size:15px}.st small{display:block;color:var(--mut);font-size:13px}.st em{font-style:normal;font-size:13px;font-weight:600;color:var(--hi)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.pc h3{font-size:20px;font-weight:700}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut)}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
 .b0{background:#f6d7d2;color:#7a2318}.b1{background:#f8e7b8;color:#5f4500}.b2{background:#dbe9d3;color:#1d4a2f}.b3{background:#1d4a2f;color:#fff}
@@ -104,25 +144,87 @@ nav b,nav a,#sync{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:
 .pc li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .pc li:last-child{border:0}
 .pc input[type=checkbox]{width:22px;height:22px;accent-color:#1d4a2f;margin:1px 0 0;flex:none;cursor:pointer}
+.pc input[type=checkbox]:disabled{cursor:default}
 .pc li.ok span{color:var(--mut);text-decoration:line-through}
-.pc li .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;min-width:32px;min-height:32px}
+.pc li .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;min-width:36px;min-height:32px;flex:none}.pc li .x:hover{color:var(--red)}
 .add{display:flex;gap:6px}.add input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:44px}
-.add button,.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
-.info{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 10px}
+.add button{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.info{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 10px;margin:0}
 </style>
 <section id="kegiatan"><div class="w">
  <h2>Progres tiap kegiatan</h2>
- <p class="sub">Centang tugas yang sudah selesai; progres dan status kartu dihitung dari checklist dan langsung terlihat oleh semua panitia. Tugas awal diambil dari notulensi rapat 13 Desember 2026.</p>
+ <p class="sub">Progres dihitung dari checklist. Ketua divisi mengubah tugas timnya; ketua, wakil, dan sekretaris bisa mengubah semua tugas.</p>
  <div class="steps" id="evSteps"></div>
  <div class="filters" id="teamF"></div>
  <div class="grid" id="progs"></div>
 </div></section>
 
 <style>
-#rapat{background:var(--soft)}
-.tl{display:grid;gap:0;max-width:820px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+.frow{padding:10px 0;border-bottom:1px solid var(--line)}
+.fh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}.fh span{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.ft{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 4px}.ft i{display:block;height:100%;background:var(--g);border-radius:99px}.ft i.over{background:var(--red)}
+.frow small{color:var(--mut);font-size:13px}.frow small.over{color:var(--red);font-weight:600}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;font-size:15px}
+.tot div{display:flex;justify-content:space-between;gap:10px}.tot b{font-variant-numeric:tabular-nums}
+.tot .big{font-size:20px;font-weight:800;color:var(--hi);border-top:2px solid var(--ink);padding-top:10px;margin-top:4px}
+.tot .neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jn{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft)}
+.jn.pengeluaran{background:#f6d7d2;color:#7a2318}.jn.pemasukan{background:#dbe9d3;color:#1d4a2f}.jn.anggaran{background:#f8e7b8;color:#5f4500}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section id="keuangan"><div class="w">
+ <h2>Anggaran dan realisasi</h2>
+ <p class="sub">Anggaran awal dari RAB proposal, ditambah tambahan anggaran yang dicatat bendahara. Realisasi diisi bendahara dari setiap pengeluaran.</p>
+ <details class="box" id="finBox" hidden><summary>Catat transaksi (bendahara)</summary>
+  <form class="frm" id="finF">
+   <label>Jenis<select id="finJenis"><option value="pengeluaran">Pengeluaran (realisasi)</option><option value="anggaran">Tambahan anggaran</option><option value="pemasukan">Pemasukan lain (HTM, infaq, dll.)</option></select></label>
+   <label>Kegiatan<select id="finKeg"></select></label>
+   <label class="full">Uraian<input id="finUraian" maxlength="200" required placeholder="Beli piala 24 buah"></label>
+   <label>Nominal (Rp)<input id="finNominal" inputmode="numeric" required placeholder="240.000"></label>
+   <label>Tanggal<input id="finTgl" type="date" required></label>
+   <div class="full"><button class="btn" id="finBtn">Simpan transaksi</button></div>
+  </form></details>
+ <div class="fgrid">
+  <div id="finRows"></div>
+  <div class="tot" id="finTot"></div>
+ </div>
+ <h3 style="margin:32px 0 8px">Riwayat transaksi</h3>
+ <table class="stack" id="finTbl"><thead></thead><tbody></tbody></table>
+</div></section>
+
+<style>
+#donatur{background:var(--soft)}
+td select,td input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:40px;width:100%;color:var(--ink)}
+td input{text-align:right;font-variant-numeric:tabular-nums}
+td select:disabled,td input:disabled{opacity:.65}
+#dt td:nth-child(4){min-width:11.5em}#dt td:nth-child(5){min-width:8.5em}
+.tp{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card)}.tp.c{background:#f8e7b8;color:#5f4500}
+.srch{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;flex:1 1 200px}
+.dsum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin:12px 0}.dsum b{color:var(--ink)}
+</style>
+<section id="donatur"><div class="w">
+ <h2>Donatur</h2>
+ <p class="sub">Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027. Status kontak diubah oleh pengurus; status “Diterima” dan nominal hanya oleh bendahara.</p>
+ <p class="lock" id="donLocked">Daftar donatur hanya untuk pengurus. Masuk dengan kode panitia untuk membukanya.</p>
+ <div id="donWrap" hidden>
+  <div class="filters" id="donF"></div>
+  <div class="filters"><input class="srch" id="q" type="search" placeholder="Cari nama donatur…" aria-label="Cari donatur"></div>
+  <div class="dsum" id="dsum"></div>
+  <table class="stack" id="dt"><thead><tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th></tr></thead><tbody></tbody></table>
+ </div>
+</div></section>
+
+<style>
+.tl{display:grid;max-width:820px}
 .tr{display:grid;grid-template-columns:110px 28px minmax(0,1fr);gap:12px;align-items:start}
-.tr .d{font-weight:700;color:var(--g);padding-top:12px;font-size:15px}
+.tr .d{font-weight:700;color:var(--hi);padding-top:12px;font-size:15px}
 .tr .dot{position:relative;align-self:stretch}.tr .dot::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--line)}
 .tr .dot input{position:relative;width:24px;height:24px;margin:12px 0 0 2px;accent-color:#1d4a2f;cursor:pointer}
 .tr .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0}
@@ -132,95 +234,62 @@ nav b,nav a,#sync{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:
 </style>
 <section id="rapat"><div class="w">
  <h2>Timeline rapat dan tenggat</h2>
- <p class="sub">Dari roadmap Ramadhan. Centang bila agenda sudah terlaksana; agenda yang lewat tanggal tetapi belum dicentang diberi garis merah.</p>
+ <p class="sub">Dari roadmap Ramadhan. Dicentang oleh ketua, wakil, atau sekretaris setelah terlaksana; yang lewat tanggal tapi belum dicentang diberi garis merah.</p>
  <div class="tl" id="tl"></div>
-</div></section>
-
-<style>
-.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}
-@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
-.brow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
-.brow .t{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}.brow .t i{display:block;height:100%;background:var(--g)}
-.brow b{font-variant-numeric:tabular-nums;font-weight:600}
-.tot{border-top:2px solid var(--ink);margin-top:10px;padding-top:10px;display:grid;gap:4px;font-size:15px}
-.tot div{display:flex;justify-content:space-between;gap:10px}.tot .big{font-size:20px;font-weight:800;color:var(--g)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--line)}
-td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
-td select,td input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:40px;width:100%}
-#dt td:nth-child(4){min-width:11.5em}#dt td:nth-child(5){min-width:8.5em}
-td input{text-align:right;font-variant-numeric:tabular-nums}
-.tp{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft)}
-.tp.c{background:#f8e7b8;color:#5f4500}
-.srch{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;flex:1 1 200px}
-.st-ok{color:#1d4a2f;font-weight:600}
-.dsum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin:12px 0}
-.dsum b{color:var(--ink)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<section id="dana"><div class="w">
- <h2>Dana dan donatur</h2>
- <p class="sub">Anggaran dari proposal (Bab III). Ubah status dan isi nominal tiap donatur; dana terkumpul menghitung donasi berstatus “Diterima” ditambah dana awal DKM. Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027.</p>
- <div class="dgrid">
-  <div>
-   <h3 style="font-size:20px;margin-bottom:8px">Rencana anggaran per kegiatan</h3>
-   <div id="budget"></div>
-   <div class="tot" id="btot"></div>
-  </div>
-  <div>
-   <h3 style="font-size:20px;margin-bottom:8px">Daftar donatur</h3>
-   <form class="filters" id="login"><input class="srch" id="kode" type="password" placeholder="Kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button></form>
-   <p class="info" id="loginInfo">Daftar donatur dan perubahan data hanya untuk panitia. Masukkan kode panitia untuk membuka dan mengedit.</p>
-   <div class="filters" id="donF"></div>
-   <div class="filters" id="qrow"><input class="srch" id="q" type="search" placeholder="Cari nama donatur…" aria-label="Cari donatur"></div>
-   <div class="dsum" id="dsum"></div>
-   <table class="stack" id="dt"><thead><tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th></tr></thead><tbody></tbody></table>
-  </div>
- </div>
 </div></section>
 
 <style>
 #notulen{background:var(--g);color:#f6efd9}
 #notulen h2{color:#fff}#notulen .sub{color:#dfe8d6}
-.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.ng{grid-template-columns:1fr}}
-.nc{background:#0f2c1c;border:1px solid #d4a53744;border-radius:18px;padding:18px}
-.nc h3{font-size:18px;color:var(--gold);margin-bottom:10px}
-.nc ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
-.att{display:flex;gap:24px;margin-bottom:10px}.att b{font-size:40px;font-weight:800;color:#fff;line-height:1;display:block}.att span{font-size:13px;color:#dfe8d6}
-details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--gold);min-height:32px}
+#notulen .box{background:#0f2c1c;border-color:#d4a53744;color:#f6efd9}#notulen .box>summary{color:var(--gold)}
+#notulen .frm label{color:#dfe8d6}#notulen .frm input,#notulen .frm textarea{background:#0b2416;border-color:#ffffff33;color:#fff}
+.not{background:#0f2c1c;border:1px solid #d4a53744;border-radius:18px;padding:16px 20px;margin-bottom:12px}
+.not>summary{cursor:pointer;display:grid;gap:2px;min-height:44px;list-style:none}.not>summary::-webkit-details-marker{display:none}
+.not>summary b{font-size:18px;color:#fff}.not>summary span{font-size:14px;color:var(--gold)}
+.not .pre{margin-top:14px;font-size:15px;color:#eef3e6;line-height:1.65}
+.not .lnk{color:var(--gold)}.not .lnk.red{color:#ef8a7c}
 .bph{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:#dfe8d6}.bph b{color:#fff;font-weight:600}
-footer{padding:24px 0;font-size:13px;color:var(--mut)}
 </style>
 <section id="notulen"><div class="w">
- <h2>Notulensi rapat terakhir</h2>
- <p class="sub">Rapat umum Ahad, 13 Desember 2026: pemaparan konsep kegiatan, konsep funding, dan pembagian donatur.</p>
- <div class="ng">
-  <div class="nc"><h3>Kehadiran</h3>
-   <div class="att"><div><b>26</b><span>hadir</span></div><div><b>6</b><span>izin</span></div></div>
-   <details><summary>Lihat nama</summary><p>Hadir: A Richo, A Wandi, Senia, Shakira, A Adri, A Putra, Teh Najah, Teh Hisa, A Sahril, Raffa, Andra, Syahla, Rifia, Azra, Keysha, Aaleyah, Annisa Salsabila, Teh Dhea, Samudera, Sandi, A Shidiq, Aldi, Zilal, Risky, Teh Tanti, Teh Vaniya.</p><p>Izin: Teh Lia, Deswita, Denissa, Anisa Dwi, Teh Hani, Rosya.</p></details>
-  </div>
-  <div class="nc"><h3>Catatan untuk semua tim</h3><ul>
-   <li>Segera isi list logistik dari tim Khidmah; batas pengisian akhir Januari.</li>
-   <li>Pelaporan dan pengajuan tiap tim dikonfirmasi ke sekretaris, memakai kop surat BPH (template menyusul).</li>
-   <li>Seluruh panitia diharapkan memahami program kerja tiap tim.</li>
-  </ul></div>
-  <div class="nc"><h3>Penempatan donatur</h3><ul>
-   <li>Proposal ke warga disampaikan bersamaan dengan pembagian data takjil, tetap didampingi RT.</li>
-   <li>Penyampaian ke perusahaan minimal 2 orang, jangan terlalu banyak.</li>
-   <li>Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027.</li>
-  </ul></div>
- </div>
+ <h2>Notulensi rapat</h2>
+ <p class="sub">Catatan tiap rapat dari sekretaris. Notulensi terbaru terbuka di paling atas.</p>
+ <details class="box" id="notBox" hidden><summary>Tulis atau ubah notulensi</summary>
+  <form class="frm" id="notF"><input type="hidden" id="notId">
+   <label class="full">Judul rapat<input id="notJudul" maxlength="150" required placeholder="Rapat Umum: follow up progress"></label>
+   <label>Tanggal<input id="notTgl" type="date" required></label>
+   <label>Hadir / izin<span style="display:flex;gap:8px"><input id="notHadir" type="number" min="0" placeholder="Hadir"><input id="notIzin" type="number" min="0" placeholder="Izin"></span></label>
+   <label class="full">Isi notulensi<textarea id="notIsi" style="min-height:260px" maxlength="20000" required placeholder="Tulis per poin; baris baru tetap tersimpan."></textarea></label>
+   <div class="full"><button class="btn" id="notBtn">Simpan notulensi</button> <button type="button" class="lnk" id="notReset">Kosongkan</button></div>
+  </form></details>
+ <div id="notList"></div>
  <div class="bph"><span>Ketua Pelaksana <b>Richo Hasbilah</b></span><span>Wakil Ketua <b>Wandi Raihan</b></span><span>Sekretaris <b>Denissa Ayu F., Senia</b></span><span>Bendahara <b>Shakira Keyla P.</b></span></div>
 </div></section>
-<footer><div class="w">HARISMA Masjid Al-Muslimin · Pasirluyu, Regol, Bandung · Sumber: proposal Ramadhan 1448 H, roadmap Ramadhan, notulensi 13 Des 2026, LIST DONATUR (Google Sheets). Data tersimpan di Google Sheets panitia lewat Apps Script.</footer>
+
+<style>
+.jg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.jg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jc{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:20px;display:grid;gap:6px}
+.jc svg{width:40px;height:40px;color:var(--hi)}.jc b{font-size:17px}.jc span{font-size:14px;color:var(--mut)}
+.soon{justify-self:start;font-size:12px;font-weight:700;background:var(--gold);color:#1b2a20;border-radius:99px;padding:3px 10px}
+footer{padding:24px 0;font-size:13px;color:var(--mut)}
+</style>
+<section id="jadwal"><div class="w">
+ <h2>Jadwal petugas</h2>
+ <p class="sub">Jadwal harian selama Ramadhan akan tampil di sini.</p>
+ <div class="jg">
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><b>Kuliah Subuh</b><span>Pemateri dan mentor harian</span><em class="soon">Segera hadir</em></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 1 0 7 9 6 6 0 0 1-7-9z"/></svg><b>Tarawih</b><span>Imam, doa, kamilin, penghitung</span><em class="soon">Segera hadir</em></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M4 21h16M12 3v4"/></svg><b>Takjil</b><span>Jadwal warga per RT dan piket panitia</span><em class="soon">Segera hadir</em></div>
+  <div class="jc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M6 19V11a6 6 0 0 1 12 0v8M12 5V3"/></svg><b>Imam Subuh</b><span>Imam shalat Subuh harian</span><em class="soon">Segera hadir</em></div>
+ </div>
+</div></section>
+<footer><div class="w">HARISMA Masjid Al-Muslimin · Pasirluyu, Regol, Bandung · Sumber: proposal Ramadhan 1448 H, roadmap Ramadhan, notulensi rapat. Data tersimpan di Google Sheets panitia.</div></footer>
 
 <script>
 {
-// ====== GANTI dengan URL Web App Apps Script (lihat README) ======
+// ====== URL Web App Apps Script (lihat README) ======
 const API_URL='https://script.google.com/macros/s/AKfycbwJUcKRNSLMaGegnwYhgRbGrZsZ-eY6Ab43QLfdnBo94VL8lMA1_S6BJduvsoyGOQnj/exec';
-// ==================================================================
+// ====================================================
 const TARGET=new Date('2027-02-08T00:00:00+07:00');
 const TEAMS=[['fikrah','Fikrah'],['atha','Atha'],['qudwah','Qudwah'],['widad','Widad'],['khidmah','Khidmah'],['bph','BPH']];
 const TN=Object.fromEntries(TEAMS);
@@ -240,107 +309,179 @@ const P=[
 ];
 const EV=[['Kajian','7 Feb','2027-02-07'],['Lomba','12–14 Feb','2027-02-12'],['MABIT','20–21 Feb','2027-02-20'],['Bukber & Kajian','28 Feb','2027-02-28'],['Berbagi','7 Mar','2027-03-07'],['Tarling','9 Mar','2027-03-09'],['Idul Fitri','9/10 Mar','2027-03-09']];
 const MT=[['m1','2026-11-21','Rancangan RAB tiap tim','Pukul 12.00'],['m2','2026-11-27','Pengkajian dan penyusunan RAB',''],['m3','2026-12-06','Finalisasi proposal',''],['m4','2026-12-07','Pencetakan proposal',''],['m5','2026-12-13','Rapat umum','Pemaparan konsep kegiatan dan funding, pembagian donatur'],['m6','2026-12-27','Rapat umum','Follow up progress'],['m7','2027-01-10','Deadline pengajuan proposal ke donatur','Semua tim'],['m8','2027-01-24','Rapat umum','Follow up progress'],['m9','2027-01-31','Report DKM (TOPMAN)',''],['m10','2027-01-31','Deadline list logistik tiap tim','Dari tim Khidmah']];
+
 const ST=['Belum dihubungi','Proposal diserahkan','Menunggu jawaban','Diterima','Ditolak'];
-const DANA_AWAL=5000000,TOTAL=P.reduce((s,p)=>s+p[5],0);
+const DANA_AWAL=5000000;
+const KEG=[...P.map(p=>[p[0],p[1]]),['umum','Umum / lain-lain']];
+const KN=Object.fromEntries(KEG),RAB=Object.fromEntries(P.map(p=>[p[0],p[5]])),PT=Object.fromEntries(P.map(p=>[p[0],p[2]]));
+const JENIS={anggaran:'Tambahan anggaran',pengeluaran:'Pengeluaran',pemasukan:'Pemasukan lain'};
+const TEAM_OF_LABEL={Fikrah:'fikrah',Atha:'atha',Qudwah:'qudwah',Widad:'widad',Khidmah:'khidmah'};
 
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
-const rpS=n=>n>=1e6?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':rp(n);
+const rpS=n=>Math.abs(n)>=1e6?(n<0?'-':'')+'Rp'+(Math.abs(n)/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':rp(n);
+const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const dleft=s=>Math.round((day(s)-today())/864e5);
-const fmtD=s=>day(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fmtD=s=>isD(s)?day(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
+const fmtL=s=>isD(s)?day(s).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+const num=v=>Number(String(v).replace(/\D/g,''))||0;
 
-let S={},TASKS=[],DONORS=[],SUM=null,AUTH=false,team='all',dteam='all',pend=false,busy=0;
+let S={},TASKS=[],DONORS=[],FIN=[],ANN=[],NOT=[],SUM=null,ROLE=null,team='all',dteam='all',pend=false,busy=0;
 let KEY='';try{KEY=localStorage.getItem('harisma_kode')||''}catch(e){}
-const val=(id,def)=>S[id]!==undefined?S[id]:def;
-const canWrite=()=>AUTH&&!!API_URL;
+const val=(k,d)=>S[k]!==undefined?S[k]:d;
+const lv=()=>ROLE?ROLE.lv:'';
+const canTask=p=>lv()==='pimpinan'||lv()==='sekretaris'||(lv()==='divisi'&&PT[p]===ROLE.team);
+const canMeet=()=>lv()==='pimpinan'||lv()==='sekretaris';
+const canFin=()=>lv()==='bendahara';
+const canDonor=d=>!!ROLE&&(lv()!=='divisi'||TEAM_OF_LABEL[d.tim]===ROLE.team);
 function setSync(t){$('sync').textContent=t}
 
-/* ---- koneksi Apps Script ---- */
-function apply(j,k){if(k!==undefined&&k!==KEY)return;S=j.state||{};TASKS=(j.tasks||[]).sort((a,b)=>(a.at||0)-(b.at||0));AUTH=!!j.auth;DONORS=j.donors||[];SUM=j.summary||null;
- if(KEY&&!AUTH){try{localStorage.removeItem('harisma_kode')}catch(e){}$('loginInfo').textContent='Kode panitia salah. Coba lagi.';KEY=''}
+/* ---- koneksi ---- */
+function apply(j,k){if(k!==undefined&&k!==KEY)return;
+ S=j.state||{};TASKS=(j.tasks||[]).sort((a,b)=>(a.at||0)-(b.at||0));FIN=j.keuangan||[];ANN=j.pengumuman||[];NOT=j.notulensi||[];SUM=j.summary||null;DONORS=j.donors||[];
+ ROLE=j.role||null;
+ if(KEY&&!ROLE){KEY='';try{localStorage.removeItem('harisma_kode')}catch(e){}$('loginPanel').hidden=false;$('loginInfo').textContent='Kode panitia salah. Coba lagi.'}
  renderAuth();renderDonF();renderAll()}
-async function load(){if(!API_URL||busy)return;const k=KEY;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(k));const j=await r.json();if(busy||k!==KEY)return;apply(j,k);setSync(AUTH?'Tersinkron · mode panitia':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
-async function api(body){if(!canWrite())return;busy++;setSync('Menyimpan…');
- try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key:KEY})});const j=await r.json();busy--;if(!j.ok)throw new Error(j.error||'Gagal');if(!busy)apply(j);setSync('Tersimpan')}
- catch(e){busy=Math.max(0,busy-1);setSync('Gagal menyimpan: '+e.message);load()}}
+async function load(){if(!API_URL||busy)return;const k=KEY;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(k));const j=await r.json();if(busy||k!==KEY)return;apply(j,k);setSync(ROLE?'Tersinkron':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
+async function api(body){if(!ROLE)return false;busy++;setSync('Menyimpan…');
+ try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key:KEY})});const j=await r.json();busy--;if(!j.ok)throw new Error(j.error||'Gagal');if(!busy)apply(j);setSync('Tersimpan');return true}
+ catch(e){busy=Math.max(0,busy-1);setSync('Gagal: '+e.message);load();return false}}
 function save(k,v){S[k]=v;renderAll();api({action:'set',k,v})}
 
-/* countdown */
-function tick(){let ms=TARGET-Date.now();if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('cdD').textContent=d;$('cdH').textContent=String(h).padStart(2,'0');$('cdM').textContent=String(m).padStart(2,'0');$('cdS').textContent=String(s).padStart(2,'0')}
+/* ---- countdown ---- */
+function tick(){let ms=TARGET-Date.now();if(ms<0)ms=0;$('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=String(Math.floor(ms/36e5)%24).padStart(2,'0');$('cdM').textContent=String(Math.floor(ms/6e4)%60).padStart(2,'0');$('cdS').textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0')}
 tick();setInterval(tick,1000);
 
-function progOf(p){const items=p[7].map((t,i)=>({id:'t_'+p[0]+'_'+i,t:t[0],d:!!val('t_'+p[0]+'_'+i,!!t[1]),c:0})).concat(TASKS.filter(t=>t.p===p[0]).map(t=>({id:t.id,t:t.t,d:!!t.done,c:1})));const done=items.filter(i=>i.d).length;return{items,pct:items.length?Math.round(done/items.length*100):0,done}}
-function badge(p){return p===0?['b0','Belum dikonsep']:p<50?['b1','Perancangan']:p<100?['b2','Persiapan']:['b3','Siap']}
+/* ---- auth UI ---- */
+function renderAuth(){
+ $('who').innerHTML=ROLE?`<span class="rb">${esc(ROLE.label)}</span><button class="lnk" id="logout">Keluar</button>`:`<button class="lnk" id="loginBtn">Masuk panitia</button>`;
+ $('annBox').hidden=!canMeet();$('notBox').hidden=!canMeet();$('finBox').hidden=!canFin();
+ $('donWrap').hidden=!ROLE;$('donLocked').hidden=!!ROLE;
+ if(ROLE)$('loginPanel').hidden=true;
+}
 
-function renderSteps(){$('evSteps').innerHTML=EV.map(([n,d,iso])=>{const L=dleft(iso);const cls=L<0?'done':L<=14?'now':'';return`<div class="st ${cls}"><b>${n}</b><small>${d}</small><em>${L<0?'Selesai':L===0?'Hari ini':L+' hari lagi'}</em></div>`}).join('')}
-function renderFilters(){$('teamF').innerHTML=[['all','Semua tim'],...TEAMS].map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${team===k}">${n}</button>`).join('')}
+/* ---- pengumuman ---- */
+function renderAnn(){
+ const list=[...ANN].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
+ const up=list.filter(a=>!isD(a.tanggal)||dleft(a.tanggal)>=0),past=list.filter(a=>isD(a.tanggal)&&dleft(a.tanggal)<0).reverse();
+ const card=a=>`<article class="ann"><div class="annD"><b>${isD(a.tanggal)?day(a.tanggal).getDate():'–'}</b><span>${isD(a.tanggal)?day(a.tanggal).toLocaleDateString('id-ID',{month:'short'}):''}</span></div><div><h3>${esc(a.judul)}</h3><p class="meta">${[fmtL(a.tanggal),a.waktu,a.tempat].filter(Boolean).map(esc).join(' · ')}${isD(a.tanggal)&&dleft(a.tanggal)>=0?` · <b>${dleft(a.tanggal)===0?'hari ini':dleft(a.tanggal)+' hari lagi'}</b>`:''}</p>${a.isi?`<p class="pre">${esc(a.isi)}</p>`:''}${canMeet()?`<div class="acts"><button class="lnk" data-ae="${esc(a.id)}">Ubah</button><button class="lnk red" data-ad="${esc(a.id)}">Hapus</button></div>`:''}</div></article>`;
+ $('annList').innerHTML=(up.length?up.map(card).join(''):'<p class="empty">Belum ada pengumuman rapat yang akan datang.</p>')+(past.length?`<details class="past"><summary>Pengumuman lalu (${past.length})</summary>${past.map(card).join('')}</details>`:'');
+}
+
+/* ---- kegiatan ---- */
+function progOf(p){const items=p[7].map((t,i)=>({id:'t_'+p[0]+'_'+i,t:t[0],d:!!val('t_'+p[0]+'_'+i,!!t[1]),c:0})).filter(i=>!val('x_'+i.id,false)).concat(TASKS.filter(t=>t.p===p[0]).map(t=>({id:t.id,t:t.t,d:!!t.done,c:1})));const done=items.filter(i=>i.d).length;return{items,pct:items.length?Math.round(done/items.length*100):0,done}}
+function badge(p){return p===0?['b0','Belum dikonsep']:p<50?['b1','Perancangan']:p<100?['b2','Persiapan']:['b3','Siap']}
+function renderSteps(){$('evSteps').innerHTML=EV.map(([n,d,iso])=>{const L=dleft(iso);return`<div class="st ${L<0?'done':L<=14?'now':''}"><b>${n}</b><small>${d}</small><em>${L<0?'Selesai':L===0?'Hari ini':L+' hari lagi'}</em></div>`}).join('')}
+function renderFilters(){$('teamF').innerHTML=[['all','Semua tim'],...TEAMS].map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${team===k}">${n}${ROLE&&ROLE.team===k?' (timmu)':''}</button>`).join('')}
 function renderProgs(){
- const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#progs')&&ae.tagName==='INPUT'&&ae.type==='text'){pend=true;return}
- const w=canWrite();
- $('progs').innerHTML=P.filter(p=>team==='all'||p[2]===team).map(p=>{const g=progOf(p),[bc,bl]=badge(g.pct);
+ $('progs').innerHTML=P.filter(p=>team==='all'||p[2]===team).map(p=>{const g=progOf(p),[bc,bl]=badge(g.pct),w=canTask(p[0]);
  return`<article class="pc"><div class="meta"><span class="badge ${bc}">${bl}</span><span>Tim ${TN[p[2]]}</span><span>${p[3]}</span>${p[5]?`<span>Anggaran ${rp(p[5])}</span>`:''}</div>
  <h3>${p[1]}</h3><div><div class="meta" style="justify-content:space-between"><span>${g.done}/${g.items.length} tugas</span><b style="color:var(--ink)">${g.pct}%</b></div><div class="bar"><i style="width:${g.pct}%"></i></div></div>
  <p class="info">${esc(p[6])}</p>
- <ul>${g.items.map(i=>`<li class="${i.d?'ok':''}"><input type="checkbox" data-k="${esc(i.id)}" data-c="${i.c}" ${i.d?'checked':''} ${w?'':'disabled'} aria-label="${esc(i.t)}"><span>${esc(i.t)}</span>${i.c&&w?`<button class="x" data-del="${esc(i.id)}" aria-label="Hapus tugas">✕</button>`:''}</li>`).join('')}</ul>
+ <ul>${g.items.map(i=>`<li class="${i.d?'ok':''}"><input type="checkbox" data-k="${esc(i.id)}" data-c="${i.c}" ${i.d?'checked':''} ${w?'':'disabled'} aria-label="${esc(i.t)}"><span>${esc(i.t)}</span>${w?`<button class="x" data-del="${esc(i.id)}" data-c="${i.c}" aria-label="Hapus tugas ${esc(i.t)}" title="Hapus tugas">✕</button>`:''}</li>`).join('')||'<li><span class="empty">Belum ada tugas.</span></li>'}</ul>
  ${w?`<form class="add" data-p="${p[0]}"><input type="text" placeholder="Tambah tugas…" aria-label="Tambah tugas ${p[1]}" maxlength="120"><button>Tambah</button></form>`:''}</article>`}).join('')}
 
-function renderTL(){const w=canWrite();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{const ok=!!val(id,dleft(iso)<0);const late=!ok&&dleft(iso)<0;const L=dleft(iso);
- return`<div class="tr ${ok?'ok':''} ${late?'late':''}"><div class="d">${fmtD(iso)}</div><div class="dot"><input type="checkbox" data-m="${id}" ${ok?'checked':''} ${w?'':'disabled'} aria-label="${esc(t)} selesai"></div><div class="c"><b>${t}</b><small>${s?s+' · ':''}${L<0?(ok?'Terlaksana':'Lewat tanggal'):L===0?'Hari ini':L+' hari lagi'}</small></div></div>`}).join('')}
-
-function summary(){if(AUTH){const got=DONORS.reduce((s,d)=>d.status==='Diterima'?s+(+d.nominal||0):s,0);return{count:DONORS.length,reached:DONORS.filter(d=>d.status&&d.status!=='Belum dihubungi').length,received:got}}return SUM||{count:0,reached:0,received:0}}
-function renderBudget(){
- const sm=summary(),got=sm.received;
- const max=Math.max(...P.map(p=>p[5]));
- $('budget').innerHTML=P.filter(p=>p[5]).sort((a,b)=>b[5]-a[5]).map(p=>`<div class="brow"><span>${p[1]}</span><div class="t"><i style="width:${p[5]/max*100}%"></i></div><b>${rpS(p[5])}</b></div>`).join('');
- const need=TOTAL-DANA_AWAL;
- $('btot').innerHTML=`<div><span>Total anggaran</span><b>${rp(TOTAL)}</b></div><div><span>Dana awal DKM Al-Muslimin</span><b>${rp(DANA_AWAL)}</b></div><div><span>Kebutuhan dari donatur</span><b>${rp(need)}</b></div><div><span>Donasi diterima</span><b>${rp(got)}</b></div><div class="big"><span>Sisa kebutuhan</span><span>${rp(Math.max(0,need-got))}</span></div>`;
- const tot=DANA_AWAL+got;$('fDana').textContent=rpS(tot);$('fDanaL').textContent='terkumpul dari '+rpS(TOTAL)+' (termasuk dana awal DKM)';$('fDanaBar').style.width=Math.min(100,tot/TOTAL*100)+'%';
- $('fDon').textContent=sm.count?sm.reached+'/'+sm.count:'–';$('fDonBar').style.width=sm.count?sm.reached/sm.count*100+'%':'0';
+/* ---- keuangan ---- */
+function finAgg(){const a={},r={};let inc=0;for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;else if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n;else if(f.jenis==='pemasukan')inc+=n}
+ const rows=KEG.map(([k,n])=>({k,n,bud:(RAB[k]||0)+(a[k]||0),add:a[k]||0,real:r[k]||0})).filter(x=>x.bud||x.real);
+ const bud=rows.reduce((s,x)=>s+x.bud,0),real=rows.reduce((s,x)=>s+x.real,0),don=SUM?SUM.received:0,masuk=DANA_AWAL+don+inc;
+ return{rows,bud,real,don,inc,masuk}}
+function renderFin(){
+ const F=finAgg();
+ $('finRows').innerHTML=F.rows.sort((a,b)=>b.bud-a.bud).map(x=>{const pct=x.bud?Math.round(x.real/x.bud*100):(x.real?100:0),over=x.real>x.bud;
+  return`<div class="frow"><div class="fh"><b>${esc(x.n)}</b><span>${rp(x.real)} / ${rp(x.bud)}</span></div><div class="ft"><i class="${over?'over':''}" style="width:${Math.min(100,pct)}%"></i></div><small class="${over?'over':''}">${over?'Melebihi anggaran '+rp(x.real-x.bud):pct+'% terpakai · sisa '+rp(x.bud-x.real)}${x.add?' · termasuk tambahan '+rp(x.add):''}</small></div>`}).join('');
+ const saldo=F.masuk-F.real,kurang=F.bud-F.masuk;
+ $('finTot').innerHTML=`<div><span>Total anggaran</span><b>${rp(F.bud)}</b></div><div><span>Realisasi belanja</span><b>${rp(F.real)}</b></div><div><span>Dana awal DKM</span><b>${rp(DANA_AWAL)}</b></div><div><span>Donasi diterima</span><b>${rp(F.don)}</b></div><div><span>Pemasukan lain</span><b>${rp(F.inc)}</b></div><div><span>Total dana masuk</span><b>${rp(F.masuk)}</b></div><div><span>Kekurangan dana dari anggaran</span><b class="${kurang>0?'neg':''}">${rp(Math.max(0,kurang))}</b></div><div class="big"><span>Saldo kas</span><span class="${saldo<0?'neg':''}">${rp(saldo)}</span></div>`;
+ const w=canFin();
+ $('finTbl').tHead.innerHTML=`<tr><th>Tanggal</th><th>Jenis</th><th>Kegiatan</th><th>Uraian</th><th style="text-align:right">Nominal</th>${w?'<th></th>':''}</tr>`;
+ const tx=[...FIN].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+ $('finTbl').tBodies[0].innerHTML=tx.map(f=>`<tr><td>${esc(fmtD(f.tanggal))}</td><td><span class="jn ${esc(f.jenis)}">${esc(JENIS[f.jenis]||f.jenis)}</span></td><td>${esc(KN[f.kegiatan]||f.kegiatan)}</td><td>${esc(f.uraian)}</td><td class="n">${rp(+f.nominal||0)}</td>${w?`<td><button class="lnk red" data-fd="${esc(f.id)}">Hapus</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${w?6:5}" class="empty">Belum ada transaksi tercatat.</td></tr>`;
+ $('fDana').textContent=rpS(F.masuk);$('fDanaL').textContent='dana masuk dari anggaran '+rpS(F.bud);$('fDanaBar').style.width=Math.min(100,F.bud?F.masuk/F.bud*100:0)+'%';
+ $('fReal').textContent=rpS(F.real);$('fRealL').textContent='realisasi belanja · '+(F.bud?Math.round(F.real/F.bud*100):0)+'% anggaran';$('fRealBar').style.width=Math.min(100,F.bud?F.real/F.bud*100:0)+'%';
 }
-function renderAuth(){const on=AUTH;for(const id of['donF','qrow','dsum','dt'])$(id).style.display=on?'':'none';
- $('login').style.display=on?'none':'';$('loginInfo').style.display=on?'none':'';
- if(!API_URL){$('login').style.display='none';$('loginInfo').style.display='';$('loginInfo').textContent='API_URL belum diisi. Ikuti README untuk menghubungkan Google Sheets.'}}
-function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')+(AUTH?'<button class="chip" id="logout">Keluar</button>':'')}
+
+/* ---- donatur ---- */
+function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
- if(!AUTH)return;
- const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#dt tbody')){pend=true;return}
- const q=$('q').value.trim().toLowerCase();
+ if(ROLE){
+ const q=$('q').value.trim().toLowerCase(),isB=canFin();
  const rows=DONORS.filter(d=>(dteam==='all'||d.tim===dteam)&&(!q||String(d.nama).toLowerCase().includes(q)));
- $('dt').tBodies[0].innerHTML=rows.map(d=>{const st=d.status||ST[0],nom=+d.nominal||0,c=d.jenis==='Perusahaan';return`<tr><td><b>${esc(d.nama)}</b> <span class="tp ${c?'c':'w'}">${esc(d.jenis)}</span></td><td>${esc(d.tim)}</td><td>${esc(c?'':d.keterangan||'')}</td><td><select data-ds="${esc(d.id)}" aria-label="Status ${esc(d.nama)}">${ST.map(l=>`<option ${st===l?'selected':''}>${l}</option>`).join('')}</select></td><td><input inputmode="numeric" data-dn="${esc(d.id)}" value="${nom?nom.toLocaleString('id-ID'):''}" placeholder="0" aria-label="Nominal ${esc(d.nama)}"></td></tr>`}).join('')||'<tr><td colspan="5">Tidak ada donatur yang cocok.</td></tr>';
+ $('dt').tBodies[0].innerHTML=rows.map(d=>{const st=d.status||ST[0],nom=+d.nominal||0,c=d.jenis==='Perusahaan',lockR=!isB&&st==='Diterima',ok=canDonor(d)&&!lockR;
+  const opts=ST.filter(l=>isB||l!=='Diterima'||st==='Diterima');
+  return`<tr><td><b>${esc(d.nama)}</b> <span class="tp ${c?'c':''}">${esc(d.jenis)}</span></td><td>${esc(d.tim)}</td><td>${esc(c?'':d.keterangan)}</td><td><select data-ds="${esc(d.id)}" ${ok?'':'disabled'} aria-label="Status ${esc(d.nama)}">${opts.map(l=>`<option ${st===l?'selected':''}>${l}</option>`).join('')}</select></td><td><input inputmode="numeric" data-dn="${esc(d.id)}" value="${nom?nom.toLocaleString('id-ID'):''}" placeholder="0" ${isB?'':'disabled'} aria-label="Nominal ${esc(d.nama)}"></td></tr>`}).join('')||'<tr><td colspan="5">Tidak ada donatur yang cocok.</td></tr>';
  const cnt=l=>DONORS.filter(d=>(d.status||ST[0])===l).length;
  const pledged=DONORS.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak').reduce((s,d)=>s+(+d.nominal||0),0);
- $('dsum').innerHTML=`<span><b>${DONORS.length}</b> donatur (${DONORS.filter(d=>d.jenis==='Perusahaan').length} perusahaan, ${DONORS.filter(d=>d.jenis!=='Perusahaan').length} warga)</span><span><b>${cnt(ST[0])}</b> belum dihubungi</span><span><b>${cnt('Diterima')}</b> diterima</span>${pledged?`<span>Komitmen belum diterima: <b>${rp(pledged)}</b></span>`:''}`;
+ $('dsum').innerHTML=`<span><b>${DONORS.length}</b> donatur</span><span><b>${cnt(ST[0])}</b> belum dihubungi</span><span><b>${cnt('Proposal diserahkan')+cnt('Menunggu jawaban')}</b> dalam proses</span><span><b>${cnt('Diterima')}</b> diterima</span>${pledged?`<span>Komitmen belum diterima: <b>${rp(pledged)}</b></span>`:''}`;
+ }
+ const sm=SUM||{count:0,reached:0};$('fDon').textContent=sm.count?sm.reached+'/'+sm.count:'–';$('fDonBar').style.width=sm.count?sm.reached/sm.count*100+'%':'0';
 }
+
+/* ---- rapat ---- */
+function renderTL(){const w=canMeet();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{const L=dleft(iso),ok=!!val(id,L<0),late=!ok&&L<0;
+ return`<div class="tr ${ok?'ok':''} ${late?'late':''}"><div class="d">${fmtD(iso)}</div><div class="dot"><input type="checkbox" data-m="${id}" ${ok?'checked':''} ${w?'':'disabled'} aria-label="${esc(t)} selesai"></div><div class="c"><b>${t}</b><small>${s?s+' · ':''}${L<0?(ok?'Terlaksana':'Lewat tanggal'):L===0?'Hari ini':L+' hari lagi'}</small></div></div>`}).join('')}
+function renderNot(){
+ const list=[...NOT].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))),w=canMeet();
+ $('notList').innerHTML=list.map((n,i)=>`<details class="not" ${i===0?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span></summary><div class="pre">${esc(n.isi)}</div>${w?`<div class="acts"><button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button></div>`:''}</details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
+}
+
 function renderTop(){
  const ps=P.map(p=>progOf(p).pct);const avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);$('fProg').textContent=avg+'%';$('fProgBar').style.width=avg+'%';
- const L=dleft('2027-01-10');$('fDead').textContent=L>=0?L:'Lewat';
- const up=[...MT.map(m=>[m[1],m[2]]),...EV.map(e=>[e[2],e[0]])].filter(x=>dleft(x[0])>=0).sort((a,b)=>day(a[0])-day(b[0]))[0];
+ const up=[...MT.map(m=>[m[1],m[2]]),...EV.map(e=>[e[2],e[0]]),...ANN.filter(a=>isD(a.tanggal)).map(a=>[a.tanggal,a.judul])].filter(x=>dleft(x[0])>=0).sort((a,b)=>day(a[0])-day(b[0]))[0];
  $('next').textContent=up?`Agenda terdekat: ${up[1]} · ${fmtD(up[0])} (${dleft(up[0])===0?'hari ini':dleft(up[0])+' hari lagi'})`:'Selamat Idul Fitri';
 }
-function renderAll(){renderSteps();renderProgs();renderTL();renderBudget();renderDonors();renderTop()}
-renderFilters();renderAuth();renderDonF();renderAll();
+function editing(){const a=document.activeElement;return a&&a.matches&&a.matches('#progs input[type=text],#dt select,#dt input')}
+function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderProgs();renderFin();renderDonors();renderTL();renderNot();renderTop()}
 
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!document.activeElement?.closest?.('#dt tbody,#progs')){pend=false;renderAll()}},0));
+/* ---- init ---- */
+$('finKeg').innerHTML=KEG.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+$('finTgl').value=todayStr();
+renderAuth();renderDonF();renderAll();
+
+/* ---- events ---- */
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!editing()){pend=false;renderAll()}},0));
+$('who').addEventListener('click',e=>{
+ if(e.target.id==='loginBtn'){$('loginPanel').hidden=false;$('kode').focus()}
+ if(e.target.id==='logout'){KEY='';ROLE=null;DONORS=[];try{localStorage.removeItem('harisma_kode')}catch(_){}$('loginInfo').textContent='Kamu sudah keluar.';renderAuth();renderAll();load()}});
+$('loginClose').addEventListener('click',()=>{$('loginPanel').hidden=true});
+$('login').addEventListener('submit',e=>{e.preventDefault();const k=$('kode').value.trim();if(!k)return;KEY=k;try{localStorage.setItem('harisma_kode',k)}catch(_){}$('kode').value='';$('loginInfo').textContent='Memeriksa kode…';load()});
 $('teamF').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;team=b.dataset.t;renderFilters();renderProgs()});
-$('donF').addEventListener('click',e=>{if(e.target.id==='logout'){KEY='';AUTH=false;try{localStorage.removeItem('harisma_kode')}catch(_){}$('loginInfo').textContent='Daftar donatur dan perubahan data hanya untuk panitia. Masukkan kode panitia untuk membuka dan mengedit.';renderAuth();renderDonF();renderAll();load();return}
- const b=e.target.closest('[data-dt]');if(!b)return;dteam=b.dataset.dt;renderDonF();renderDonors()});
-$('login').addEventListener('submit',e=>{e.preventDefault();KEY=$('kode').value.trim();if(!KEY)return;try{localStorage.setItem('harisma_kode',KEY)}catch(_){}$('kode').value='';$('loginInfo').textContent='Memeriksa kode…';load()});
-$('q').addEventListener('input',renderDonors);
 $('progs').addEventListener('change',e=>{const c=e.target.closest('input[type=checkbox]');if(!c)return;
  if(c.dataset.c==='1'){const t=TASKS.find(x=>x.id===c.dataset.k);if(!t)return;t.done=c.checked;renderAll();api({action:'task',id:t.id,done:t.done})}
  else save(c.dataset.k,c.checked)});
-$('progs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;TASKS=TASKS.filter(t=>t.id!==id);renderAll();api({action:'delTask',id})});
-$('progs').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form');const inp=f.querySelector('input');const t=inp.value.trim();if(!t)return;
+$('progs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
+ if(!confirm('Hapus tugas ini?'))return;
+ if(b.dataset.c==='1'){TASKS=TASKS.filter(t=>t.id!==id);renderAll();api({action:'delTask',id})}else save('x_'+id,true)});
+$('progs').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form'),inp=f.querySelector('input'),t=inp.value.trim();if(!t)return;
  const id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);TASKS.push({id,p:f.dataset.p,t,done:false,at:Date.now()});inp.value='';inp.blur();pend=false;renderAll();
  api({action:'addTask',id,p:f.dataset.p,t})});
 $('tl').addEventListener('change',e=>{const c=e.target.closest('[data-m]');if(c)save(c.dataset.m,c.checked)});
-$('dt').addEventListener('change',e=>{const s=e.target.closest('[data-ds]');const n=e.target.closest('[data-dn]');if(!s&&!n)return;
- const id=(s||n).dataset.ds||(s||n).dataset.dn;const d=DONORS.find(x=>x.id===id);if(!d)return;
- if(s)d.status=s.value;else{d.nominal=Number(n.value.replace(/\D/g,''))||0;n.blur();pend=false}
- renderAll();api({action:'donor',id,status:d.status||ST[0],nominal:+d.nominal||0})});
+$('donF').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;dteam=b.dataset.dt;renderDonF();renderDonors()});
+$('q').addEventListener('input',renderDonors);
+$('dt').addEventListener('change',e=>{const s=e.target.closest('[data-ds]'),n=e.target.closest('[data-dn]');if(!s&&!n)return;
+ const el=s||n,id=el.dataset.ds||el.dataset.dn,d=DONORS.find(x=>x.id===id);if(!d)return;
+ if(s)d.status=s.value;else d.nominal=num(n.value);
+ el.blur();pend=false;renderAll();api({action:'donor',id,status:d.status||ST[0],nominal:+d.nominal||0})});
+$('finNominal').addEventListener('input',e=>{const v=num(e.target.value);e.target.value=v?v.toLocaleString('id-ID'):''});
+async function sub(form,btn,body,after){$(btn).disabled=true;const ok=await api(body);$(btn).disabled=false;if(ok){after&&after()}}
+$('finF').addEventListener('submit',e=>{e.preventDefault();const n=num($('finNominal').value);if(!n){setSync('Nominal belum diisi');return}
+ sub('finF','finBtn',{action:'addFin',jenis:$('finJenis').value,kegiatan:$('finKeg').value,uraian:$('finUraian').value.trim(),nominal:n,tanggal:$('finTgl').value},()=>{$('finUraian').value='';$('finNominal').value=''})});
+$('finTbl').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(b&&confirm('Hapus transaksi ini?'))api({action:'delFin',id:b.dataset.fd})});
+const annClear=()=>{for(const i of['annId','annJudul','annTgl','annWaktu','annTempat','annIsi'])$(i).value=''};
+$('annF').addEventListener('submit',e=>{e.preventDefault();sub('annF','annBtn',{action:'saveAnn',id:$('annId').value,judul:$('annJudul').value.trim(),tanggal:$('annTgl').value,waktu:$('annWaktu').value.trim(),tempat:$('annTempat').value.trim(),isi:$('annIsi').value.trim()},annClear)});
+$('annReset').addEventListener('click',annClear);
+$('annList').addEventListener('click',e=>{const ed=e.target.closest('[data-ae]'),dl=e.target.closest('[data-ad]');
+ if(ed){const a=ANN.find(x=>x.id===ed.dataset.ae);if(!a)return;$('annId').value=a.id;$('annJudul').value=a.judul;$('annTgl').value=isD(a.tanggal)?a.tanggal:'';$('annWaktu').value=a.waktu;$('annTempat').value=a.tempat;$('annIsi').value=a.isi;$('annBox').open=true;$('annBox').scrollIntoView({behavior:'smooth'})}
+ if(dl&&confirm('Hapus pengumuman ini?'))api({action:'delAnn',id:dl.dataset.ad})});
+const notClear=()=>{for(const i of['notId','notJudul','notTgl','notHadir','notIzin','notIsi'])$(i).value=''};
+$('notF').addEventListener('submit',e=>{e.preventDefault();sub('notF','notBtn',{action:'saveNot',id:$('notId').value,judul:$('notJudul').value.trim(),tanggal:$('notTgl').value,hadir:$('notHadir').value,izin:$('notIzin').value,isi:$('notIsi').value},notClear)});
+$('notReset').addEventListener('click',notClear);
+$('notList').addEventListener('click',e=>{const ed=e.target.closest('[data-ne]'),dl=e.target.closest('[data-nd]');
+ if(ed){const n=NOT.find(x=>x.id===ed.dataset.ne);if(!n)return;$('notId').value=n.id;$('notJudul').value=n.judul;$('notTgl').value=isD(n.tanggal)?n.tanggal:'';$('notHadir').value=n.hadir||'';$('notIzin').value=n.izin||'';$('notIsi').value=n.isi;$('notBox').open=true;$('notBox').scrollIntoView({behavior:'smooth'})}
+ if(dl&&confirm('Hapus notulensi ini?'))api({action:'delNot',id:dl.dataset.nd})});
 
 if(API_URL){setSync('Memuat…');load();setInterval(()=>{if(!document.hidden)load()},30000)}else setSync('Belum terhubung ke Google Sheets');
 }

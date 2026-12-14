@@ -13,8 +13,17 @@ Halaman web untuk memantau progres kegiatan Ramadhan HARISMA Masjid Al-Muslimin:
 
 ## Siapa bisa apa
 
-- **Pengunjung tanpa kode:** melihat countdown, progres kegiatan, timeline rapat, anggaran, dan total dana terkumpul. Nama dan lokasi donatur **tidak** dikirim ke mereka.
-- **Panitia dengan kode panitia:** bisa mencentang tugas, menambah tugas, mengubah status dan nominal donatur, serta melihat daftar donatur lengkap.
+Setiap pengurus punya kode sendiri (disimpan di Apps Script → Project Settings → Script properties, `KODE_<PERAN>`):
+
+| Peran | Hak akses |
+|---|---|
+| Ketua & Wakil (`KODE_KETUA`, `KODE_WAKIL`) | Semua tugas, timeline rapat, pengumuman, notulensi, status kontak donatur. Tidak bisa: status "Diterima", nominal donasi, keuangan |
+| Sekretaris (`KODE_SEKRETARIS`) | Pengumuman rapat, notulensi, timeline rapat, tugas semua tim (termasuk hapus), status kontak donatur |
+| Bendahara (`KODE_BENDAHARA`) | Penerimaan donasi (status Diterima + nominal), tambahan anggaran, pengeluaran/realisasi, pemasukan lain, status kontak donatur |
+| Ketua divisi (`KODE_FIKRAH`, `KODE_ATHA`, `KODE_QUDWAH`, `KODE_WIDAD`, `KODE_KHIDMAH`) | Tugas timnya sendiri (centang/tambah/hapus), status kontak donatur timnya |
+| Tanpa kode | Melihat semua kecuali daftar donatur |
+
+Izin diperiksa di server (Apps Script), jadi tidak bisa dilewati dari browser. Jalankan `lihatKode()` di Apps Script untuk melihat semua kode di log; hapus salah satu property lalu jalankan `setup()` untuk membuat kode baru bagi peran itu.
 
 ## Langkah 1: Siapkan Google Sheets dan Apps Script
 
@@ -23,8 +32,8 @@ Halaman web untuk memantau progres kegiatan Ramadhan HARISMA Masjid Al-Muslimin:
 3. Hapus isi file `Code.gs` bawaan, lalu tempel isi `apps-script/Code.gs`.
 4. Klik **+ → Script**, beri nama `Seed`, lalu tempel isi `apps-script/Seed.gs`.
 5. Simpan (Ctrl+S). Pilih fungsi **`setup`** di toolbar, lalu klik **Run**. Izinkan akses saat diminta (klik *Advanced → Go to … (unsafe)*; aman karena skrip ini milik kalian sendiri).
-6. Tiga tab baru akan muncul: **Tracker**, **Tugas Tambahan**, dan **Donatur Tracker** (berisi 44 donatur).
-7. Atur kode panitia: klik **⚙ Project Settings → Script properties**, lalu ubah nilai `KODE` dari `ganti-kode-ini` menjadi kode rahasia kalian (misalnya `nawa1448-xyz`). Selama kode belum diganti, tidak ada yang bisa login.
+6. Tab baru akan muncul: **Tracker**, **Tugas Tambahan**, **Donatur Tracker** (44 donatur), **Keuangan**, **Pengumuman**, **Notulensi**.
+7. `setup()` membuat tab *Keuangan*, *Pengumuman*, *Notulensi*, dan kode acak untuk tiap peran (lihat di Execution log).
 
 ## Langkah 2: Deploy sebagai Web App
 
@@ -58,7 +67,7 @@ const API_URL='https://script.google.com/macros/s/XXXXXXXX/exec';
 
 ## Memakai halaman
 
-- Panitia membuka halaman, scroll ke **Dana dan donatur**, lalu memasukkan kode panitia. Kode diingat di browser masing-masing; klik **Keluar** untuk menghapusnya.
+- Pengurus klik **Masuk panitia** di menu atas lalu memasukkan kodenya. Kode diingat di browser masing-masing; klik **Keluar** untuk menghapusnya.
 - Halaman memuat ulang data otomatis setiap 30 detik.
 - Data juga bisa diedit langsung di Google Sheets, misalnya di tab **Donatur Tracker**. Kolom *status* punya dropdown, dan perubahan muncul di web dalam 30 detik.
 - **Menambah donatur baru:** tambahkan baris di tab *Donatur Tracker* dengan `id` unik (misalnya `d_baru_1`), lalu isi nama, tim, jenis (`Perusahaan`/`Warga`), keterangan, status, dan nominal.
@@ -81,5 +90,5 @@ Setelah mengedit `Code.gs`, buka **Deploy → Manage deployments → ✏ Edit �
 
 ## Catatan keamanan
 
-- Kode panitia hanya melindungi pengeditan dan daftar donatur. Jangan bagikan kode ke luar panitia, dan ganti kodenya di Script properties bila bocor.
+- Kode hanya melindungi pengeditan dan daftar donatur. Bagikan tiap kode hanya ke pemegang perannya, dan ganti di Script properties bila bocor.
 - Siapa pun yang punya akses edit ke spreadsheet bisa melihat semua data. Atur berbagi spreadsheet seperti biasa.
