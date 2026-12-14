@@ -259,10 +259,10 @@ const canWrite=()=>AUTH&&!!API_URL;
 function setSync(t){$('sync').textContent=t}
 
 /* ---- koneksi Apps Script ---- */
-function apply(j){S=j.state||{};TASKS=(j.tasks||[]).sort((a,b)=>(a.at||0)-(b.at||0));AUTH=!!j.auth;DONORS=j.donors||[];SUM=j.summary||null;
+function apply(j,k){if(k!==undefined&&k!==KEY)return;S=j.state||{};TASKS=(j.tasks||[]).sort((a,b)=>(a.at||0)-(b.at||0));AUTH=!!j.auth;DONORS=j.donors||[];SUM=j.summary||null;
  if(KEY&&!AUTH){try{localStorage.removeItem('harisma_kode')}catch(e){}$('loginInfo').textContent='Kode panitia salah. Coba lagi.';KEY=''}
  renderAuth();renderDonF();renderAll()}
-async function load(){if(!API_URL||busy)return;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(KEY));const j=await r.json();if(busy)return;apply(j);setSync(AUTH?'Tersinkron · mode panitia':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
+async function load(){if(!API_URL||busy)return;const k=KEY;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(k));const j=await r.json();if(busy||k!==KEY)return;apply(j,k);setSync(AUTH?'Tersinkron · mode panitia':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
 async function api(body){if(!canWrite())return;busy++;setSync('Menyimpan…');
  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key:KEY})});const j=await r.json();busy--;if(!j.ok)throw new Error(j.error||'Gagal');if(!busy)apply(j);setSync('Tersimpan')}
  catch(e){busy=Math.max(0,busy-1);setSync('Gagal menyimpan: '+e.message);load()}}
