@@ -214,10 +214,18 @@ td select:disabled,td input:disabled{opacity:.65}
  <p class="sub">Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027. Status kontak diubah oleh pengurus; status “Diterima” dan nominal hanya oleh bendahara.</p>
  <p class="lock" id="donLocked">Daftar donatur hanya untuk pengurus. Masuk dengan kode panitia untuk membukanya.</p>
  <div id="donWrap" hidden>
+  <details class="box" id="donAddBox"><summary>Tambah donatur baru</summary>
+   <form class="frm" id="donAddF">
+    <label class="full">Nama donatur<input id="daNama" maxlength="120" required placeholder="PT Contoh Jaya / Bu Siti"></label>
+    <label>Jenis<select id="daJenis"><option>Warga</option><option>Perusahaan</option></select></label>
+    <label>Tim penanggung jawab<select id="daTim"></select></label>
+    <label class="full">Keterangan / lokasi (opsional)<input id="daKet" maxlength="150" placeholder="RT 11, Alumni Harisma, dll."></label>
+    <div class="full"><button class="btn" id="daBtn">Simpan donatur</button></div>
+   </form></details>
   <div class="filters" id="donF"></div>
   <div class="filters"><input class="srch" id="q" type="search" placeholder="Cari nama donatur…" aria-label="Cari donatur"></div>
   <div class="dsum" id="dsum"></div>
-  <table class="stack" id="dt"><thead><tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th></tr></thead><tbody></tbody></table>
+  <table class="stack" id="dt"><thead></thead><tbody></tbody></table>
  </div>
 </div></section>
 
@@ -248,11 +256,14 @@ td select:disabled,td input:disabled{opacity:.65}
 .not>summary b{font-size:18px;color:#fff}.not>summary span{font-size:14px;color:var(--gold)}
 .not .pre{margin-top:14px;font-size:15px;color:#eef3e6;line-height:1.65}
 .not .lnk{color:var(--gold)}.not .lnk.red{color:#ef8a7c}
+.nctl{display:flex;gap:10px;margin-bottom:8px}.nctl .lnk{color:var(--gold)}
+.not .pv{font-size:14px;color:#cfdcc8;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.not[open] .pv{display:none}
+.not>summary::after{content:"Buka ▾";font-size:13px;color:var(--gold);font-weight:600;margin-top:4px}.not[open]>summary::after{content:"Tutup ▴"}
 .bph{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:#dfe8d6}.bph b{color:#fff;font-weight:600}
 </style>
 <section id="notulen"><div class="w">
  <h2>Notulensi rapat</h2>
- <p class="sub">Catatan tiap rapat dari sekretaris. Notulensi terbaru terbuka di paling atas.</p>
+ <p class="sub">Catatan tiap rapat dari sekretaris, terbaru di paling atas. Klik judul untuk membuka atau menutup.</p>
  <details class="box" id="notBox" hidden><summary>Tulis atau ubah notulensi</summary>
   <form class="frm" id="notF"><input type="hidden" id="notId">
    <label class="full">Judul rapat<input id="notJudul" maxlength="150" required placeholder="Rapat Umum: follow up progress"></label>
@@ -261,6 +272,7 @@ td select:disabled,td input:disabled{opacity:.65}
    <label class="full">Isi notulensi<textarea id="notIsi" style="min-height:260px" maxlength="20000" required placeholder="Tulis per poin; baris baru tetap tersimpan."></textarea></label>
    <div class="full"><button class="btn" id="notBtn">Simpan notulensi</button> <button type="button" class="lnk" id="notReset">Kosongkan</button></div>
   </form></details>
+ <div class="nctl"><button type="button" class="lnk" id="notOpenAll">Buka semua</button><button type="button" class="lnk" id="notCloseAll">Tutup semua</button></div>
  <div id="notList"></div>
  <div class="bph"><span>Ketua Pelaksana <b>Richo Hasbilah</b></span><span>Wakil Ketua <b>Wandi Raihan</b></span><span>Sekretaris <b>Denissa Ayu F., Senia</b></span><span>Bendahara <b>Shakira Keyla P.</b></span></div>
 </div></section>
@@ -315,6 +327,7 @@ const DANA_AWAL=5000000;
 const KEG=[...P.map(p=>[p[0],p[1]]),['umum','Umum / lain-lain']];
 const KN=Object.fromEntries(KEG),RAB=Object.fromEntries(P.map(p=>[p[0],p[5]])),PT=Object.fromEntries(P.map(p=>[p[0],p[2]]));
 const JENIS={anggaran:'Tambahan anggaran',pengeluaran:'Pengeluaran',pemasukan:'Pemasukan lain'};
+const TIM_LABELS=['Top Man (Imarah)','Fikrah','Atha','Qudwah','Widad','Khidmah'];
 const TEAM_OF_LABEL={Fikrah:'fikrah',Atha:'atha',Qudwah:'qudwah',Widad:'widad',Khidmah:'khidmah'};
 
 const $=id=>document.getElementById(id);
@@ -330,6 +343,7 @@ const fmtD=s=>isD(s)?day(s).toLocaleDateString('id-ID',{day:'numeric',month:'sho
 const fmtL=s=>isD(s)?day(s).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
 const num=v=>Number(String(v).replace(/\D/g,''))||0;
 
+const NOPEN=new Set();let pastOpen=false;
 let S={},TASKS=[],DONORS=[],FIN=[],ANN=[],NOT=[],SUM=null,ROLE=null,team='all',dteam='all',pend=false,busy=0;
 let KEY='';try{KEY=localStorage.getItem('harisma_kode')||''}catch(e){}
 const val=(k,d)=>S[k]!==undefined?S[k]:d;
@@ -338,6 +352,7 @@ const canTask=p=>lv()==='pimpinan'||lv()==='sekretaris'||(lv()==='divisi'&&PT[p]
 const canMeet=()=>lv()==='pimpinan'||lv()==='sekretaris';
 const canFin=()=>lv()==='bendahara';
 const canDonor=d=>!!ROLE&&(lv()!=='divisi'||TEAM_OF_LABEL[d.tim]===ROLE.team);
+const canDelDonor=d=>!!ROLE&&lv()!=='divisi'&&(lv()==='bendahara'||d.status!=='Diterima');
 function setSync(t){$('sync').textContent=t}
 
 /* ---- koneksi ---- */
@@ -361,6 +376,7 @@ function renderAuth(){
  $('who').innerHTML=ROLE?`<span class="rb">${esc(ROLE.label)}</span><button class="lnk" id="logout">Keluar</button>`:`<button class="lnk" id="loginBtn">Masuk panitia</button>`;
  $('annBox').hidden=!canMeet();$('notBox').hidden=!canMeet();$('finBox').hidden=!canFin();
  $('donWrap').hidden=!ROLE;$('donLocked').hidden=!!ROLE;
+ if(ROLE){const opts=TIM_LABELS.filter(t=>lv()!=='divisi'||TEAM_OF_LABEL[t]===ROLE.team);$('daTim').innerHTML=opts.map(t=>`<option>${esc(t)}</option>`).join('')}
  if(ROLE)$('loginPanel').hidden=true;
 }
 
@@ -369,7 +385,7 @@ function renderAnn(){
  const list=[...ANN].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
  const up=list.filter(a=>!isD(a.tanggal)||dleft(a.tanggal)>=0),past=list.filter(a=>isD(a.tanggal)&&dleft(a.tanggal)<0).reverse();
  const card=a=>`<article class="ann"><div class="annD"><b>${isD(a.tanggal)?day(a.tanggal).getDate():'–'}</b><span>${isD(a.tanggal)?day(a.tanggal).toLocaleDateString('id-ID',{month:'short'}):''}</span></div><div><h3>${esc(a.judul)}</h3><p class="meta">${[fmtL(a.tanggal),a.waktu,a.tempat].filter(Boolean).map(esc).join(' · ')}${isD(a.tanggal)&&dleft(a.tanggal)>=0?` · <b>${dleft(a.tanggal)===0?'hari ini':dleft(a.tanggal)+' hari lagi'}</b>`:''}</p>${a.isi?`<p class="pre">${esc(a.isi)}</p>`:''}${canMeet()?`<div class="acts"><button class="lnk" data-ae="${esc(a.id)}">Ubah</button><button class="lnk red" data-ad="${esc(a.id)}">Hapus</button></div>`:''}</div></article>`;
- $('annList').innerHTML=(up.length?up.map(card).join(''):'<p class="empty">Belum ada pengumuman rapat yang akan datang.</p>')+(past.length?`<details class="past"><summary>Pengumuman lalu (${past.length})</summary>${past.map(card).join('')}</details>`:'');
+ $('annList').innerHTML=(up.length?up.map(card).join(''):'<p class="empty">Belum ada pengumuman rapat yang akan datang.</p>')+(past.length?`<details class="past" id="pastBox" ${pastOpen?'open':''}><summary>Pengumuman lalu (${past.length})</summary>${past.map(card).join('')}</details>`:'');
 }
 
 /* ---- kegiatan ---- */
@@ -408,11 +424,12 @@ function renderFin(){
 function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
  if(ROLE){
- const q=$('q').value.trim().toLowerCase(),isB=canFin();
+ const q=$('q').value.trim().toLowerCase(),isB=canFin(),del=lv()!=='divisi';
+ $('dt').tHead.innerHTML=`<tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th>${del?'<th></th>':''}</tr>`;
  const rows=DONORS.filter(d=>(dteam==='all'||d.tim===dteam)&&(!q||String(d.nama).toLowerCase().includes(q)));
  $('dt').tBodies[0].innerHTML=rows.map(d=>{const st=d.status||ST[0],nom=+d.nominal||0,c=d.jenis==='Perusahaan',lockR=!isB&&st==='Diterima',ok=canDonor(d)&&!lockR;
   const opts=ST.filter(l=>isB||l!=='Diterima'||st==='Diterima');
-  return`<tr><td><b>${esc(d.nama)}</b> <span class="tp ${c?'c':''}">${esc(d.jenis)}</span></td><td>${esc(d.tim)}</td><td>${esc(c?'':d.keterangan)}</td><td><select data-ds="${esc(d.id)}" ${ok?'':'disabled'} aria-label="Status ${esc(d.nama)}">${opts.map(l=>`<option ${st===l?'selected':''}>${l}</option>`).join('')}</select></td><td><input inputmode="numeric" data-dn="${esc(d.id)}" value="${nom?nom.toLocaleString('id-ID'):''}" placeholder="0" ${isB?'':'disabled'} aria-label="Nominal ${esc(d.nama)}"></td></tr>`}).join('')||'<tr><td colspan="5">Tidak ada donatur yang cocok.</td></tr>';
+  return`<tr><td><b>${esc(d.nama)}</b> <span class="tp ${c?'c':''}">${esc(d.jenis)}</span></td><td>${esc(d.tim)}</td><td>${esc(c?'':d.keterangan)}</td><td><select data-ds="${esc(d.id)}" ${ok?'':'disabled'} aria-label="Status ${esc(d.nama)}">${opts.map(l=>`<option ${st===l?'selected':''}>${l}</option>`).join('')}</select></td><td><input inputmode="numeric" data-dn="${esc(d.id)}" value="${nom?nom.toLocaleString('id-ID'):''}" placeholder="0" ${isB?'':'disabled'} aria-label="Nominal ${esc(d.nama)}"></td>${del?`<td>${canDelDonor(d)?`<button class="lnk red" data-dd="${esc(d.id)}" aria-label="Hapus donatur ${esc(d.nama)}">Hapus</button>`:''}</td>`:''}</tr>`}).join('')||`<tr><td colspan="${del?6:5}">Tidak ada donatur yang cocok.</td></tr>`;
  const cnt=l=>DONORS.filter(d=>(d.status||ST[0])===l).length;
  const pledged=DONORS.filter(d=>d.status!=='Diterima'&&d.status!=='Ditolak').reduce((s,d)=>s+(+d.nominal||0),0);
  $('dsum').innerHTML=`<span><b>${DONORS.length}</b> donatur</span><span><b>${cnt(ST[0])}</b> belum dihubungi</span><span><b>${cnt('Proposal diserahkan')+cnt('Menunggu jawaban')}</b> dalam proses</span><span><b>${cnt('Diterima')}</b> diterima</span>${pledged?`<span>Komitmen belum diterima: <b>${rp(pledged)}</b></span>`:''}`;
@@ -425,7 +442,8 @@ function renderTL(){const w=canMeet();$('tl').innerHTML=MT.map(([id,iso,t,s])=>{
  return`<div class="tr ${ok?'ok':''} ${late?'late':''}"><div class="d">${fmtD(iso)}</div><div class="dot"><input type="checkbox" data-m="${id}" ${ok?'checked':''} ${w?'':'disabled'} aria-label="${esc(t)} selesai"></div><div class="c"><b>${t}</b><small>${s?s+' · ':''}${L<0?(ok?'Terlaksana':'Lewat tanggal'):L===0?'Hari ini':L+' hari lagi'}</small></div></div>`}).join('')}
 function renderNot(){
  const list=[...NOT].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))),w=canMeet();
- $('notList').innerHTML=list.map((n,i)=>`<details class="not" ${i===0?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span></summary><div class="pre">${esc(n.isi)}</div>${w?`<div class="acts"><button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button></div>`:''}</details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
+ const pv=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3).join(' · ');
+ $('notList').innerHTML=list.map(n=>`<details class="not" data-id="${esc(n.id)}" ${NOPEN.has(n.id)?'open':''}><summary><b>${esc(n.judul||'Rapat')}</b><span>${esc(fmtL(n.tanggal))}${(n.hadir||n.izin)?` · ${+n.hadir||0} hadir, ${+n.izin||0} izin`:''}</span><span class="pv">${esc(pv(n.isi))}</span></summary><div class="pre">${esc(n.isi)}</div>${w?`<div class="acts"><button class="lnk" data-ne="${esc(n.id)}">Ubah</button><button class="lnk red" data-nd="${esc(n.id)}">Hapus</button></div>`:''}</details>`).join('')||'<p style="color:#dfe8d6">Belum ada notulensi.</p>';
 }
 
 function renderTop(){
@@ -461,6 +479,7 @@ $('progs').addEventListener('submit',e=>{e.preventDefault();const f=e.target.clo
 $('tl').addEventListener('change',e=>{const c=e.target.closest('[data-m]');if(c)save(c.dataset.m,c.checked)});
 $('donF').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(!b)return;dteam=b.dataset.dt;renderDonF();renderDonors()});
 $('q').addEventListener('input',renderDonors);
+$('dt').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(!b)return;const d=DONORS.find(x=>x.id===b.dataset.dd);if(d&&confirm('Hapus donatur "'+d.nama+'"?'))api({action:'delDonor',id:d.id})});
 $('dt').addEventListener('change',e=>{const s=e.target.closest('[data-ds]'),n=e.target.closest('[data-dn]');if(!s&&!n)return;
  const el=s||n,id=el.dataset.ds||el.dataset.dn,d=DONORS.find(x=>x.id===id);if(!d)return;
  if(s)d.status=s.value;else d.nominal=num(n.value);
@@ -479,6 +498,12 @@ $('annList').addEventListener('click',e=>{const ed=e.target.closest('[data-ae]')
 const notClear=()=>{for(const i of['notId','notJudul','notTgl','notHadir','notIzin','notIsi'])$(i).value=''};
 $('notF').addEventListener('submit',e=>{e.preventDefault();sub('notF','notBtn',{action:'saveNot',id:$('notId').value,judul:$('notJudul').value.trim(),tanggal:$('notTgl').value,hadir:$('notHadir').value,izin:$('notIzin').value,isi:$('notIsi').value},notClear)});
 $('notReset').addEventListener('click',notClear);
+$('notList').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.not'))return;d.open?NOPEN.add(d.dataset.id):NOPEN.delete(d.dataset.id)},true);
+$('notOpenAll').addEventListener('click',()=>{NOT.forEach(n=>NOPEN.add(n.id));renderNot()});
+$('notCloseAll').addEventListener('click',()=>{NOPEN.clear();renderNot()});
+$('annList').addEventListener('toggle',e=>{if(e.target.id==='pastBox')pastOpen=e.target.open},true);
+$('donAddF').addEventListener('submit',e=>{e.preventDefault();const nama=$('daNama').value.trim();if(!nama)return;
+ sub('donAddF','daBtn',{action:'addDonor',nama,jenis:$('daJenis').value,tim:$('daTim').value,keterangan:$('daKet').value.trim()},()=>{$('daNama').value='';$('daKet').value='';setSync('Donatur ditambahkan')})});
 $('notList').addEventListener('click',e=>{const ed=e.target.closest('[data-ne]'),dl=e.target.closest('[data-nd]');
  if(ed){const n=NOT.find(x=>x.id===ed.dataset.ne);if(!n)return;$('notId').value=n.id;$('notJudul').value=n.judul;$('notTgl').value=isD(n.tanggal)?n.tanggal:'';$('notHadir').value=n.hadir||'';$('notIzin').value=n.izin||'';$('notIsi').value=n.isi;$('notBox').open=true;$('notBox').scrollIntoView({behavior:'smooth'})}
  if(dl&&confirm('Hapus notulensi ini?'))api({action:'delNot',id:dl.dataset.nd})});
