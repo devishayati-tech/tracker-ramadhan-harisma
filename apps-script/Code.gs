@@ -318,7 +318,7 @@ function payload_(role) {
   }));
   const keuangan = rows_(sheet_(SH.fin)).filter(r => r[0]).map(r => ({
     id: String(r[0]), jenis: String(r[1]), kegiatan: String(r[2]), uraian: String(r[3] || ''),
-    nominal: Number(r[4]) || 0, tanggal: dstr_(r[5]), hasNota: !!r[8], nota: role ? String(r[8] || '') : ''
+    nominal: Number(r[4]) || 0, tanggal: dstr_(r[5]), hasNota: !!r[8], nota: String(r[8] || '')
   }));
   const pengumuman = rows_(sheet_(SH.ann)).filter(r => r[0]).map(r => ({
     id: String(r[0]), judul: String(r[1] || ''), tanggal: dstr_(r[2]), waktu: tstr_(r[3]),
@@ -329,7 +329,7 @@ function payload_(role) {
     izin: Number(r[4]) || 0, isi: String(r[5] || ''), absensi: parse_(r[8])
   }));
   const panitia = rows_(sheet_(SH.pan)).filter(r => r[0]).map(r => ({ id: String(r[0]), nama: String(r[1]) }));
-  // Pengunjung tanpa kode hanya menerima angka ringkasan donatur, tanpa nama/alamat
+  // Daftar donatur dan link nota terlihat oleh semua yang membuka situs; perubahan tetap dicek per peran
   const summary = {
     count: donors.length,
     reached: donors.filter(d => d.status !== STATUS[0]).length,
@@ -337,9 +337,8 @@ function payload_(role) {
   };
   const out = {
     ok: true, role: role ? Object.assign({ id: role }, ROLES[role]) : null,
-    state: state, tasks: tasks, keuangan: keuangan, pengumuman: pengumuman, notulensi: notulensi, panitia: panitia, summary: summary
+    state: state, tasks: tasks, donors: donors, keuangan: keuangan, pengumuman: pengumuman, notulensi: notulensi, panitia: panitia, summary: summary
   };
-  if (role) out.donors = donors;
   return out;
 }
 
