@@ -267,7 +267,7 @@ td select:disabled,td input:disabled{opacity:.65}
 
 <section id="donatur"><div class="w">
  <h2>Donatur</h2>
- <p class="sub">Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027. Status kontak diubah oleh pengurus; status “Diterima” dan nominal hanya oleh bendahara.</p>
+ <p class="sub">Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027. Semua panitia bisa melihat daftar ini. Status kontak diubah oleh pengurus (masuk dengan kode); status “Diterima” dan nominal hanya oleh bendahara.</p>
  <p class="lock" id="donLocked">Daftar donatur hanya untuk pengurus. Masuk dengan kode panitia untuk membukanya.</p>
  <div id="donWrap" hidden>
   <details class="box" id="donAddBox"><summary>Tambah donatur baru</summary>
@@ -449,7 +449,7 @@ tick();setInterval(tick,1000);
 function renderAuth(){
  $('who').innerHTML=ROLE?`<span class="rb">${esc(ROLE.label)}</span><button class="lnk" id="logout">Keluar</button>`:`<button class="lnk" id="loginBtn">Masuk panitia</button>`;
  $('annBox').hidden=!canMeet();$('notBox').hidden=!canMeet();$('finBox').hidden=!canFin();
- $('donWrap').hidden=!ROLE;$('donLocked').hidden=!!ROLE;
+ $('donWrap').hidden=false;$('donLocked').hidden=true;
  if(ROLE){const opts=TIM_LABELS.filter(t=>lv()!=='divisi'||TEAM_OF_LABEL[t]===ROLE.team);$('daTim').innerHTML=opts.map(t=>`<option>${esc(t)}</option>`).join('')}
  if(ROLE)$('loginPanel').hidden=true;
 }
@@ -534,8 +534,9 @@ function renderTpoc(){const L=FIN.filter(f=>f.jenis==='tpoc').sort((a,b)=>String
  addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});setTimeout(pick,300)})();
 function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],['__fu','Perlu follow-up'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
- if(ROLE){
- const q=$('q').value.trim().toLowerCase(),isB=canFin(),del=lv()!=='divisi';
+ {
+ $('donAddBox').hidden=!ROLE;
+ const q=$('q').value.trim().toLowerCase(),isB=canFin(),del=!!ROLE&&lv()!=='divisi';
  $('dt').tHead.innerHTML=`<tr><th>Donatur</th><th>Tim</th><th>Keterangan</th><th>Status</th><th>Nominal (Rp)</th><th>Tindak lanjut</th>${del?'<th></th>':''}</tr>`;
  const rows=DONORS.filter(d=>(dteam==='all'||(dteam==='__fu'?needFU(d):d.tim===dteam))&&(!q||String(d.nama).toLowerCase().includes(q)));
  const fuCell=d=>{const ds=daysSince(d.kontak),f=needFU(d);return`<div class="fu">${f?'<span class="flag">Perlu follow-up</span>':''}${d.tgl_serah?`<small>Diserahkan ${esc(fmtD(d.tgl_serah))}</small>`:''}${ds!==null?`<small>Kontak terakhir: ${ds===0?'hari ini':ds+' hari lalu'}</small>`:''}${d.petugas?`<small>Petugas: ${esc(d.petugas)}</small>`:''}${d.catatan?`<small>“${esc(d.catatan.length>70?d.catatan.slice(0,70)+'…':d.catatan)}”</small>`:''}${canDonor(d)?`<button class="lnk" data-dfu="${esc(d.id)}" style="justify-self:start">Catat tindak lanjut</button>`:''}</div>`};
@@ -596,7 +597,7 @@ function buildReport(){const F=finAgg(),a={},r={};for(const f of FIN){const n=+f
  <h2>Ringkasan dana</h2><table><tbody><tr><td>Total anggaran (RAB + tambahan)</td><td class="n">${rp(F.bud)}</td></tr><tr><td>Dana awal DKM Al-Muslimin</td><td class="n">${rp(DANA_AWAL)}</td></tr><tr><td>Donasi diterima</td><td class="n">${rp(F.don)}</td></tr><tr><td>TPOC (The Power of Coin)</td><td class="n">${rp(F.tp)}</td></tr><tr><td>Pemasukan lain</td><td class="n">${rp(F.inc)}</td></tr><tr><td><b>Total dana masuk</b></td><td class="n"><b>${rp(F.masuk)}</b></td></tr><tr><td><b>Total realisasi belanja</b></td><td class="n"><b>${rp(F.real)}</b></td></tr><tr><td><b>Saldo kas</b></td><td class="n"><b>${rp(F.masuk-F.real)}</b></td></tr></tbody></table>
  <h2>Anggaran dan realisasi per kegiatan</h2><table><thead><tr><th>Kegiatan</th><th class="n">RAB</th><th class="n">Tambahan</th><th class="n">Total anggaran</th><th class="n">Realisasi</th><th class="n">Sisa</th><th class="n">%</th></tr></thead><tbody>${rows.map(x=>{const t=x.rab+x.add;return`<tr><td>${esc(x.n)}</td><td class="n">${rp(x.rab)}</td><td class="n">${rp(x.add)}</td><td class="n">${rp(t)}</td><td class="n">${rp(x.real)}</td><td class="n">${rp(t-x.real)}</td><td class="n">${t?Math.round(x.real/t*100):0}%</td></tr>`}).join('')}</tbody></table>
  <h2>Rincian transaksi</h2>${byKeg.length?byKeg.map(([n,l])=>`<p style="margin:8px 0 2px"><b>${esc(n)}</b></p><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Uraian</th><th class="n">Nominal</th><th>Nota</th></tr></thead><tbody>${l.map(f=>`<tr><td>${esc(fmtD(f.tanggal))}</td><td>${esc(JENIS[f.jenis]||f.jenis)}</td><td>${esc(f.uraian)}</td><td class="n">${rp(+f.nominal||0)}</td><td>${f.hasNota?'Ada':'–'}</td></tr>`).join('')}</tbody></table>`).join(''):'<p>Belum ada transaksi.</p>'}
- ${ROLE?`<h2>Donasi diterima</h2>${recv.length?`<table><thead><tr><th>Donatur</th><th>Tim</th><th class="n">Nominal</th></tr></thead><tbody>${recv.map(d=>`<tr><td>${esc(d.nama)}</td><td>${esc(d.tim)}</td><td class="n">${rp(+d.nominal||0)}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada donasi diterima.</p>'}`:''}
+ <h2>Donasi diterima</h2>${recv.length?`<table><thead><tr><th>Donatur</th><th>Tim</th><th class="n">Nominal</th></tr></thead><tbody>${recv.map(d=>`<tr><td>${esc(d.nama)}</td><td>${esc(d.tim)}</td><td class="n">${rp(+d.nominal||0)}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada donasi diterima.</p>'}
  <div class="sig"><div>Ketua Pelaksana<b>Richo Hasbilah</b></div><div>Bendahara<b>Shakira Keyla P.</b></div></div>`}
 
 /* ---- file nota ---- */
