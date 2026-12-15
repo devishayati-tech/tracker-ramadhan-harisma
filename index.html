@@ -13,6 +13,22 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:700}h3{font-size:20px}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0}
+section.sc{padding-block:20px}
+.sh{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:6px 0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:12px}
+.sh:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.sh .st{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sh .ss{font-family:Poppins,system-ui,sans-serif;font-size:14px;line-height:1.4;font-weight:500;color:var(--mut);display:none}
+section.sc .sh .ss{display:block}
+#notulen .sh .ss{color:#cfdcc8}
+.sh .cv{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s,background .2s}
+.sh:hover .cv{background:#00000008}
+#notulen .sh .cv{border-color:#ffffff33}
+.sh .cv svg{width:18px;height:18px}
+section:not(.sc) .sh .cv{transform:rotate(180deg)}
+section.sc .sb{display:none}
+.sb{padding-top:6px}
+.sall{display:flex;justify-content:flex-end;gap:14px;font-size:13px;padding-top:14px}
+.sall button{background:none;border:0;color:var(--hi);cursor:pointer;font:inherit;font-weight:600;padding:6px 2px}
 .sub{color:var(--mut);margin:6px 0 24px;max-width:70ch}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -543,6 +559,33 @@ function renderTpoc(){const L=FIN.filter(f=>f.jenis==='tpoc').sort((a,b)=>String
  let cur=null;const set=id=>{if(id===cur)return;cur=id;for(const a of links){const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const r=a.offsetLeft-L.clientWidth/2+a.offsetWidth/2;L.scrollTo({left:r,behavior:'smooth'})}}};
  const pick=()=>{const y=innerHeight*.3;let best=null;for(const s of secs){const t=s.getBoundingClientRect();if(t.top<=y&&t.bottom>y)best=s.id}if(!best&&secs.length&&secs[0].getBoundingClientRect().top>y)best=null;best?set(best):(cur&&set(''))};
  addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});setTimeout(pick,300)})();
+/* ---- bagian bisa dibuka-tutup ---- */
+const SEC_IDS=['pengumuman','kegiatan','keuangan','tpoc','donatur','rapat','notulen','jadwal'];
+const SEC_DEF={pengumuman:true};
+let SEC_OPEN={};try{SEC_OPEN=JSON.parse(localStorage.getItem('secOpen')||'{}')}catch(_){}
+const isOpen=id=>id in SEC_OPEN?SEC_OPEN[id]:!!SEC_DEF[id];
+function setOpen(id,o,save=true){const s=document.getElementById(id);if(!s)return;s.classList.toggle('sc',!o);const b=s.querySelector('.sh');b&&b.setAttribute('aria-expanded',o);if(save){SEC_OPEN[id]=o;try{localStorage.setItem('secOpen',JSON.stringify(SEC_OPEN))}catch(_){}}}
+(function(){const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ for(const id of SEC_IDS){const s=document.getElementById(id);if(!s)continue;const w=s.querySelector('.w'),h2=w&&w.querySelector(':scope>h2');if(!h2)continue;
+  const body=document.createElement('div');body.className='sb';body.id=id+'-isi';
+  while(h2.nextSibling)body.appendChild(h2.nextSibling);
+  const t=h2.textContent;h2.innerHTML=`<button type="button" class="sh" aria-controls="${id}-isi"><span class="st"><span>${esc(t)}</span><span class="ss" id="${id}-ss"></span></span><span class="cv">${chev}</span></button>`;
+  w.appendChild(body);h2.querySelector('.sh').addEventListener('click',()=>setOpen(id,s.classList.contains('sc')));setOpen(id,isOpen(id),false)}
+ const all=document.createElement('div');all.className='w sall';all.innerHTML='<button type="button" id="openAll">Buka semua bagian</button><button type="button" id="closeAll">Tutup semua</button>';
+ const first=document.getElementById(SEC_IDS[0]);first.parentNode.insertBefore(all,first);
+ $('openAll').onclick=()=>SEC_IDS.forEach(i=>setOpen(i,true));$('closeAll').onclick=()=>SEC_IDS.forEach(i=>setOpen(i,false));
+ const go=h=>{const id=(h||'').replace('#','');if(SEC_IDS.includes(id))setOpen(id,true)};
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>go(a.getAttribute('href'))));
+ addEventListener('hashchange',()=>go(location.hash));if(location.hash){go(location.hash);setTimeout(()=>{const e=document.querySelector(location.hash);e&&e.scrollIntoView()},60)}})();
+function renderSecSum(){const S=(id,t)=>{const e=document.getElementById(id+'-ss');if(e)e.textContent=t};const tryS=(id,f)=>{try{S(id,f())}catch(_){S(id,'')}};
+ tryS('pengumuman',()=>{const n=ANN.filter(a=>isD(a.tanggal)&&dleft(a.tanggal)>=0).sort((a,b)=>day(a.tanggal)-day(b.tanggal))[0];return n?`Berikutnya: ${n.judul} · ${fmtL(n.tanggal)}${n.waktu?' · '+n.waktu:''}`:'Belum ada pengumuman rapat yang akan datang'});
+ tryS('kegiatan',()=>{const ps=P.map(p=>progOf(p).pct),avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);let late=0;for(const p of P)for(const i of progOf(p).items){if(dueCls(metaOf(i.id),i.d)==='late')late++}return`Progres rata-rata ${avg}% dari ${P.length} kegiatan${late?' · '+late+' tugas lewat tenggat':''}`});
+ tryS('keuangan',()=>{const F=finAgg();return`Dana masuk ${rp(F.masuk)} · realisasi ${rp(F.real)} · saldo ${rp(F.masuk-F.real)}`});
+ tryS('tpoc',()=>{const L=FIN.filter(f=>f.jenis==='tpoc');return L.length?`Terkumpul ${rp(L.reduce((s,f)=>s+(+f.nominal||0),0))} dari ${L.length} setoran`:'Belum ada setoran tercatat'});
+ tryS('donatur',()=>{const r=DONORS.filter(d=>d.status==='Diterima').length,fu=DONORS.filter(needFU).length,b=DONORS.filter(d=>(d.status||ST[0])===ST[0]).length;return`${DONORS.length} donatur · ${b} belum dihubungi · ${r} diterima${fu?' · '+fu+' perlu follow-up':''}`});
+ tryS('rapat',()=>{const n=MT.filter(m=>dleft(m[1])>=0).sort((a,b)=>day(a[1])-day(b[1]))[0];return n?`Berikutnya: ${n[2]} · ${fmtD(n[1])} (${dleft(n[1])===0?'hari ini':dleft(n[1])+' hari lagi'})`:'Semua agenda sudah lewat'});
+ tryS('notulen',()=>{const L=[...NOT].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));return L.length?`${L.length} notulensi · terakhir ${fmtD(L[0].tanggal)}`:'Belum ada notulensi'});
+ S('jadwal','Kulsub, tarawih, takjil, imam subuh: segera hadir')}
 function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],['__fu','Perlu follow-up'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
  {
@@ -596,7 +639,7 @@ function renderTop(){
  $('next').textContent=up?`Agenda terdekat: ${up[1]} · ${fmtD(up[0])} (${dleft(up[0])===0?'hari ini':dleft(up[0])+' hari lagi'})`:'Selamat Idul Fitri';
 }
 function editing(){const a=document.activeElement;return a&&a.matches&&a.matches('#progs input:not([type=checkbox]),#dt select,#dt input:not([type=checkbox]),#dt textarea')}
-function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop()}
+function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop();renderSecSum()}
 
 /* ---- cetak laporan ---- */
 function buildReport(){const F=finAgg(),a={},r={};for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n}
