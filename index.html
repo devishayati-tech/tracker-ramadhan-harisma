@@ -461,12 +461,12 @@ const KONFIRMASI='Sekretaris @senia';
 function sapa(){const j=new Date().getHours();return j<11?'pagi':j<15?'siang':j<18?'sore':'malam'}
 function annText(a){const w=String(a.waktu||'').trim(),wt=w&&!/[-–]|selesai/i.test(w)?w+' - Selesai':w;
  const ag=String(a.isi||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>/^\d+[.)]/.test(s)?s:'- '+s.replace(/^[-*•]\s*/,''));
- return ['📢 '+String(a.judul||'Rapat').toUpperCase()+' 📢','',
+ return ['*'+String(a.judul||'Rapat').toUpperCase()+'*','',
   'Bismillah.. selamat '+sapa()+' aa/teteh dan teman-teman semuaa! Dimohon kehadirannya untuk seluruh Panitia Ramadhan pada:','',
-  ...(isD(a.tanggal)?['🗓️ '+fmtL(a.tanggal)]:[]),...(wt?['⏰ '+wt]:[]),...(a.tempat?['📍 '+a.tempat]:[]),
-  ...(ag.length?['','💬 Pembahasan Rapat 💬',...ag]:[]),
-  '','Konfirmasi kehadiran 📞: '+KONFIRMASI,'',
-  'Diharapkan semua dapat hadir tepat waktu dengan toleransi keterlambatan 15 menit. Terima kasih banyak semuanya! Semangat terus menuju Ramadhan! 🌙','',
+  ...(isD(a.tanggal)?['Hari/tanggal : '+fmtL(a.tanggal)]:[]),...(wt?['Waktu : '+wt]:[]),...(a.tempat?['Tempat : '+a.tempat]:[]),
+  ...(ag.length?['','*Pembahasan Rapat:*',...ag]:[]),
+  '','Konfirmasi kehadiran: '+KONFIRMASI,'',
+  'Diharapkan semua dapat hadir tepat waktu dengan toleransi keterlambatan 15 menit. Terima kasih banyak semuanya! Semangat terus menuju Ramadhan!','',
   'Info & progres Ramadhan: '+SITE].join('\n')}
 function renderAnn(){
  const list=[...ANN].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
