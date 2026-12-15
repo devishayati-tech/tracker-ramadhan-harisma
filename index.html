@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tracker Ramadhan 1448 H HARISMA</title>
+<title>Tracker Ramadhan HARISMA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Satisfy&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ nav b,nav a,#sync,#who{flex:none}nav b{font-weight:700;margin-right:10px}nav a{c
 #loginPanel p{margin:0;font-size:13px;flex-basis:100%;color:#dfe8d6}
 @media(max-width:900px){nav{position:static}}
 </style>
-<nav><div class="w"><b>HARISMA · Ramadhan 1448 H</b><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
+<nav><div class="w"><b>Tracker Ramadhan HARISMA</b><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#tpoc">TPOC</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
 <datalist id="panList"></datalist>
 <div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Tiap pengurus punya kode sendiri. Tanpa kode, halaman tetap bisa dilihat kecuali daftar donatur.</p></form></div>
 
@@ -199,7 +199,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <p class="sub">Anggaran awal dari RAB proposal, ditambah tambahan anggaran yang dicatat bendahara. Realisasi diisi bendahara dari setiap pengeluaran.</p>
  <details class="box" id="finBox" hidden><summary>Catat transaksi (bendahara)</summary>
   <form class="frm" id="finF">
-   <label>Jenis<select id="finJenis"><option value="pengeluaran">Pengeluaran (realisasi)</option><option value="anggaran">Tambahan anggaran</option><option value="pemasukan">Pemasukan lain (HTM, infaq, dll.)</option></select></label>
+   <label>Jenis<select id="finJenis"><option value="pengeluaran">Pengeluaran (realisasi)</option><option value="anggaran">Tambahan anggaran</option><option value="pemasukan">Pemasukan lain (HTM, infaq, dll.)</option><option value="tpoc">TPOC (setoran santri)</option></select></label>
    <label>Kegiatan<select id="finKeg"></select></label>
    <label class="full">Uraian<input id="finUraian" maxlength="200" required placeholder="Beli piala 24 buah"></label>
    <label>Nominal (Rp)<input id="finNominal" inputmode="numeric" required placeholder="240.000"></label>
@@ -207,6 +207,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <label class="full">Foto / PDF nota (opsional)<input id="finFile" type="file" accept="image/*,application/pdf"></label>
    <div class="full"><button class="btn" id="finBtn">Simpan transaksi</button></div>
   </form></details>
+ <div class="src" id="finSrc"></div>
  <div class="fgrid">
   <div id="finRows"></div>
   <div class="tot" id="finTot"></div>
@@ -231,6 +232,34 @@ td select:disabled,td input:disabled{opacity:.65}
 .srch{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;flex:1 1 200px}
 .dsum{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin:12px 0}.dsum b{color:var(--ink)}
 </style>
+<section id="tpoc"><div class="w">
+ <h2>TPOC · The Power of Coin</h2>
+ <p class="sub">Penerimaan rutin mingguan dari santri madrasah untuk mendanai kegiatan Ramadhan. Dicatat oleh bendahara setiap kali setoran masuk.</p>
+ <details class="box" id="tpBox" hidden><summary>Catat setoran TPOC (bendahara)</summary>
+  <form class="frm" id="tpF">
+   <label>Tanggal setoran<input id="tpTgl" type="date" required></label>
+   <label>Nominal (Rp)<input id="tpNominal" inputmode="numeric" required placeholder="150.000"></label>
+   <label class="full">Keterangan<input id="tpKet" maxlength="200" placeholder="Minggu ke-2 · kelas 1–6"></label>
+   <div class="full"><button class="btn" id="tpBtn">Simpan setoran</button></div>
+  </form></details>
+ <div class="tpc" id="tpCards"></div>
+ <div class="tpg"><h3>Setoran per minggu</h3><div class="tpbars" id="tpBars"></div></div>
+ <table class="stack" id="tpTbl"><thead></thead><tbody></tbody></table>
+</div></section>
+<style>
+.tpc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 20px}
+.tpc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.tpc span{display:block;font-size:13px;color:var(--mut)}
+.tpc b{display:block;font-size:22px;font-variant-numeric:tabular-nums;margin-top:2px}.tpc small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.tpc .warn{color:var(--red);font-weight:600}
+.tpg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:20px}.tpg h3{font-size:15px;margin:0 0 10px}
+.tpbars{display:flex;align-items:flex-end;gap:6px;height:150px;overflow-x:auto;padding-bottom:2px}
+.tpbars .wk{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.tpbars .wk i{display:block;width:100%;max-width:46px;background:var(--gold);border-radius:6px 6px 2px 2px;min-height:3px}
+.tpbars .wk small{font-size:11px;color:var(--mut);white-space:nowrap}.tpbars .wk em{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+.src{margin:0 0 18px}.src .sb{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--soft)}.src .sb i{display:block;height:100%}
+.src .sl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:8px}.src .sl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.jn.tpoc{background:#e4ecf8;color:#24426b}
+</style>
+
 <section id="donatur"><div class="w">
  <h2>Donatur</h2>
  <p class="sub">Deadline pengajuan proposal ke seluruh donatur: 10 Januari 2027. Status kontak diubah oleh pengurus; status “Diterima” dan nominal hanya oleh bendahara.</p>
@@ -366,7 +395,7 @@ const ST=['Belum dihubungi','Proposal diserahkan','Menunggu jawaban','Diterima',
 const DANA_AWAL=5000000;
 const KEG=[...P.map(p=>[p[0],p[1]]),['umum','Umum / lain-lain']];
 const KN=Object.fromEntries(KEG),RAB=Object.fromEntries(P.map(p=>[p[0],p[5]])),PT=Object.fromEntries(P.map(p=>[p[0],p[2]]));
-const JENIS={anggaran:'Tambahan anggaran',pengeluaran:'Pengeluaran',pemasukan:'Pemasukan lain'};
+const JENIS={anggaran:'Tambahan anggaran',pengeluaran:'Pengeluaran',pemasukan:'Pemasukan lain',tpoc:'TPOC'};
 const TIM_LABELS=['Top Man (Imarah)','Fikrah','Atha','Qudwah','Widad','Khidmah'];
 const TEAM_OF_LABEL={Fikrah:'fikrah',Atha:'atha',Qudwah:'qudwah',Widad:'widad',Khidmah:'khidmah'};
 
@@ -452,16 +481,18 @@ function renderProgs(){
  ${w?`<form class="add" data-p="${p[0]}"><input type="text" placeholder="Tambah tugas…" aria-label="Tambah tugas ${p[1]}" maxlength="120"><button>Tambah</button></form>`:''}</article>`}).join('')}
 
 /* ---- keuangan ---- */
-function finAgg(){const a={},r={};let inc=0;for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;else if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n;else if(f.jenis==='pemasukan')inc+=n}
+function finAgg(){const a={},r={};let inc=0,tp=0;for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;else if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n;else if(f.jenis==='pemasukan')inc+=n;else if(f.jenis==='tpoc')tp+=n}
  const rows=KEG.map(([k,n])=>({k,n,bud:(RAB[k]||0)+(a[k]||0),add:a[k]||0,real:r[k]||0})).filter(x=>x.bud||x.real);
- const bud=rows.reduce((s,x)=>s+x.bud,0),real=rows.reduce((s,x)=>s+x.real,0),don=SUM?SUM.received:0,masuk=DANA_AWAL+don+inc;
- return{rows,bud,real,don,inc,masuk}}
+ const bud=rows.reduce((s,x)=>s+x.bud,0),real=rows.reduce((s,x)=>s+x.real,0),don=SUM?SUM.received:0,masuk=DANA_AWAL+don+inc+tp;
+ return{rows,bud,real,don,inc,tp,masuk}}
 function renderFin(){
  const F=finAgg();
  $('finRows').innerHTML=F.rows.sort((a,b)=>b.bud-a.bud).map(x=>{const pct=x.bud?Math.round(x.real/x.bud*100):(x.real?100:0),over=x.real>x.bud;
   return`<div class="frow"><div class="fh"><b>${esc(x.n)}</b><span>${rp(x.real)} / ${rp(x.bud)}</span></div><div class="ft"><i class="${over?'over':''}" style="width:${Math.min(100,pct)}%"></i></div><small class="${over?'over':''}">${over?'Melebihi anggaran '+rp(x.real-x.bud):pct+'% terpakai · sisa '+rp(x.bud-x.real)}${x.add?' · termasuk tambahan '+rp(x.add):''}</small></div>`}).join('');
  const saldo=F.masuk-F.real,kurang=F.bud-F.masuk;
- $('finTot').innerHTML=`<div><span>Total anggaran</span><b>${rp(F.bud)}</b></div><div><span>Realisasi belanja</span><b>${rp(F.real)}</b></div><div><span>Dana awal DKM</span><b>${rp(DANA_AWAL)}</b></div><div><span>Donasi diterima</span><b>${rp(F.don)}</b></div><div><span>Pemasukan lain</span><b>${rp(F.inc)}</b></div><div><span>Total dana masuk</span><b>${rp(F.masuk)}</b></div><div><span>Kekurangan dana dari anggaran</span><b class="${kurang>0?'neg':''}">${rp(Math.max(0,kurang))}</b></div><div class="big"><span>Saldo kas</span><span class="${saldo<0?'neg':''}">${rp(saldo)}</span></div>`;
+ $('finTot').innerHTML=`<div><span>Total anggaran</span><b>${rp(F.bud)}</b></div><div><span>Realisasi belanja</span><b>${rp(F.real)}</b></div><div><span>Dana awal DKM</span><b>${rp(DANA_AWAL)}</b></div><div><span>Donasi diterima</span><b>${rp(F.don)}</b></div><div><span>TPOC terkumpul</span><b>${rp(F.tp)}</b></div><div><span>Pemasukan lain</span><b>${rp(F.inc)}</b></div><div><span>Total dana masuk</span><b>${rp(F.masuk)}</b></div><div><span>Kekurangan dana dari anggaran</span><b class="${kurang>0?'neg':''}">${rp(Math.max(0,kurang))}</b></div><div class="big"><span>Saldo kas</span><span class="${saldo<0?'neg':''}">${rp(saldo)}</span></div>`;
+ const SRC=[['Dana awal DKM',DANA_AWAL,'#2f6b45'],['Donasi',F.don,'#c9a227'],['TPOC',F.tp,'#4a78b5'],['Pemasukan lain',F.inc,'#9b7bb8']],sT=SRC.reduce((s,x)=>s+x[1],0)||1;
+ $('finSrc').innerHTML=`<h3 style="font-size:15px;margin:0 0 8px">Sumber dana masuk</h3><div class="sb">${SRC.filter(x=>x[1]>0).map(x=>`<i style="width:${x[1]/sT*100}%;background:${x[2]}" title="${x[0]}"></i>`).join('')}</div><div class="sl">${SRC.map(x=>`<span style="--c:${x[2]}">${x[0]} <b style="color:var(--ink)">${rp(x[1])}</b> (${Math.round(x[1]/sT*100)}%)</span>`).join('')}</div>`;
  const w=canFin();
  $('finTbl').tHead.innerHTML=`<tr><th>Tanggal</th><th>Jenis</th><th>Kegiatan</th><th>Uraian</th><th style="text-align:right">Nominal</th><th>Nota</th>${w?'<th></th>':''}</tr>`;
  const notaCell=f=>f.nota&&/^https:\/\//.test(f.nota)?`<a class="lnk" href="${esc(f.nota)}" target="_blank" rel="noopener">Lihat</a>`:f.hasNota?'<span class="empty">Ada</span>':w?`<button class="lnk" data-nu="${esc(f.id)}">Unggah</button>`:'<span class="empty">–</span>';
@@ -474,6 +505,20 @@ function renderFin(){
 /* ---- donatur ---- */
 const daysSince=s=>isD(s)?Math.round((today()-day(s))/864e5):null;
 const needFU=d=>(d.status==='Proposal diserahkan'||d.status==='Menunggu jawaban')&&(daysSince(d.kontak)===null||daysSince(d.kontak)>7);
+function wkStart(s){const d=day(s),g=(d.getDay()+6)%7;d.setDate(d.getDate()-g);return d}
+function renderTpoc(){const L=FIN.filter(f=>f.jenis==='tpoc').sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal))),w=canFin();
+ $('tpBox').hidden=!w;
+ const tot=L.reduce((s,f)=>s+(+f.nominal||0),0),wk={};
+ for(const f of L){if(!isD(f.tanggal))continue;const k=wkStart(f.tanggal).getTime();wk[k]=(wk[k]||0)+(+f.nominal||0)}
+ let ks=Object.keys(wk).map(Number).sort((a,b)=>a-b);
+ if(ks.length){const all=[];for(let t=ks[0];t<=ks[ks.length-1];t+=7*864e5){const d=new Date(t);d.setHours(0,0,0,0);all.push(d.getTime())}ks=[...new Set(all)]}
+ const nW=ks.length,avg=nW?tot/nW:0,last=L.length?L[L.length-1]:null,since=last&&isD(last.tanggal)?Math.round((today()-day(last.tanggal))/864e5):null;
+ const left=Math.max(0,Math.ceil((day('2027-02-08')-today())/(7*864e5)));
+ $('tpCards').innerHTML=`<div><span>Total terkumpul</span><b>${rp(tot)}</b><small>${L.length} setoran</small></div><div><span>Rata-rata per minggu</span><b>${rp(Math.round(avg))}</b><small>dari ${nW} minggu</small></div><div><span>Setoran terakhir</span><b>${last?esc(fmtD(last.tanggal)):'–'}</b><small class="${since!==null&&since>7?'warn':''}">${last?(since>7?'Belum ada setoran '+since+' hari':rp(+last.nominal||0)):'Belum ada setoran'}</small></div><div><span>Perkiraan sampai 1 Ramadhan</span><b>${nW?rp(Math.round(tot+avg*left)):'–'}</b><small>${nW?'jika rata-rata tetap, '+left+' minggu lagi':'muncul setelah ada setoran'}</small></div>`;
+ const mx=Math.max(1,...ks.map(k=>wk[k]||0));
+ $('tpBars').innerHTML=ks.length?ks.slice(-16).map(k=>{const v=wk[k]||0,d=new Date(k);return`<div class="wk" title="Minggu mulai ${d.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}: ${rp(v)}"><em>${v?rpS(v):''}</em><i style="height:${Math.max(2,v/mx*110)}px;${v?'':'background:var(--line)'}"></i><small>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</small></div>`}).join(''):'<p class="empty" style="margin:auto">Grafik muncul setelah setoran pertama dicatat.</p>';
+ $('tpTbl').tHead.innerHTML=`<tr><th>Tanggal</th><th>Keterangan</th><th style="text-align:right">Nominal</th>${w?'<th></th>':''}</tr>`;
+ $('tpTbl').tBodies[0].innerHTML=[...L].reverse().map(f=>`<tr><td>${esc(fmtD(f.tanggal))}</td><td>${esc(f.uraian||'Setoran TPOC')}</td><td class="n">${rp(+f.nominal||0)}</td>${w?`<td><button class="lnk red" data-fd="${esc(f.id)}">Hapus</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${w?4:3}" class="empty">Belum ada setoran TPOC tercatat.</td></tr>`}
 function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],['__fu','Perlu follow-up'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
  if(ROLE){
@@ -526,7 +571,7 @@ function renderTop(){
  $('next').textContent=up?`Agenda terdekat: ${up[1]} · ${fmtD(up[0])} (${dleft(up[0])===0?'hari ini':dleft(up[0])+' hari lagi'})`:'Selamat Idul Fitri';
 }
 function editing(){const a=document.activeElement;return a&&a.matches&&a.matches('#progs input:not([type=checkbox]),#dt select,#dt input:not([type=checkbox]),#dt textarea')}
-function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop()}
+function renderAll(){if(editing()){pend=true;return}renderAnn();renderSteps();renderFilters();renderAttn();renderProgs();renderFin();renderTpoc();renderDonors();renderTL();renderNot();renderAbs();renderRekap();renderTop()}
 
 /* ---- cetak laporan ---- */
 function buildReport(){const F=finAgg(),a={},r={};for(const f of FIN){const n=+f.nominal||0;if(f.jenis==='anggaran')a[f.kegiatan]=(a[f.kegiatan]||0)+n;if(f.jenis==='pengeluaran')r[f.kegiatan]=(r[f.kegiatan]||0)+n}
@@ -535,7 +580,7 @@ function buildReport(){const F=finAgg(),a={},r={};for(const f of FIN){const n=+f
  const byKeg=KEG.map(([k,n])=>[n,FIN.filter(f=>f.kegiatan===k).sort((x,y)=>String(x.tanggal).localeCompare(String(y.tanggal)))]).filter(x=>x[1].length);
  const recv=DONORS.filter(d=>d.status==='Diterima');
  $('report').innerHTML=`<h1>Laporan Keuangan Kegiatan Ramadhan 1448 H</h1><p class="sub2">HARISMA Masjid Al-Muslimin · Dicetak ${esc(now)}</p>
- <h2>Ringkasan dana</h2><table><tbody><tr><td>Total anggaran (RAB + tambahan)</td><td class="n">${rp(F.bud)}</td></tr><tr><td>Dana awal DKM Al-Muslimin</td><td class="n">${rp(DANA_AWAL)}</td></tr><tr><td>Donasi diterima</td><td class="n">${rp(F.don)}</td></tr><tr><td>Pemasukan lain</td><td class="n">${rp(F.inc)}</td></tr><tr><td><b>Total dana masuk</b></td><td class="n"><b>${rp(F.masuk)}</b></td></tr><tr><td><b>Total realisasi belanja</b></td><td class="n"><b>${rp(F.real)}</b></td></tr><tr><td><b>Saldo kas</b></td><td class="n"><b>${rp(F.masuk-F.real)}</b></td></tr></tbody></table>
+ <h2>Ringkasan dana</h2><table><tbody><tr><td>Total anggaran (RAB + tambahan)</td><td class="n">${rp(F.bud)}</td></tr><tr><td>Dana awal DKM Al-Muslimin</td><td class="n">${rp(DANA_AWAL)}</td></tr><tr><td>Donasi diterima</td><td class="n">${rp(F.don)}</td></tr><tr><td>TPOC (The Power of Coin)</td><td class="n">${rp(F.tp)}</td></tr><tr><td>Pemasukan lain</td><td class="n">${rp(F.inc)}</td></tr><tr><td><b>Total dana masuk</b></td><td class="n"><b>${rp(F.masuk)}</b></td></tr><tr><td><b>Total realisasi belanja</b></td><td class="n"><b>${rp(F.real)}</b></td></tr><tr><td><b>Saldo kas</b></td><td class="n"><b>${rp(F.masuk-F.real)}</b></td></tr></tbody></table>
  <h2>Anggaran dan realisasi per kegiatan</h2><table><thead><tr><th>Kegiatan</th><th class="n">RAB</th><th class="n">Tambahan</th><th class="n">Total anggaran</th><th class="n">Realisasi</th><th class="n">Sisa</th><th class="n">%</th></tr></thead><tbody>${rows.map(x=>{const t=x.rab+x.add;return`<tr><td>${esc(x.n)}</td><td class="n">${rp(x.rab)}</td><td class="n">${rp(x.add)}</td><td class="n">${rp(t)}</td><td class="n">${rp(x.real)}</td><td class="n">${rp(t-x.real)}</td><td class="n">${t?Math.round(x.real/t*100):0}%</td></tr>`}).join('')}</tbody></table>
  <h2>Rincian transaksi</h2>${byKeg.length?byKeg.map(([n,l])=>`<p style="margin:8px 0 2px"><b>${esc(n)}</b></p><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Uraian</th><th class="n">Nominal</th><th>Nota</th></tr></thead><tbody>${l.map(f=>`<tr><td>${esc(fmtD(f.tanggal))}</td><td>${esc(JENIS[f.jenis]||f.jenis)}</td><td>${esc(f.uraian)}</td><td class="n">${rp(+f.nominal||0)}</td><td>${f.hasNota?'Ada':'–'}</td></tr>`).join('')}</tbody></table>`).join(''):'<p>Belum ada transaksi.</p>'}
  ${ROLE?`<h2>Donasi diterima</h2>${recv.length?`<table><thead><tr><th>Donatur</th><th>Tim</th><th class="n">Nominal</th></tr></thead><tbody>${recv.map(d=>`<tr><td>${esc(d.nama)}</td><td>${esc(d.tim)}</td><td class="n">${rp(+d.nominal||0)}</td></tr>`).join('')}</tbody></table>`:'<p>Belum ada donasi diterima.</p>'}`:''}
@@ -552,7 +597,7 @@ async function prepFile(file){if(!file)return null;
 
 /* ---- init ---- */
 $('finKeg').innerHTML=KEG.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
-$('finTgl').value=todayStr();
+$('finTgl').value=todayStr();$('tpTgl').value=todayStr();
 renderAuth();renderDonF();renderAll();
 
 /* ---- events ---- */
@@ -597,6 +642,9 @@ async function sub(form,btn,body,after){$(btn).disabled=true;const ok=await api(
 $('finF').addEventListener('submit',async e=>{e.preventDefault();const n=num($('finNominal').value);if(!n){setSync('Nominal belum diisi');return}
  let file=null;try{if($('finFile').files[0]){setSync('Menyiapkan nota…');file=await prepFile($('finFile').files[0])}}catch(err){setSync(err.message);return}
  sub('finF','finBtn',{action:'addFin',jenis:$('finJenis').value,kegiatan:$('finKeg').value,uraian:$('finUraian').value.trim(),nominal:n,tanggal:$('finTgl').value,file},()=>{$('finUraian').value='';$('finNominal').value='';$('finFile').value=''})});
+$('tpF').addEventListener('submit',e=>{e.preventDefault();const n=num($('tpNominal').value);if(!n){setSync('Nominal belum diisi');return}
+ sub('tpF','tpBtn',{action:'addFin',jenis:'tpoc',kegiatan:'umum',uraian:$('tpKet').value.trim()||'Setoran TPOC',nominal:n,tanggal:$('tpTgl').value},()=>{$('tpNominal').value='';$('tpKet').value=''})});
+$('tpTbl').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(b&&confirm('Hapus setoran TPOC ini?'))api({action:'delFin',id:b.dataset.fd})});
 $('notaUp').addEventListener('change',async()=>{const f=$('notaUp').files[0],id=NOTA_FOR;$('notaUp').value='';if(!f||!id)return;try{setSync('Mengunggah nota…');const file=await prepFile(f);await api({action:'finNota',id,file})}catch(err){setSync(err.message)}});
 $('printBtn').addEventListener('click',()=>{buildReport();window.print()});
 $('finTbl').addEventListener('click',e=>{const u=e.target.closest('[data-nu]');if(u){NOTA_FOR=u.dataset.nu;$('notaUp').click();return}const b=e.target.closest('[data-fd]');if(b&&confirm('Hapus transaksi ini?'))api({action:'delFin',id:b.dataset.fd})});
