@@ -36,7 +36,7 @@ const PROG_TEAM = {
   tarawih: 'qudwah', mabit: 'widad', bukber: 'widad', kreatif: 'khidmah', logistik: 'khidmah', tarling: 'bph'
 };
 const FIN_KEG = Object.keys(PROG_TEAM).concat(['umum']);
-const FIN_JENIS = ['anggaran', 'pengeluaran', 'pemasukan'];
+const FIN_JENIS = ['anggaran', 'pengeluaran', 'pemasukan', 'tpoc'];
 const TIM_LABELS = ['Top Man (Imarah)', 'Fikrah', 'Atha', 'Qudwah', 'Widad', 'Khidmah'];
 const TEAM_OF_LABEL = { 'Fikrah': 'fikrah', 'Atha': 'atha', 'Qudwah': 'qudwah', 'Widad': 'widad', 'Khidmah': 'khidmah' };
 const NOPE = 'Kode kamu tidak punya akses untuk ini';
