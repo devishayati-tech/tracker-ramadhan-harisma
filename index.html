@@ -122,11 +122,12 @@ nav a.on{background:var(--gold);color:#1d2a20;font-weight:600}
  <p class="sub">Jadwal rapat terdekat dari sekretaris. Rapat yang sudah lewat tersimpan di bawah.</p>
  <details class="box" id="annBox" hidden><summary>Buat atau ubah pengumuman</summary>
   <form class="frm" id="annF"><input type="hidden" id="annId">
-   <label class="full">Judul<input id="annJudul" required maxlength="150" placeholder="Rapat Umum: follow up progress"></label>
+   <label class="full">Judul<input id="annJudul" required maxlength="150" placeholder="Rapat Umum Ramadhan 1448 H"></label>
    <label>Tanggal<input id="annTgl" type="date" required></label>
-   <label>Waktu<input id="annWaktu" maxlength="60" placeholder="19.30 WIB / ba'da Isya"></label>
-   <label class="full">Tempat<input id="annTempat" maxlength="120" placeholder="Masjid Al-Muslimin"></label>
-   <label class="full">Isi / agenda<textarea id="annIsi" maxlength="3000"></textarea></label>
+   <label>Waktu<input id="annWaktu" maxlength="60" placeholder="08.30 - Selesai"></label>
+   <label class="full">Tempat<input id="annTempat" maxlength="120" placeholder="Aula Masjid Al-Muslimin"></label>
+   <label class="full">Pembahasan rapat (satu poin per baris)<textarea id="annIsi" maxlength="3000" placeholder="Pemaparan konsep kegiatan setiap tim&#10;Penetapan donatur perusahaan dan warga"></textarea></label>
+   <p class="full info">Tombol "Bagikan ke WhatsApp" otomatis menyusun pesan dengan format pengumuman HARISMA: salam, tanggal, jam, tempat, pembahasan, konfirmasi ke sekretaris, dan pengingat toleransi 15 menit. Teksnya masih bisa diedit di WhatsApp sebelum dikirim.</p>
    <div class="full"><button class="btn" id="annBtn">Simpan pengumuman</button> <button type="button" class="lnk" id="annReset">Kosongkan</button></div>
   </form></details>
  <div id="annList"></div>
@@ -414,7 +415,7 @@ const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth()
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const dleft=s=>Math.round((day(s)-today())/864e5);
 const fmtD=s=>isD(s)?day(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
-const fmtL=s=>isD(s)?day(s).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+const fmtL=s=>isD(s)?day(s).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^Minggu/,'Ahad'):'';
 const num=v=>Number(String(v).replace(/\D/g,''))||0;
 
 const NOPEN=new Set();let pastOpen=false,PAN=[],ABS={},TEDIT=null,TDRAFT={},DEDIT=null,DDRAFT={},NOTA_FOR=null;
@@ -456,7 +457,17 @@ function renderAuth(){
 
 /* ---- pengumuman ---- */
 const SITE=location.origin+location.pathname;
-function annText(a){return ['*Pengumuman Rapat HARISMA*','*'+a.judul+'*','',isD(a.tanggal)?'🗓 '+fmtL(a.tanggal):'',a.waktu?'⏰ '+a.waktu:'',a.tempat?'📍 '+a.tempat:'',a.isi?'\n'+a.isi:'','','Progres & info lengkap: '+SITE].filter((x,i,arr)=>x!==''||(i>0&&arr[i-1]!=='')).join('\n').replace(/\n{3,}/g,'\n\n')}
+const KONFIRMASI='Sekretaris @senia';
+function sapa(){const j=new Date().getHours();return j<11?'pagi':j<15?'siang':j<18?'sore':'malam'}
+function annText(a){const w=String(a.waktu||'').trim(),wt=w&&!/[-–]|selesai/i.test(w)?w+' - Selesai':w;
+ const ag=String(a.isi||'').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>/^\d+[.)]/.test(s)?s:'- '+s.replace(/^[-*•]\s*/,''));
+ return ['📢 '+String(a.judul||'Rapat').toUpperCase()+' 📢','',
+  'Bismillah.. selamat '+sapa()+' aa/teteh dan teman-teman semuaa! Dimohon kehadirannya untuk seluruh Panitia Ramadhan pada:','',
+  ...(isD(a.tanggal)?['🗓️ '+fmtL(a.tanggal)]:[]),...(wt?['⏰ '+wt]:[]),...(a.tempat?['📍 '+a.tempat]:[]),
+  ...(ag.length?['','💬 Pembahasan Rapat 💬',...ag]:[]),
+  '','Konfirmasi kehadiran 📞: '+KONFIRMASI,'',
+  'Diharapkan semua dapat hadir tepat waktu dengan toleransi keterlambatan 15 menit. Terima kasih banyak semuanya! Semangat terus menuju Ramadhan! 🌙','',
+  'Info & progres Ramadhan: '+SITE].join('\n')}
 function renderAnn(){
  const list=[...ANN].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
  const up=list.filter(a=>!isD(a.tanggal)||dleft(a.tanggal)>=0),past=list.filter(a=>isD(a.tanggal)&&dleft(a.tanggal)<0).reverse();
