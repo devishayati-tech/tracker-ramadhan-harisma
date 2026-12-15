@@ -16,7 +16,7 @@ h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:
 .sub{color:var(--mut);margin:6px 0 24px;max-width:70ch}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px}[hidden]{display:none!important}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}@media(max-width:760px){html{scroll-padding-top:104px}}[hidden]{display:none!important}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:var(--mut)}
 .lnk{border:0;background:none;color:var(--hi);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px;font-size:14px}.lnk.red{color:var(--red)}
 .btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}.btn:disabled{opacity:.6;cursor:wait}
@@ -35,8 +35,13 @@ button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--gd);color:#f1ead6}
-nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:8px}
-nav b,nav a,#sync,#who{flex:none}nav b{font-weight:700;margin-right:10px}nav a{color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}nav a:hover{background:#ffffff1a}
+nav .w{display:flex;gap:6px 10px;align-items:center;white-space:nowrap;padding-block:8px}
+nav b,#sync,#who{flex:none}nav b{font-weight:700;margin-right:4px}
+nav .nl{flex:1 1 auto;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+nav .nl::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px;transition:background .2s,color .2s}nav a:hover{background:#ffffff1a}
+nav a.on{background:var(--gold);color:#1d2a20;font-weight:600}
+@media(max-width:760px){nav .w{flex-wrap:wrap;padding-block:6px}nav b{order:0;font-size:15px}nav #sync{order:1;margin-left:auto}nav #who{order:2}nav .nl{order:3;flex-basis:100%;margin-inline:-4px}}@media(max-width:480px){nav .w{gap:4px 8px;padding-inline:14px}nav b{font-size:14px}#sync{font-size:12px;padding-left:0}#sync.ok{font-size:0}#sync.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd08f;box-shadow:0 0 0 3px #7fd08f33}#who{font-size:13px}}
 #sync{margin-left:auto;font-size:13px;opacity:.85;padding-left:12px}
 #who{display:flex;gap:6px;align-items:center}#who .lnk{color:var(--gold)}
 .rb{background:var(--gold);color:#1b2a20;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
@@ -44,9 +49,9 @@ nav b,nav a,#sync,#who{flex:none}nav b{font-weight:700;margin-right:10px}nav a{c
 #loginPanel .w{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #loginPanel input{border:1px solid #ffffff44;background:#0b2416;color:#fff;border-radius:10px;padding:9px 12px;min-height:44px;flex:1 1 220px}
 #loginPanel p{margin:0;font-size:13px;flex-basis:100%;color:#dfe8d6}
-@media(max-width:900px){nav{position:static}}
+
 </style>
-<nav><div class="w"><b>Tracker Ramadhan HARISMA</b><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#tpoc">TPOC</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
+<nav><div class="w"><b>Tracker Ramadhan HARISMA</b><div class="nl" id="navL"><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#tpoc">TPOC</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a></div><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
 <datalist id="panList"></datalist>
 <div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Tiap pengurus punya kode sendiri. Tanpa kode, halaman tetap bisa dilihat kecuali daftar donatur.</p></form></div>
 
@@ -422,7 +427,7 @@ const canMeet=()=>lv()==='pimpinan'||lv()==='sekretaris';
 const canFin=()=>lv()==='bendahara';
 const canDonor=d=>!!ROLE&&(lv()!=='divisi'||TEAM_OF_LABEL[d.tim]===ROLE.team);
 const canDelDonor=d=>!!ROLE&&lv()!=='divisi'&&(lv()==='bendahara'||d.status!=='Diterima');
-function setSync(t){$('sync').textContent=t}
+function setSync(t){const s=$('sync');s.textContent=t;s.title=t;s.classList.toggle('ok',t==='Tersinkron')}
 
 /* ---- koneksi ---- */
 function apply(j,k){if(k!==undefined&&k!==KEY)return;
@@ -430,7 +435,7 @@ function apply(j,k){if(k!==undefined&&k!==KEY)return;
  ROLE=j.role||null;
  if(KEY&&!ROLE){KEY='';try{localStorage.removeItem('harisma_kode')}catch(e){}$('loginPanel').hidden=false;$('loginInfo').textContent='Kode panitia salah. Coba lagi.'}
  renderAuth();renderDonF();renderAll()}
-async function load(){if(!API_URL||busy)return;const k=KEY;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(k));const j=await r.json();if(busy||k!==KEY)return;apply(j,k);setSync(ROLE?'Tersinkron':'Tersinkron · mode lihat')}catch(e){setSync('Gagal memuat data')}}
+async function load(){if(!API_URL||busy)return;const k=KEY;try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(k));const j=await r.json();if(busy||k!==KEY)return;apply(j,k);setSync('Tersinkron')}catch(e){setSync('Gagal memuat data')}}
 async function api(body){if(!ROLE)return false;busy++;setSync('Menyimpan…');
  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key:KEY})});const j=await r.json();busy--;if(!j.ok)throw new Error(j.error||'Gagal');if(!busy)apply(j);setSync('Tersimpan');return true}
  catch(e){busy=Math.max(0,busy-1);setSync('Gagal: '+e.message);load();return false}}
@@ -519,6 +524,14 @@ function renderTpoc(){const L=FIN.filter(f=>f.jenis==='tpoc').sort((a,b)=>String
  $('tpBars').innerHTML=ks.length?ks.slice(-16).map(k=>{const v=wk[k]||0,d=new Date(k);return`<div class="wk" title="Minggu mulai ${d.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}: ${rp(v)}"><em>${v?rpS(v):''}</em><i style="height:${Math.max(2,v/mx*110)}px;${v?'':'background:var(--line)'}"></i><small>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</small></div>`}).join(''):'<p class="empty" style="margin:auto">Grafik muncul setelah setoran pertama dicatat.</p>';
  $('tpTbl').tHead.innerHTML=`<tr><th>Tanggal</th><th>Keterangan</th><th style="text-align:right">Nominal</th>${w?'<th></th>':''}</tr>`;
  $('tpTbl').tBodies[0].innerHTML=[...L].reverse().map(f=>`<tr><td>${esc(fmtD(f.tanggal))}</td><td>${esc(f.uraian||'Setoran TPOC')}</td><td class="n">${rp(+f.nominal||0)}</td>${w?`<td><button class="lnk red" data-fd="${esc(f.id)}">Hapus</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${w?4:3}" class="empty">Belum ada setoran TPOC tercatat.</td></tr>`}
+(function(){const L=document.getElementById('navL');if(!L)return;
+ const fade=()=>{const m=L.scrollWidth-L.clientWidth;L.style.setProperty('--fl',L.scrollLeft>4?'28px':'0px');L.style.setProperty('--fr',m-L.scrollLeft>4?'28px':'0px')};
+ L.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);setTimeout(fade,50);
+ L.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&L.scrollWidth>L.clientWidth){L.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+ const links=[...L.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ let cur=null;const set=id=>{if(id===cur)return;cur=id;for(const a of links){const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const r=a.offsetLeft-L.clientWidth/2+a.offsetWidth/2;L.scrollTo({left:r,behavior:'smooth'})}}};
+ const pick=()=>{const y=innerHeight*.3;let best=null;for(const s of secs){const t=s.getBoundingClientRect();if(t.top<=y&&t.bottom>y)best=s.id}if(!best&&secs.length&&secs[0].getBoundingClientRect().top>y)best=null;best?set(best):(cur&&set(''))};
+ addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});setTimeout(pick,300)})();
 function renderDonF(){const teams=[...new Set(DONORS.map(d=>d.tim))];$('donF').innerHTML=[['all','Semua'],['__fu','Perlu follow-up'],...teams.map(t=>[t,t])].map(([k,n])=>`<button class="chip" data-dt="${esc(k)}" aria-pressed="${dteam===k}">${esc(n)}</button>`).join('')}
 function renderDonors(){
  if(ROLE){
