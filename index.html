@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tracker Ramadhan HARISMA</title>
+<link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Satisfy&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +33,7 @@ section.sc .sb{display:none}
 .sub{color:var(--mut);margin:6px 0 24px;max-width:70ch}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px}@media(max-width:760px){html{scroll-padding-top:104px}}[hidden]{display:none!important}
+.scroll{overflow-x:auto}html{scroll-padding-top:110px}@media(max-width:760px){html{scroll-padding-top:12px}}[hidden]{display:none!important}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:var(--mut)}
 .lnk{border:0;background:none;color:var(--hi);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px;font-size:14px}.lnk.red{color:var(--red)}
 .btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}.btn:disabled{opacity:.6;cursor:wait}
@@ -60,6 +61,18 @@ nav a.on{background:var(--gold);color:#1d2a20;font-weight:600}
 @media(max-width:760px){nav .w{flex-wrap:wrap;padding-block:6px}nav b{order:0;font-size:15px}nav #sync{order:1;margin-left:auto}nav #who{order:2}nav .nl{order:3;flex-basis:100%;margin-inline:-4px}}@media(max-width:480px){nav .w{gap:4px 8px;padding-inline:14px}nav b{font-size:14px}#sync{font-size:12px;padding-left:0}#sync.ok{font-size:0}#sync.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fd08f;box-shadow:0 0 0 3px #7fd08f33}#who{font-size:13px}}
 #sync{margin-left:auto;font-size:13px;opacity:.85;padding-left:12px}
 #who{display:flex;gap:6px;align-items:center}#who .lnk{color:var(--gold)}
+nav .top{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding-block:8px}
+nav .brand{display:flex;align-items:center;gap:8px;padding:0;color:#f1ead6;text-decoration:none;flex:none}nav .brand:hover{background:none}nav .brand img{width:30px;height:30px;border-radius:50%;background:#fff}nav .brand b{font-weight:700}
+nav .pg{display:flex;background:#0b2416;border:1px solid #ffffff2a;border-radius:99px;padding:3px;flex:none;gap:2px}
+nav .pg a{padding:6px 14px;font-size:14px;border-radius:99px;color:#f1ead6;text-decoration:none;white-space:nowrap}
+nav .pg a[aria-current=page]{background:var(--gold);color:#1d2a20;font-weight:600}nav .pg a[aria-current=page]:hover{background:var(--gold)}
+nav .sp{flex:1}
+nav .pg .ls{display:none}
+nav .subnav{background:#0d2618;border-top:1px solid #ffffff14}
+nav .subnav .w{display:flex;gap:2px;padding-block:4px}
+@media(max-width:760px){nav .top{flex-wrap:wrap}nav .pg{order:5;flex-basis:100%}nav .pg a{flex:1;text-align:center;padding-inline:8px}nav .pg .lf{display:none}nav .pg .ls{display:inline}nav{position:static}nav .subnav .w{flex-wrap:wrap}nav .nl{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:2px 0}nav .subnav a{padding:6px 10px;font-size:13px}}
+@media(max-width:480px){nav .brand b{font-size:14px}nav .brand img{width:26px;height:26px}}
+
 .rb{background:var(--gold);color:#1b2a20;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
 #loginPanel{background:var(--gd);color:#f1ead6;border-top:1px solid #ffffff22}
 #loginPanel .w{padding-block:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -67,7 +80,7 @@ nav a.on{background:var(--gold);color:#1d2a20;font-weight:600}
 #loginPanel p{margin:0;font-size:13px;flex-basis:100%;color:#dfe8d6}
 
 </style>
-<nav><div class="w"><b>Tracker Ramadhan HARISMA</b><div class="nl" id="navL"><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="kegiatan.html">Rundown, surat &amp; LPJ</a><a href="#keuangan">Keuangan</a><a href="#tpoc">TPOC</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a></div><span id="sync">Menghubungkan…</span><span id="who"></span></div></nav>
+<nav><div class="w top"><a class="brand" href="./"><img src="logo.webp" alt="" width="30" height="30"><b>Tracker Ramadhan HARISMA</b></a><div class="pg" role="group" aria-label="Pindah halaman"><a href="./" aria-current="page">Tracker</a><a href="kegiatan.html"><span class="lf">Pelaksanaan &amp; dokumen</span><span class="ls">Kegiatan &amp; surat</span></a></div><span id="sync">Menghubungkan…</span><span id="who"></span></div><div class="subnav"><div class="w"><div class="nl" id="navL"><a href="#pengumuman">Pengumuman</a><a href="#kegiatan">Kegiatan</a><a href="#keuangan">Keuangan</a><a href="#tpoc">TPOC</a><a href="#donatur">Donatur</a><a href="#rapat">Rapat</a><a href="#notulen">Notulensi</a><a href="#jadwal">Jadwal</a></div></div></div></nav>
 <datalist id="panList"></datalist>
 <div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Tiap pengurus punya kode sendiri. Tanpa kode, halaman tetap bisa dilihat kecuali daftar donatur.</p></form></div>
 

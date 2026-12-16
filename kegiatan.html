@@ -17,7 +17,7 @@ h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:
 .sub{color:var(--mut);margin:6px 0 22px;max-width:72ch}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px}[hidden]{display:none!important}
+.scroll{overflow-x:auto}html{scroll-padding-top:110px}[hidden]{display:none!important}
 .lnk{border:0;background:none;color:var(--hi);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px;font-size:14px}.lnk.red{color:var(--red)}
 .btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
 .btn.ghost{background:none;color:var(--hi);border:1px solid var(--line)}
@@ -46,10 +46,22 @@ nav .brand{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 0;color:#
 #loginPanel p{flex-basis:100%;margin:0;font-size:13px;color:#cfdcc8}
 .lock{font-size:14px;color:var(--mut);background:var(--soft);border-radius:12px;padding:12px 16px}
 @media(max-width:600px){nav{position:static}nav a{padding:6px 10px}}
+nav .top{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding-block:8px}
+nav .brand{display:flex;align-items:center;gap:8px;padding:0;color:#f1ead6;text-decoration:none;flex:none}nav .brand:hover{background:none}nav .brand img{width:30px;height:30px;border-radius:50%;background:#fff}nav .brand b{font-weight:700}
+nav .pg{display:flex;background:#0b2416;border:1px solid #ffffff2a;border-radius:99px;padding:3px;flex:none;gap:2px}
+nav .pg a{padding:6px 14px;font-size:14px;border-radius:99px;color:#f1ead6;text-decoration:none;white-space:nowrap}
+nav .pg a[aria-current=page]{background:var(--gold);color:#1d2a20;font-weight:600}nav .pg a[aria-current=page]:hover{background:var(--gold)}
+nav .sp{flex:1}
+nav .pg .ls{display:none}
+nav .subnav{background:#0d2618;border-top:1px solid #ffffff14}
+nav .subnav .w{display:flex;gap:2px;padding-block:4px}
+@media(max-width:760px){nav .top{flex-wrap:wrap}nav .pg{order:5;flex-basis:100%}nav .pg a{flex:1;text-align:center;padding-inline:8px}nav .pg .lf{display:none}nav .pg .ls{display:inline}nav{position:static}nav .subnav .w{flex-wrap:wrap}nav .nl{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:2px 0}nav .subnav a{padding:6px 10px;font-size:13px}}
+@media(max-width:480px){nav .brand b{font-size:14px}nav .brand img{width:26px;height:26px}}
+
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--gd);color:#f1ead6;border-radius:12px;padding:10px 16px;font-size:14px;max-width:min(560px,92vw);box-shadow:0 8px 24px #0005}
 </style>
-<nav><div class="w"><a class="brand" href="./"><img src="logo.webp" alt="" width="30" height="30"><b>Tracker Ramadhan HARISMA</b></a><a href="./">Beranda</a><a href="#pelaksanaan">Pelaksanaan kegiatan</a><a href="#surat">Surat</a><a href="#lpj">LPJ</a><span class="sp"></span><span id="sync" role="status">Menghubungkan…</span>
- <div class="mode" id="modeBox" role="group" aria-label="Mode tampilan" hidden><button type="button" data-m="0" aria-pressed="true">Lihat saja</button><button type="button" data-m="1" aria-pressed="false">Mode edit</button></div><span id="who"></span></div></nav>
+<nav><div class="w top"><a class="brand" href="./"><img src="logo.webp" alt="" width="30" height="30"><b>Tracker Ramadhan HARISMA</b></a><div class="pg" role="group" aria-label="Pindah halaman"><a href="./">Tracker</a><a href="kegiatan.html" aria-current="page"><span class="lf">Pelaksanaan &amp; dokumen</span><span class="ls">Kegiatan &amp; surat</span></a></div><span class="sp"></span><span id="sync" role="status">Menghubungkan…</span>
+ <div class="mode" id="modeBox" role="group" aria-label="Mode tampilan" hidden><button type="button" data-m="0" aria-pressed="true">Lihat saja</button><button type="button" data-m="1" aria-pressed="false">Mode edit</button></div><span id="who"></span></div><div class="subnav"><div class="w"><a href="#pelaksanaan">Pelaksanaan kegiatan</a><a href="#surat">Surat</a><a href="#lpj">LPJ</a></div></div></nav>
 <div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Pakai kode yang sama dengan di halaman utama tracker. Tanpa kode, halaman ini tetap bisa dilihat kecuali data santri.</p></form></div>
 <div id="toast" role="status" hidden></div>
 
