@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelaksanaan kegiatan dan dokumen · Tracker Ramadhan HARISMA</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6e9,#0e1d14);--card:light-dark(#fffdf6,#15281c);--ink:light-dark(#1b2a20,#f1ead6);--mut:light-dark(#5d6b60,#a9b3a3);--g:light-dark(#1d4a2f,#2f6b45);--gd:#123220;--gold:#d4a537;--line:light-dark(#e6dcc3,#2a3f30);--soft:light-dark(#eef3e6,#1b3323);--red:light-dark(#b23b2e,#ef8a7c);--hi:light-dark(#1d4a2f,#9ed3a9);--amb:light-dark(#8a5a00,#e6c36a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px);font-weight:700}h3{font-size:19px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:44px 0}
+.sub{color:var(--mut);margin:6px 0 22px;max-width:72ch}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}[hidden]{display:none!important}
+.lnk{border:0;background:none;color:var(--hi);font-weight:600;cursor:pointer;padding:6px 4px;min-height:36px;font-size:14px}.lnk.red{color:var(--red)}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghost{background:none;color:var(--hi);border:1px solid var(--line)}
+.empty{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--gd);color:#f1ead6}
+nav .w{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding-block:8px}
+nav b{font-weight:700}nav a{color:#f1ead6;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}nav a:hover{background:#ffffff1a}
+nav .sp{flex:1}
+.mode{display:flex;background:#0b2416;border:1px solid #ffffff2a;border-radius:99px;padding:3px}
+.mode button{border:0;background:none;color:#f1ead6;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.mode button[aria-pressed=true]{background:var(--gold);color:#1d2a20;font-weight:600}
+nav .brand{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 0;color:#f1ead6}nav .brand:hover{background:none}nav .brand img{width:30px;height:30px;border-radius:50%;background:#fff}
+#sync{font-size:12px;color:#cfdcc8}#who{display:flex;align-items:center;gap:6px}#who .lnk{color:#f1ead6}
+.rb{background:var(--gold);color:#1d2a20;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+#loginPanel{background:var(--gd);color:#f1ead6;border-top:1px solid #ffffff22}
+#loginPanel form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+#loginPanel input{flex:1 1 220px;border:1px solid #ffffff44;background:#0b2416;color:#f1ead6;border-radius:10px;padding:9px 12px;min-height:44px}
+#loginPanel p{flex-basis:100%;margin:0;font-size:13px;color:#cfdcc8}
+.lock{font-size:14px;color:var(--mut);background:var(--soft);border-radius:12px;padding:12px 16px}
+@media(max-width:600px){nav{position:static}nav a{padding:6px 10px}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--gd);color:#f1ead6;border-radius:12px;padding:10px 16px;font-size:14px;max-width:min(560px,92vw);box-shadow:0 8px 24px #0005}
+</style>
+<nav><div class="w"><a class="brand" href="./"><img src="logo.webp" alt="" width="30" height="30"><b>Tracker Ramadhan HARISMA</b></a><a href="./">Beranda</a><a href="#pelaksanaan">Pelaksanaan kegiatan</a><a href="#surat">Surat</a><a href="#lpj">LPJ</a><span class="sp"></span><span id="sync" role="status">Menghubungkan…</span>
+ <div class="mode" id="modeBox" role="group" aria-label="Mode tampilan" hidden><button type="button" data-m="0" aria-pressed="true">Lihat saja</button><button type="button" data-m="1" aria-pressed="false">Mode edit</button></div><span id="who"></span></div></nav>
+<div id="loginPanel" hidden><form class="w" id="login"><input id="kode" type="password" placeholder="Masukkan kode panitia" aria-label="Kode panitia" autocomplete="current-password"><button class="btn">Masuk</button><button type="button" class="lnk" id="loginClose" style="color:#f1ead6">Tutup</button><p id="loginInfo">Pakai kode yang sama dengan di halaman utama tracker. Tanpa kode, halaman ini tetap bisa dilihat kecuali data santri.</p></form></div>
+<div id="toast" role="status" hidden></div>
+
+<style>
+.prog{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.prog button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:56px;cursor:pointer;text-align:left;display:grid;gap:0}
+.prog button b{font-size:15px}.prog button small{font-size:12px;color:var(--mut)}
+.prog button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}.prog button[aria-selected=true] small{color:#d6e6d6}
+.ph{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between;margin:18px 0 6px}
+.ph h3{font-size:clamp(22px,3vw,30px)}.ph p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.who{font-size:13px;background:var(--soft);border-radius:10px;padding:6px 10px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mut)}
+.stats .warn b{color:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 14px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--hi);border-bottom-color:var(--gold)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.days button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;min-height:44px;cursor:pointer;font-size:13px;line-height:1.2;text-align:center}
+.days button small{display:block;color:var(--mut);font-size:11px}
+.days button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1d2a20}.days button[aria-selected=true] small{color:#3d3313}
+table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.t th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.t td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.t tr:last-child td{border-bottom:0}.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.t input,.t select,.t textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:38px;font-size:14px;color:var(--ink)}
+.t textarea{min-height:60px;resize:vertical}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.s-ok{background:light-dark(#dcefdc,#1f4a2c);color:light-dark(#1d5a2f,#a7e0b3)}.s-mid{background:light-dark(#fbefcf,#4a3c14);color:var(--amb)}.s-no{background:light-dark(#f6dcd7,#4a221d);color:var(--red)}.s-n{background:var(--soft);color:var(--mut)}
+.add{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.pres{display:flex;gap:4px;flex-wrap:wrap}
+.pres button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-width:38px;min-height:38px;cursor:pointer;font-weight:700;font-size:13px;color:var(--mut)}
+.pres button[aria-pressed=true][data-v=H]{background:#2f6b45;border-color:#2f6b45;color:#fff}
+.pres button[aria-pressed=true][data-v=I]{background:#c99a2e;border-color:#c99a2e;color:#1d2a20}
+.pres button[aria-pressed=true][data-v=S]{background:#5b7fa8;border-color:#5b7fa8;color:#fff}
+.pres button[aria-pressed=true][data-v=A]{background:#b23b2e;border-color:#b23b2e;color:#fff}
+.pres button:disabled{cursor:default}
+.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 6px;margin:2px 4px 2px 0;font-size:13px;background:var(--bg);cursor:pointer;min-height:36px}
+.chk i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.chk[aria-pressed=true] i{background:#2f6b45;border-color:#2f6b45}
+.chk[aria-pressed=true] i::before{content:"✓"}
+.chk:disabled{cursor:default}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:16px}
+.doc h4{font-size:17px;margin:0 0 4px}.doc dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:14px}
+.doc dt{color:var(--mut)}.doc dd{margin:0;white-space:pre-wrap}
+.doc dd input,.doc dd textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:38px;font-size:14px;color:var(--ink)}
+.doc dd textarea{min-height:70px}
+@media(max-width:600px){.doc dl{grid-template-columns:1fr}.doc dt{margin-top:6px}}
+.cal{display:grid;gap:12px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.wk h4{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:600}
+.ci{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.ci:first-of-type{border-top:0}.ci small{color:var(--mut)}
+</style>
+<section id="pelaksanaan"><div class="w">
+ <h2>Pelaksanaan kegiatan</h2>
+ <p class="sub">Rundown, TOR, logistik, presensi, dan jadwal tiap kegiatan Ramadhan dalam satu tempat. Pilih kegiatan, lalu pilih tab di bawahnya.</p>
+ <div class="prog" id="prog" role="tablist" aria-label="Kegiatan"></div>
+ <div id="panel"></div>
+</div></section>
+
+<style>
+#surat{background:var(--soft)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:980px){.sgrid{grid-template-columns:1fr}}
+.letter{background:#fffdf6;color:#1b2a20;border:1px solid var(--line);border-radius:6px;padding:26px 28px;font:14px/1.6 "Times New Roman",Georgia,serif;box-shadow:0 10px 30px #00000014}
+.letter p{margin:0 0 12px;white-space:pre-wrap}.letter .lh{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin-bottom:12px}
+.letter .ttd{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:18px}.letter .ttd b{display:block;margin-top:64px;font-weight:700;text-decoration:underline}
+.pipe{display:flex;gap:4px;margin:10px 0}.pipe span{flex:1;height:6px;border-radius:99px;background:var(--line)}.pipe span.on{background:var(--gold)}
+.sfrm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sfrm label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}.sfrm .full{grid-column:1/-1}
+.sfrm input,.sfrm select,.sfrm textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px;color:var(--ink);width:100%}
+.sfrm textarea{min-height:90px}
+@media(max-width:600px){.sfrm{grid-template-columns:1fr}}
+</style>
+<section id="surat"><div class="w">
+ <h2>Surat sekretaris</h2>
+ <p class="sub">Daftar surat keluar dengan nomor otomatis (kode SP, SU, SI), status dari draf sampai terkirim, dan surat siap cetak untuk banyak penerima sekaligus. Diisi oleh sekretaris; ketua dan wakil bisa menandai persetujuan.</p>
+ <div class="stats" id="sStats"></div>
+ <div class="sgrid">
+  <div>
+   <div class="add" style="margin:0 0 10px"><select id="sFil" aria-label="Saring status" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px"></select><span class="sp" style="flex:1"></span><button class="btn" id="sNew" type="button" hidden>Buat surat baru</button></div>
+   <table class="t stack" id="sTbl"><thead><tr><th>Nomor</th><th>Tanggal</th><th>Perihal & tujuan</th><th>Kegiatan</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+   <div class="doc" id="sForm" hidden style="margin-top:14px"></div>
+   <div class="doc" id="sTtd" hidden></div>
+  </div>
+  <div>
+   <h3 style="margin-bottom:10px">Draf surat</h3>
+   <div class="letter" id="sDraft"></div>
+   <div class="add"><button class="btn" type="button" id="sPrint">Cetak surat (semua penerima)</button><button class="btn ghost" type="button" id="sCopy">Salin teks</button><span class="note" id="sCopied"></span></div>
+   <p class="note">Format mengikuti surat HARISMA 1447 H: kop, nomor dengan kode SP/SU/SI, blok waktu dan tempat, tanda tangan ketua pelaksana dan sekretaris, serta Mengetahui Ketua DKM. Surat izin otomatis memuat lembar izin orang tua.</p>
+  </div>
+ </div>
+</div></section>
+
+
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px;font-size:14px;color:var(--mut)}
+.pbar .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.letter .lhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.letter .lh{display:grid;grid-template-columns:6.2em minmax(0,1fr);margin:0 0 4px}
+.letter .lh.ind{margin:4px 0 12px 3em}
+.letter .jt{text-align:justify}
+.ttd2{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:14px;gap:4px 10px}.ttd2 b{display:block;margin-top:58px;font-weight:700;text-decoration:underline}
+.slip{border-top:2px dashed #555;margin-top:26px;padding-top:14px}.slip>b{display:block;text-align:center;margin-bottom:8px}
+.kop{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;border-bottom:3px double #1b2a20;padding-bottom:8px;margin-bottom:14px;text-align:center;font-family:"Times New Roman",Georgia,serif;color:#1b2a20}
+.kop .lg{width:58px;height:58px;border-radius:50%;border:2px solid #1d4a2f;display:grid;place-items:center;font:700 11px Poppins,sans-serif;color:#1d4a2f}
+.kop b{display:block;font-size:16px;line-height:1.25}.kop small{display:block;font-size:12px}
+#printOv{position:fixed;inset:0;z-index:50;background:#3a3f3b;overflow:auto;display:none}
+#printOv.on{display:block}
+#printOv .tb{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--gd);color:#f1ead6;padding:10px 20px}
+#printOv .tb b{flex:1;min-width:12em}#printOv .tb .btn{background:var(--gold);color:#1d2a20}#printOv .tb .lnk{color:#f1ead6}
+#printOv .tb small{flex-basis:100%;color:#cfdcc8}
+.paper{background:#fff;color:#111;width:min(210mm,100% - 24px);min-height:297mm;margin:18px auto;padding:18mm 18mm 16mm;box-shadow:0 6px 30px #0006;font:12.5pt/1.5 "Times New Roman",Georgia,serif}
+.paper h1{font-size:17pt;text-align:center;margin:6px 0 4px;line-height:1.25}.paper h2{font-size:13.5pt;margin:16px 0 6px;text-align:center}.paper h3{font-size:12.5pt;margin:12px 0 4px}
+.paper p{margin:0 0 8px}.paper .c{text-align:center}.paper .jt{text-align:justify}
+.paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:11pt}.paper th,.paper td{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top}.paper th{background:#eee}.paper td.n,.paper th.n{text-align:right}
+.paper .ck{width:14px;height:14px;border:1px solid #333;display:inline-block}
+.paper ul{margin:0 0 8px;padding-left:22px}
+.paper.ltr{font-size:11.5pt;line-height:1.4;padding-top:12mm}.paper.ltr .letter{font-size:11.5pt;line-height:1.4}.paper.ltr p{margin-bottom:5px}.paper.ltr .ttd2{margin-top:8px}.paper.ltr .ttd2 b{margin-top:34px}.paper.ltr .kop{margin-bottom:10px}.paper.ltr .slip{margin-top:14px;padding-top:8px}
+.cover{display:flex;flex-direction:column;justify-content:space-between;text-align:center;min-height:250mm}
+.cover .big{font-size:20pt;font-weight:700;line-height:1.3}.cover .tm{font-size:16pt;font-weight:700;margin-top:18px}.cover .tg{font-style:italic;font-size:13pt}
+.kop img.lg{width:66px;height:66px;border:0;border-radius:0;display:block}.cover img.lg2{width:160px;height:160px;border:0;border-radius:0;display:block}
+.cover .lg2{width:120px;height:120px;border-radius:50%;border:3px solid #1d4a2f;margin:30px auto;display:grid;place-items:center;font:700 16px Poppins,sans-serif;color:#1d4a2f}
+.lsec{display:grid;gap:14px}
+.lsec textarea,.lsec input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px;color:var(--ink)}
+.lsec textarea{min-height:110px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lgrid label,.lsec label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+@media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+.toc{counter-reset:none}.toc div{display:flex;gap:6px}.toc div span:nth-child(2){flex:1;border-bottom:1px dotted #555;margin-bottom:5px}
+@media print{body>*:not(#printOv){display:none!important}#printOv{position:static;display:block!important;background:#fff;overflow:visible}#printOv .tb{display:none}.paper{box-shadow:none;margin:0;width:auto;min-height:0;padding:0;page-break-after:always;break-after:page}.paper:last-child{page-break-after:auto}@page{size:A4;margin:16mm 16mm 14mm}}
+</style>
+<section id="lpj"><div class="w">
+ <h2>LPJ kegiatan Ramadhan</h2>
+ <p class="sub">Laporan pertanggungjawaban disusun langsung di web dengan format LPJ HARISMA 1445 H. Pelaksanaan kegiatan, susunan panitia, dan laporan bendahara terisi otomatis dari tracker; tiap tim cukup melengkapi deskripsi dan evaluasinya.</p>
+ <div class="stats" id="lStats"></div>
+ <div class="pbar"><span>Cetak / simpan PDF:</span><button class="btn" type="button" id="lPrint">LPJ lengkap</button><button class="btn ghost" type="button" id="lPrintB">Lampiran LPJ bendahara</button></div>
+ <div class="tabs" id="lTabs" role="tablist"></div>
+ <div id="lBody"></div>
+</div></section>
+<div id="printOv" role="dialog" aria-modal="true" aria-label="Pratinjau cetak"><div class="tb"><b id="pTitle"></b><button class="btn" type="button" id="pGo">Cetak / simpan PDF</button><button class="lnk" type="button" id="pClose">Tutup</button><small>Di situs tracker, tombol ini membuka jendela cetak browser; pilih "Simpan sebagai PDF" untuk menyimpan. Di pratinjau Claude jendela cetak bisa diblokir, jadi yang terlihat di bawah adalah hasil cetaknya.</small></div><div id="pPages"></div></div>
+
+<footer><div class="w"\1>Data di halaman ini tersimpan di spreadsheet tracker panitia. Perubahan tersimpan otomatis untuk bagian yang boleh diubah oleh kode kamu. <a href="./" style="color:var(--hi)">Kembali ke beranda tracker</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Math.round(+n||0).toLocaleString('id-ID');
+const HARI=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const d0=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(s,n)=>{const d=d0(s);d.setDate(d.getDate()+n);return iso(d)};
+const fD=s=>d0(s).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const fL=s=>HARI[d0(s).getDay()]+', '+d0(s).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+let EDIT=false,MODE=false,ROLE=null,KEY='';
+
+/* ---------- data contoh ---------- */
+const TIM={fikrah:'Fikrah',atha:'Atha',qudwah:'Qudwah',widad:'Widad',khidmah:'Khidmah',bph:'BPH'};
+const PROGS=[
+ {id:'kajian',n:'Kajian Ramadhan',t:'qudwah',d:'7 Feb & 28 Feb 2027',tabs:['rundown','tor','logistik']},
+ {id:'lomba',n:'Lomba',t:'fikrah',d:'12–14 Feb 2027 · 11 lomba',tabs:['rundown','juklak','juara','logistik']},
+ {id:'kulsub',n:'Kulsub',t:'fikrah',d:'Selama Ramadhan',tabs:['santri','panitia','materi']},
+ {id:'takjil',n:'Takjil',t:'atha',d:'Selama Ramadhan',tabs:['takjil']},
+ {id:'berbagi',n:'Ramadhan Berbagi',t:'atha',d:'7 Mar 2027',tabs:['rundown']},
+ {id:'tarawih',n:'Tarawih',t:'qudwah',d:'Selama Ramadhan',tabs:['tarawih']},
+ {id:'mabit',n:'MABIT',t:'widad',d:'20–21 Feb 2027',tabs:['rundown','tor','logistik']},
+ {id:'bukber',n:'Buka Bersama',t:'widad',d:'28 Feb 2027',tabs:['logistik']},
+ {id:'kreatif',n:'Kreatif',t:'khidmah',d:'Sepanjang program',tabs:['konten']},
+ {id:'logistik',n:'Logistik',t:'khidmah',d:'Deadline akhir Jan 2027',tabs:['rekap']},
+ {id:'tarling',n:'Takbir Keliling',t:'bph',d:'9 Mar 2027 (menyesuaikan 1 Syawal)',tabs:['logistik']}
+];
+const TABN={rundown:'Rundown',tor:'TOR pengisi acara',logistik:'Logistik',santri:'Data & presensi santri',panitia:'Kehadiran panitia & mentor',takjil:'Jadwal & presensi panitia',tarawih:'Imam & petugas',konten:'Jadwal konten',materi:'Jadwal pengisi & materi',juklak:'Juklak & juknis',juara:'Daftar juara',rekap:'Rekap logistik semua kegiatan'};
+
+const RD={
+ kajian:[{l:'Kajian 1 · 7 Feb',rows:[['15.30','Registrasi, scan QR pretest','Qudwah','Pretest lewat QR di infocus'],['16.00','Pembukaan, tilawah, sambutan ketua','MC',''],['16.10','Pematerian: Membasuh Debu Hati Sebelum Bulan Suci','Pemateri kajian 1','Ikut TOR pemateri'],['16.55','FGD ikhwan dan akhwat','Qudwah','Diskusi 10–15 menit, timer di infocus'],['17.10','Pemaparan hasil diskusi','Perwakilan kelompok','5 menit per kelompok'],['17.25','Posttest dan penutupan','MC','Menjelang Maghrib']]},{l:'Kajian 2 · 28 Feb',rows:[['16.00','Registrasi dan pretest','Qudwah',''],['16.15','Pematerian: Senja Ramadhan Bukanlah Akhir Perjalanan','Pemateri kajian 2','Lanjut buka bersama'],['17.15','Posttest dan doa penutup','MC','']]}],
+ lomba:[{l:'Hari 1 · 12 Feb',rows:[['08.00','Pembukaan dan pembagian nomor peserta','MC',''],['08.30','Mewarnai (kelas 1–2)','Fikrah',''],['09.30','Kaligrafi (kelas 3–4)','Fikrah',''],['10.30','Adzan (kelas 7–9)','Fikrah','']]},{l:'Hari 2 · 13 Feb',rows:[['08.00','Tahfidz (kelas 4–9)','Fikrah','Penilaian disamakan'],['09.30','MTQ (kelas 7–9)','Fikrah',''],['10.30','Da’i (kelas 3, 4, 9) dan puisi (kelas 9)','Fikrah','']]},{l:'Hari 3 · 14 Feb',rows:[['08.00','Cerdas cermat (kelas 5–9)','Fikrah',''],['10.00','Fashion show (kelas 1–2 dan 7–9)','Fikrah','Penilaian dibedakan'],['11.00','Pemutaran short movie per kelas (7–9)','Fikrah + Kreatif','Durasi 5–10 menit'],['12.00','Karaoke religi (umum) dan pengumuman juara','MC','Puncak acara']]}],
+ berbagi:[{l:'7 Mar 2027',rows:[['07.30','Persiapan 200 paket sembako dan 30 paket santunan','Atha','Goodie bag dan stiker'],['08.30','Registrasi anak yatim dan penerima dhuafa','Atha','Kupon nomor'],['09.00','Pembukaan dan sambutan DKM','MC',''],['09.30','Santunan 30 anak yatim','Ketua pelaksana',''],['10.30','Pembagian 200 paket sembako','Atha + volunteer','Beras, mie, minyak, terigu, telur']]}],
+ mabit:[{l:'Sabtu · 20 Feb',rows:[['15.30','Registrasi peserta kelas 6–9','Widad','HTM Rp25.000'],['16.00','Pembukaan dan gambaran kegiatan','MC','One Night, One Step Closer to Allah'],['16.15','Bedah short movie dan diskusi','Pemateri MABIT','Pengambilan hikmah bersama'],['17.45','Persiapan berbuka','Konsumsi',''],['19.00','Isya dan tarawih berjamaah','',''],['21.00','Istirahat','','']]},{l:'Ahad · 21 Feb',rows:[['02.30','Tahajud (opsional)','',''],['03.15','Renungan dan bedah ayat','Pemateri','Bagian dari kuliah subuh'],['04.00','Makan sahur bersama','Konsumsi',''],['04.40','Salat Subuh berjamaah','',''],['06.00','Pos to pos (treasure hunt)','Pendamping kelompok','Pos 1 Who Created Me?, Pos 2 When We Forget Allah, Pos 3 The Path of Taqwa, Pos 4 One Step Closer to Allah'],['08.00','Refleksi, komitmen, doa, dan penutupan','MC','Bintang komitmen ditempel di papan']]}]
+};
+const TOR={
+ kajian:[{judul:'Kajian 1: Membasuh Debu Hati Sebelum Bulan Suci, Merawat Ibadah yang Tak Sekadar Musiman',pengisi:'Pemateri kajian 1 (dikonfirmasi tim Qudwah)',waktu:'Ahad, 7 Februari 2027 · menjelang berbuka',tempat:'Masjid Al-Muslimin',sasaran:'Audiens kombinasi muda dan sesepuh; jamaah dan remaja masjid lain yang diundang',tujuan:'Menyambut dan menjemput Ramadhan dengan hati yang siap dan ibadah yang tidak musiman.',materi:'1. Muhasabah sebelum Ramadhan\n2. Ibadah yang konsisten, bukan musiman\n3. Target ibadah pribadi selama Ramadhan',teknis:'Pretest dan posttest (QR di infocus atau lembar soal). Pematerian, lalu FGD ikhwan dan akhwat 10–15 menit dan pemaparan 5 menit per kelompok. Penyampaian disesuaikan untuk audiens muda dan sesepuh.',kontak:'Tim Qudwah'},{judul:'Kajian 2: Senja Ramadhan Bukanlah Akhir Perjalanan, Menjaga Cahaya Ibadah di Hari-Hari Setelahnya',pengisi:'Pemateri kajian 2',waktu:'Ahad, 28 Februari 2027 · menjelang berbuka',tempat:'Masjid Al-Muslimin',sasaran:'Jamaah Masjid Al-Muslimin, lanjut buka bersama',tujuan:'Istiqamah hingga akhir Ramadhan dan setelahnya.',materi:'1. Menjaga ritme ibadah di sepuluh hari terakhir\n2. Istiqamah setelah Ramadhan',teknis:'Pretest–materi–posttest, dilanjutkan buka bersama.',kontak:'Tim Qudwah'}],
+ mabit:[{judul:'Bedah short movie dan diskusi',pengisi:'Pemateri MABIT',waktu:'Sabtu, 20 Februari 2027 · 16.15',tempat:'Masjid Al-Muslimin (indoor)',sasaran:'Peserta MABIT kelas 6–9',tujuan:'Menumbuhkan kesadaran tentang kebesaran Allah dan nikmat-Nya, serta pentingnya ibadah dan ketakwaan.',materi:'Pemutaran film pendek, lalu diskusi dan pengambilan hikmah bersama pemateri.',teknis:'Peserta duduk per kelompok bersama pendamping.',kontak:'Tim Widad'},{judul:'Renungan dan bedah ayat',pengisi:'Pemateri renungan',waktu:'Ahad, 21 Februari 2027 · sebelum sahur',tempat:'Masjid utama',sasaran:'Peserta MABIT kelas 6–9',tujuan:'Refleksi diri dan memperbaiki akhlak; sekaligus bagian dari kuliah subuh.',materi:'Pembahasan ayat Al-Qur’an tentang ketakwaan dan perbaikan diri.',teknis:'Suasana tenang setelah tahajud opsional, dilanjutkan sahur bersama.',kontak:'Tim Widad'}]
+};
+const LOG=[
+ ['kajian','Kafalah pemateri (2 sesi)',2,'Beli','Qudwah','Belum',3000000],['kajian','Plakat pemateri baru',2,'Beli','Qudwah','Belum',100000],['kajian','Konsumsi dan buah tangan pemateri',2,'Beli','Qudwah','Belum',300000],['kajian','Pamflet publikasi',40,'Beli','Qudwah','Belum',120000],['kajian','Backdrop',1,'Beli','Qudwah','Belum',150000],['kajian','Spanduk',1,'Beli','Qudwah','Belum',100000],['kajian','Infocus dan layar',1,'Pinjam','DKM','Belum',0],
+ ['kulsub','Kertas HVS warna',2,'Beli','Fikrah','Belum',120000],['kulsub','Pulpen',1,'Beli','Fikrah','Belum',15000],['kulsub','Cap',1,'Beli','Fikrah','Belum',50000],['kulsub','Hadiah',6,'Beli','Fikrah','Belum',300000],
+ ['lomba','Kertas HVS',1,'Beli','Fikrah','Belum',50000],['lomba','Pulpen',1,'Beli','Fikrah','Belum',15000],['lomba','Map',1,'Beli','Fikrah','Belum',30000],['lomba','Piala',24,'Beli','Fikrah','Belum',240000],['lomba','Sertifikat',32,'Beli','Fikrah','Belum',96000],['lomba','Bingkisan',40,'Beli','Fikrah','Belum',400000],['lomba','Konsumsi juri',1,'Beli','Fikrah','Belum',250000],['lomba','Dekorasi',1,'Beli','Fikrah','Belum',150000],['lomba','Fotokopi',1,'Beli','Fikrah','Belum',45000],
+ ['takjil','Plastik 1 kg (pack)',5,'Beli','Atha','Belum',400000],['takjil','Tisu 1000 lembar',2,'Beli','Atha','Belum',40000],['takjil','Plastik kue/bolu OPP (pack)',3,'Beli','Atha','Belum',150000],['takjil','Kresek kecil putih (pack)',2,'Beli','Atha','Belum',20000],['takjil','Sabun cuci piring 1000 ml',1,'Beli','Atha','Belum',30000],['takjil','Pisau dan gunting (set)',1,'Beli','Atha','Belum',70000],['takjil','Kecap (renceng)',4,'Beli','Atha','Belum',60000],['takjil','Lap microfiber',3,'Beli','Atha','Belum',45000],['takjil','Gloves plastik (pack)',5,'Beli','Atha','Belum',35000],['takjil','Sendok (pack)',1,'Beli','Atha','Belum',20000],['takjil','Polybag',20,'Beli','Atha','Belum',30000],
+ ['berbagi','Paket santunan anak yatim (snack, pop mie, susu, biskuit, minuman, botol, wafer)',30,'Beli','Atha','Belum',1800000],['berbagi','Beras 3 kg',200,'Beli','Atha','Belum',9600000],['berbagi','Mie instan (3 pcs per paket)',200,'Beli','Atha','Belum',2100000],['berbagi','Minyak 1 L',200,'Beli','Atha','Belum',4000000],['berbagi','Tepung terigu',200,'Beli','Atha','Belum',3000000],['berbagi','Telur (6 butir per paket)',200,'Beli','Atha','Belum',2400000],['berbagi','Goodie bag',230,'Beli','Atha','Belum',460000],['berbagi','Stiker',230,'Beli','Atha','Belum',115000],['berbagi','Spanduk 4x6',1,'Beli','Atha','Belum',180000],
+ ['mabit','Konsumsi sahur panitia',35,'Beli','Widad','Belum',700000],['mabit','Konsumsi peserta',100,'Beli','Widad','Belum',2500000],['mabit','Fee pemateri',1,'Beli','Widad','Belum',150000],['mabit','Snack (4 macam)',4,'Beli','Widad','Belum',60000],['mabit','Hadiah pos to pos',1,'Beli','Widad','Belum',250000],['mabit','Air mineral (dus)',4,'Beli','Widad','Belum',80000],['mabit','Kartu pos 1–3 dan kertas bintang pos 4',1,'Beli','Widad','Belum',0],['mabit','Papan One Small Step, One Better Me',1,'Beli','Widad','Belum',0],['mabit','Proyektor dan layar',1,'Pinjam','DKM','Belum',0],
+ ['bukber','Makanan dan minum berbuka',500,'Beli','Widad','Belum',12500000],['bukber','Pamflet sedekah buka bersama (digital)',1,'Sudah ada','Widad','Belum',0],
+ ['kreatif','Cetak banner ucapan Ramadhan',1,'Beli','Khidmah','Belum',54000],['kreatif','Cetak poster',60,'Beli','Khidmah','Belum',60000],['kreatif','Langganan Canva (1 bulan)',1,'Beli','Khidmah','Belum',25000],['kreatif','Langganan CapCut (1 bulan)',1,'Beli','Khidmah','Belum',25000],['kreatif','Kuota (1 bulan)',1,'Beli','Khidmah','Belum',60000],
+ ['logistik','Transportasi logistik',1,'Beli','Khidmah','Belum',30000],
+ ['tarling','Bedug dan mobil bak',1,'Pinjam','BPH','Belum',0],['tarling','Obor atau lampu LED',30,'Beli','BPH','Belum',0]
+].map(([k,b,j,s,p,st,c],i)=>({id:'l'+i,k,b,j,s,p,st:'Belum',c}));
+const KONTEN=[
+ ['2027-01-25','Instagram','Feed','Poster lomba menyambut Ramadhan (cetak 60 lembar juga)','Khidmah','Terjadwal'],['2027-01-29','TikTok','Video','Behind the scene persiapan panitia','Khidmah','Produksi'],
+ ['2027-02-03','Instagram','Story','Hitung mundur 5 hari menuju Ramadhan','Khidmah','Ide'],['2027-02-07','Instagram','Reels','Dokumentasi Kajian 1','Khidmah','Ide'],
+ ['2027-02-08','Instagram','Feed','Ucapan Marhaban ya Ramadhan 1448 H (desain sama dengan banner)','Khidmah','Terjadwal'],['2027-02-09','Instagram','Story','Pamflet sedekah buka bersama Rp25.000 (dibagikan serempak semua panitia)','Khidmah','Ide'],['2027-02-14','TikTok','Video','Highlight lomba hari 3','Khidmah','Ide'],['2027-02-21','Instagram','Carousel','Dokumentasi MABIT','Khidmah','Ide']
+].map(([tg,pl,f,j,p,s],i)=>({id:'k'+i,tg,pl,f,j,p,s:'Ide'}));
+
+/* kulsub: Senin–Kamis & Sabtu */
+const RAM='2027-02-08';
+const KDAYS=[];for(let i=0;i<29;i++){const s=addD(RAM,i),w=d0(s).getDay();if(w!==5)KDAYS.push(s)}
+const SANTRI=[];
+const MENTOR=[{n:'',g:'Ikhwan 1'},{n:'',g:'Ikhwan 2'},{n:'',g:'Akhwat 1'},{n:'',g:'Akhwat 2'}];
+const TOPIK=['Marhaban ya Ramadhan (NAWA)','Adab berpuasa','Keutamaan membaca Al-Qur’an','Praktik wudhu dan salat','Kisah alumni: istiqamah di sekolah','Games: Family 100','Sedekah di bulan Ramadhan','Menjaga lisan','Lailatul Qadar','Praktik doa harian','Kisah alumni: menjaga hafalan','Games: arisan ilmu'];
+const MAT=KDAYS.map(d=>{const g=d0(d).getDay()===0;return{d,m:'',p:g?'Panitia Fikrah':'',j:g?'Games':'',st:'Belum',cad:'Belum'}});
+const PKUL=[];
+const PRES={},HPAN={};
+
+/* takjil & tarawih */
+const RTS=['RT 01','RT 02','RT 03','RT 04','RT 05','RT 06','RT 07','RT 08','RT 09','RT 10','RT 11'];
+const DIV=['Fikrah','Atha','Qudwah','Widad','Khidmah','BPH'];
+const TAKJIL=[];for(let i=0;i<29;i++)TAKJIL.push({d:addD(RAM,i),rt:'',div:'',p:[]});
+const TARAWIH=[];for(let i=0;i<29;i++)TARAWIH.push({d:addD('2027-02-07',i),im:'',act:'',pt:['Doa','Kamilin','Penghitung'].map(r=>({r,n:'',h:null}))});
+
+/* surat */
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const JENIS=[['SP','Permohonan / pengantar'],['SU','Undangan'],['SI','Izin orang tua']];
+const JN=Object.fromEntries(JENIS);
+const SST=['Draf','Disetujui ketua','Ditandatangani','Terkirim'];
+const TTD={ketua:'Richo Hasbilah',sek:'Senia',dkm:'Yayat Rustandi, S.Kom.',rw:'Raharjo'};
+const SURAT=[];
+let SSEL=null,SFIL='Semua',SEDIT=null;
+
+/* ---------- komponen ---------- */
+const stTag=(s,map)=>`<span class="tag ${map[s]||'s-n'}">${esc(s)}</span>`;
+const LST={Siap:'s-ok',Proses:'s-mid',Belum:'s-no'},KST={Tayang:'s-ok',Terjadwal:'s-ok',Produksi:'s-mid',Ide:'s-n'},SSTC={Terkirim:'s-ok',Ditandatangani:'s-ok','Disetujui ketua':'s-mid',Draf:'s-n'};
+const inp=(v,a)=>`<input value="${esc(v)}" ${a}>`;
+const sel=(v,opts,a)=>`<select ${a}>${opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+
+let PID='kajian',TAB='rundown',DAY=0,KDAY=KDAYS[0],KGRP='Semua';
+function renderProg(){$('prog').innerHTML=PROGS.map(p=>`<button type="button" role="tab" aria-selected="${p.id===PID}" data-p="${p.id}"><b>${esc(p.n)}</b><small>${esc(TIM[p.t])} · ${esc(p.d)}</small></button>`).join('')}
+function canTxt(p){const t=p.id==='logistik'?'Diubah oleh ketua divisi masing-masing untuk kegiatannya, serta Khidmah, ketua, wakil, sekretaris':p.t==='bph'?'Diubah oleh ketua, wakil, sekretaris':`Diubah oleh ketua divisi ${TIM[p.t]}, ketua, wakil, sekretaris`;return t+(MODE&&!EDIT?' · kode kamu hanya bisa melihat bagian ini':'')}
+const TABDOC={santri:'kulsub.santri',panitia:'kulsub.hpan',materi:'kulsub.mat',takjil:'takjil',tarawih:'tarawih',konten:'konten',juklak:'lomba',juara:'lomba',rekap:'*log'};
+function panelDoc(p,t){return{rundown:'rd.',tor:'tor.',logistik:'log.'}[t]?{rundown:'rd.',tor:'tor.',logistik:'log.'}[t]+p.id:TABDOC[t]}
+const DOCTEAM={lomba:'fikrah',takjil:'atha',tarawih:'qudwah',konten:'khidmah'};
+function can(k){if(!ROLE||!k)return false;const lv=ROLE.lv,tm=ROLE.team;if(lv==='pimpinan'||lv==='sekretaris')return true;if(k==='*log')return tm==='khidmah';let m;
+ if((m=k.match(/^lpj\.ev\.([a-z]+)$/)))return m[1]===(lv==='bendahara'?'bend':tm);if(lv!=='divisi')return false;
+ if((m=k.match(/^(rd|tor|log)\.([a-z]+)$/))){const p=PROGS.find(x=>x.id===m[2]);return!!p&&(p.t===tm||(m[1]==='log'&&tm==='khidmah'))}
+ if(/^kulsub\./.test(k))return tm==='fikrah';return DOCTEAM[k]===tm}
+function pe(){const p=PROGS.find(x=>x.id===PID);return MODE&&can(panelDoc(p,TAB))}
+function renderPanel(){const p=PROGS.find(x=>x.id===PID);if(!p.tabs.includes(TAB))TAB=p.tabs[0];EDIT=pe();
+ $('panel').innerHTML=`<div class="ph"><div><h3>${esc(p.n)}</h3><p>Tim ${esc(TIM[p.t])} · ${esc(p.d)}</p></div><span class="who">${esc(canTxt(p))}</span></div>
+ <div class="stats">${stats(p)}</div>
+ <div class="pbar"><span>Cetak / simpan PDF:</span>${(PDOC[p.id]||[]).map(([k,l])=>`<button type="button" class="btn ghost" data-pr="${k}">${l}</button>`).join('')}</div>
+ ${p.tabs.length>1?`<div class="tabs" role="tablist">${p.tabs.map(t=>`<button type="button" role="tab" aria-selected="${t===TAB}" data-t="${t}">${TABN[t]}</button>`).join('')}</div>`:`<div class="tabs"><button type="button" aria-selected="true">${TABN[p.tabs[0]]}</button></div>`}
+ <div id="tc">${body(p)}</div>`}
+function stats(p){const L=LOG.filter(l=>p.id==='logistik'||l.k===p.id),siap=L.filter(l=>l.st==='Siap').length,biaya=L.reduce((s,l)=>s+(+l.c||0),0);const S=[];
+ if(RD[p.id])S.push([RD[p.id].reduce((s,d)=>s+d.rows.length,0),'agenda di rundown']);
+ if(TOR[p.id])S.push([TOR[p.id].length,'TOR pengisi acara']);
+ if(p.tabs.includes('logistik')||p.id==='logistik')S.push([`${siap}/${L.length}`,'logistik siap'],[rp(biaya),'perkiraan biaya logistik']);
+ if(p.id==='kulsub'){const done=KDAYS.filter(d=>PRES[d]);let h=0,t=0;done.forEach(d=>Object.values(PRES[d]).forEach(v=>{t++;if(v==='H')h++}));S.push([SANTRI.length,'santri terdaftar'],[`${MAT.filter(m=>m.st==='Materi terkumpul').length}/${MAT.length}`,'materi pemateri terkumpul'],[`${done.length}/${KDAYS.length}`,'hari presensi terisi'],[t?Math.round(h/t*100)+'%':'–','kehadiran santri'])}
+ if(p.id==='takjil'){const done=TAKJIL.filter(x=>x.p.some(q=>q.h!==null));let h=0,t=0;done.forEach(x=>x.p.forEach(q=>{t++;if(q.h)h++}));S.push([TAKJIL.length,'hari takjil'],[t?Math.round(h/t*100)+'%':'–','kehadiran piket'],[t-h,'piket tidak hadir',t-h?'warn':''])}
+ if(p.id==='tarawih'){const done=TARAWIH.filter(x=>x.act);const ok=done.filter(x=>x.act===x.im).length;let h=0,t=0;done.forEach(x=>x.pt.forEach(q=>{t++;if(q.h)h++}));S.push([`${ok}/${done.length}`,'malam imam sesuai jadwal'],[t?Math.round(h/t*100)+'%':'–','kehadiran petugas'],[done.length-ok,'imam diganti',done.length-ok?'warn':''])}
+ if(p.id==='kreatif'){S.push([KONTEN.length,'konten direncanakan'],[KONTEN.filter(k=>k.s==='Terjadwal'||k.s==='Tayang').length,'siap tayang'],[KONTEN.filter(k=>k.s==='Ide').length,'masih ide'])}
+ return S.map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
+function body(p){switch(TAB){case'rundown':return vRundown(p);case'tor':return vTor(p);case'logistik':return vLog(p.id);case'rekap':return vLog(null);case'santri':return vSantri();case'panitia':return vKPan();case'takjil':return vTakjil();case'tarawih':return vTarawih();case'konten':return vKonten();case'materi':return vMateri();case'juklak':return vJuklak();case'juara':return vJuara()}return''}
+
+function vRundown(p){const D=RD[p.id];if(DAY>=D.length)DAY=0;const d=D[DAY];
+ return`${D.length>1?`<div class="days">${D.map((x,i)=>`<button type="button" aria-selected="${i===DAY}" data-day="${i}">${esc(x.l)}</button>`).join('')}</div>`:''}
+ <table class="t stack"><thead><tr><th style="width:7em">Waktu</th><th>Acara</th><th>PJ</th><th>Keterangan</th>${EDIT?'<th></th>':''}</tr></thead><tbody>${d.rows.map((r,i)=>EDIT?`<tr><td>${inp(r[0],`data-rd="${i}" data-c="0" aria-label="Waktu"`)}</td><td>${inp(r[1],`data-rd="${i}" data-c="1" aria-label="Acara"`)}</td><td>${inp(r[2],`data-rd="${i}" data-c="2" aria-label="PJ"`)}</td><td>${inp(r[3],`data-rd="${i}" data-c="3" aria-label="Keterangan"`)}</td><td><button class="lnk red" data-rdx="${i}" type="button">Hapus</button></td></tr>`:`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table>
+ <div class="add">${EDIT?'<button class="btn ghost" type="button" data-rdadd="1">Tambah baris</button>':''}<button class="btn ghost" type="button" data-copy="rundown">Salin rundown</button><span class="note" data-copied></span></div>`}
+const TORF=[['pengisi','Pengisi acara'],['waktu','Hari, waktu'],['tempat','Tempat'],['sasaran','Sasaran peserta'],['tujuan','Tujuan'],['materi','Poin materi'],['teknis','Teknis acara'],['kontak','Narahubung panitia']];
+function vTor(p){return TOR[p.id].map((t,i)=>`<div class="doc"><h4>${EDIT?inp(t.judul,`data-tor="${i}" data-f="judul" aria-label="Judul" style="font-weight:700"`):esc(t.judul)}</h4><dl>${TORF.map(([k,l])=>`<dt>${l}</dt><dd>${EDIT?(k==='materi'||k==='tujuan'||k==='teknis'?`<textarea data-tor="${i}" data-f="${k}" aria-label="${l}">${esc(t[k])}</textarea>`:inp(t[k],`data-tor="${i}" data-f="${k}" aria-label="${l}"`)):esc(t[k])}</dd>`).join('')}</dl>
+ <div class="add"><button class="btn ghost" type="button" data-copy="tor" data-i="${i}">Salin TOR untuk dikirim ke pengisi</button>${EDIT?`<button class="lnk red" type="button" data-torx="${i}">Hapus TOR</button>`:''}<span class="note" data-copied></span></div></div>`).join('')+(EDIT?'<button class="btn ghost" type="button" data-toradd="1">Tambah TOR</button>':'')}
+let LK='Semua',LS='Semua';
+function vLog(k){const L=LOG.filter(l=>k?l.k===k:(LK==='Semua'||l.k===LK)&&(LS==='Semua'||l.st===LS));const grp=k?[[k,L]]:PROGS.filter(p=>LOG.some(l=>l.k===p.id)).map(p=>[p.id,LOG.filter(l=>l.k===p.id)]);
+ const head=`<tr>${k?'':'<th>Kegiatan</th>'}<th>Barang</th><th class="n">Jumlah</th><th>Sumber</th><th>PJ</th><th>Status</th><th class="n">Perkiraan biaya</th>${EDIT?'<th></th>':''}</tr>`;
+ const row=l=>EDIT?`<tr>${k?'':`<td>${esc(PROGS.find(p=>p.id===l.k).n)}</td>`}<td>${inp(l.b,`data-lg="${l.id}" data-f="b" aria-label="Barang"`)}</td><td>${inp(l.j,`data-lg="${l.id}" data-f="j" inputmode="numeric" aria-label="Jumlah" style="max-width:6em"`)}</td><td>${sel(l.s,['Beli','Pinjam','Sudah ada'],`data-lg="${l.id}" data-f="s" aria-label="Sumber"`)}</td><td>${inp(l.p,`data-lg="${l.id}" data-f="p" aria-label="PJ"`)}</td><td>${sel(l.st,['Belum','Proses','Siap'],`data-lg="${l.id}" data-f="st" aria-label="Status"`)}</td><td>${inp(l.c,`data-lg="${l.id}" data-f="c" inputmode="numeric" aria-label="Biaya"`)}</td><td><button class="lnk red" type="button" data-lgx="${l.id}">Hapus</button></td></tr>`
+  :`<tr>${k?'':`<td>${esc(PROGS.find(p=>p.id===l.k).n)}</td>`}<td>${esc(l.b)}</td><td class="n">${esc(l.j)}</td><td>${esc(l.s)}</td><td>${esc(l.p)}</td><td>${stTag(l.st,LST)}</td><td class="n">${l.c?rp(l.c):'–'}</td></tr>`;
+ const prog=grp.map(([id,ls])=>{const s=ls.filter(l=>l.st==='Siap').length;return`<div style="display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin:6px 0"><span>${esc(PROGS.find(p=>p.id===id).n)}</span><div class="bar"><i style="width:${ls.length?s/ls.length*100:0}%"></i></div><span style="text-align:right">${s}/${ls.length}</span></div>`}).join('');
+ return`${k?'':`<div class="doc"><h4>Kesiapan logistik per kegiatan</h4>${prog}<p class="note">Data awal diambil dari RAB tiap tim di folder Draft Proposal. Setiap tim memperbarui status barangnya; semuanya terkumpul di sini.</p></div><div class="add" style="margin:0 0 10px"><label class="note" style="margin:0;display:grid;gap:2px">Kegiatan<select data-lk="1" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px">${['Semua',...PROGS.filter(p=>LOG.some(l=>l.k===p.id)).map(p=>p.id)].map(v=>`<option value="${v}"${v===LK?' selected':''}>${v==='Semua'?'Semua kegiatan':esc(PROGS.find(p=>p.id===v).n)}</option>`).join('')}</select></label><label class="note" style="margin:0;display:grid;gap:2px">Status<select data-ls="1" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px">${['Semua','Belum','Proses','Siap'].map(v=>`<option${v===LS?' selected':''}>${v}</option>`).join('')}</select></label><span class="note" style="margin:0">${L.length} barang · ${rp(L.reduce((s,l)=>s+(+l.c||0),0))}</span></div>`}
+ <div class="scroll"><table class="t ${EDIT?'':'stack'}"><thead>${head}</thead><tbody>${L.map(row).join('')||`<tr><td colspan="8" class="empty">Belum ada kebutuhan logistik.</td></tr>`}</tbody></table></div>
+ ${EDIT&&k?'<div class="add"><button class="btn ghost" type="button" data-lgadd="1">Tambah barang</button></div>':''}`}
+const PV=['H','I','S','A'],PVN={H:'Hadir',I:'Izin',S:'Sakit',A:'Alpa'};
+function dayBtns(list,cur,attr,label){return`<div class="days">${list.map(d=>`<button type="button" aria-selected="${d===cur}" ${attr}="${d}">${HARI[d0(d).getDay()].slice(0,3)} ${fD(d)}${label?`<small>${label(d)}</small>`:''}</button>`).join('')}</div>`}
+function vSantri(){if(!ROLE)return'<p class="lock">Data santri hanya untuk panitia. Masuk dengan kode panitia untuk melihat daftar santri dan mengisi presensi.</p>';const pr=PRES[KDAY]||{},grp=['Semua',...new Set(SANTRI.map(s=>s.g))];const L=SANTRI.filter(s=>KGRP==='Semua'||s.g===KGRP);
+ const cnt=PV.map(v=>[v,Object.values(pr).filter(x=>x===v).length]);
+ const rek=SANTRI.map(s=>{const ds=KDAYS.filter(d=>PRES[d]);const h=ds.filter(d=>PRES[d][s.id]==='H').length;return{s,h,n:ds.length}});
+ return`${dayBtns(KDAYS,KDAY,'data-kd',d=>PRES[d]?'terisi':'')}
+ <p class="note" style="margin:0 0 10px">${esc(fL(KDAY))} · ${cnt.map(([v,n])=>`${PVN[v]} ${n}`).join(' · ')}${d0(KDAY).getDay()===0?' · sesi games':''}. Jumat libur, Ahad sesi games. Hafalan dipandu mentor per kelompok (kelas kecil Juz 30, kelas besar 1 surat panjang); kelompok dibagi menurut kelas dan kelancaran membaca.</p>
+ <div class="two"><div>
+  <div class="add" style="margin:0 0 8px">${grp.map(g=>`<button type="button" class="chk" aria-pressed="${g===KGRP}" data-kg="${esc(g)}"><i></i>${g==='Semua'?'Semua kelompok':esc(g)}</button>`).join('')}${EDIT?`<span style="flex:1"></span><button class="lnk" type="button" data-allh="1">Tandai semua hadir</button>`:''}</div>
+  <table class="t stack"><thead><tr><th>Santri</th><th>Kelas</th><th>Kelompok & mentor</th><th>Bacaan · target hafalan</th><th>Presensi</th></tr></thead><tbody>${L.map(s=>`<tr><td><b>${esc(s.n)}</b></td><td>${s.k}</td><td>${esc(s.g)} · ${esc((MENTOR.find(m=>m.g===s.g)||{}).n||'')}</td><td>${stTag(s.l,{'Lancar':'s-ok','Belum lancar':'s-mid'})}<br><small style="color:var(--mut)">${esc(s.t)}</small></td><td><div class="pres">${PV.map(v=>`<button type="button" data-v="${v}" aria-pressed="${pr[s.id]===v}" data-ps="${s.id}" title="${PVN[v]}" ${EDIT?'':'disabled'}>${v}</button>`).join('')}</div>${EDIT?`<button class="lnk red" type="button" data-nsx="${s.id}">Hapus santri</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada santri terdaftar.</td></tr>'}</tbody></table>
+  ${EDIT?`<div class="doc" style="margin-top:12px"><h4>Tambah santri</h4><div class="add"><input id="nsN" placeholder="Nama santri" style="flex:2 1 160px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px"><input id="nsK" placeholder="Kelas" inputmode="numeric" style="flex:0 1 80px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px"><select id="nsG" style="flex:0 1 120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px">${MENTOR.map(m=>`<option value="${m.g}">${m.g}</option>`).join('')}</select><select id="nsL" style="flex:0 1 140px;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px"><option>Belum lancar</option><option>Lancar</option></select><button class="btn" type="button" data-nsadd="1">Tambah</button></div><label class="note" style="display:grid;gap:4px;margin-top:12px">Atau tempel banyak santri sekaligus, satu santri per baris: Nama, kelas, kelompok<textarea id="nsBulk" placeholder="Aisyah, 4, Akhwat 1" style="min-height:90px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;color:var(--ink)"></textarea></label><div class="add"><button class="btn ghost" type="button" data-nsbulk="1">Tambahkan semua</button></div></div>`:''}
+ </div><div class="doc"><h4>Rekap kehadiran santri</h4><table class="t" style="border:0"><thead><tr><th>Santri</th><th class="n">Hadir</th><th class="n">%</th></tr></thead><tbody>${rek.map(r=>`<tr><td>${esc(r.s.n)}</td><td class="n">${r.h}/${r.n}</td><td class="n" style="${r.n&&r.h/r.n<.7?'color:var(--red);font-weight:700':''}">${r.n?Math.round(r.h/r.n*100)+'%':'–'}</td></tr>`).join('')}</tbody></table><p class="note">Merah: kehadiran di bawah 70%, perlu dihubungi mentor.</p></div></div>`}
+function vKPan(){const hp=HPAN[KDAY]||{};const people=[...MENTOR.filter(m=>m.n).map(m=>({n:m.n,r:'Mentor '+m.g})),...PKUL.map(n=>({n,r:'Panitia Fikrah'}))];
+ const ed=EDIT&&can('kulsub.santri')?`<div class="doc"><h4>Kelompok, mentor, dan panitia kulsub</h4><table class="t" style="border:0"><thead><tr><th>Kelompok</th><th>Mentor</th><th></th></tr></thead><tbody>${MENTOR.map((m,i)=>`<tr><td>${inp(m.g,`data-mg="${i}" aria-label="Nama kelompok"`)}</td><td>${inp(m.n,`data-mn="${i}" aria-label="Mentor ${esc(m.g)}" placeholder="Nama mentor"`)}</td><td><button class="lnk red" type="button" data-mx="${i}">Hapus</button></td></tr>`).join('')}</tbody></table><div class="add"><button class="btn ghost" type="button" data-madd="1">Tambah kelompok</button></div><label class="note" style="display:grid;gap:4px;margin-top:12px">Panitia Fikrah yang bertugas di kulsub (pisahkan dengan koma)<input data-pkul="1" value="${esc(PKUL.join(', '))}" style="border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;min-height:44px;color:var(--ink)"></label></div>`:'';
+ return`${dayBtns(KDAYS,KDAY,'data-kd',d=>HPAN[d]?'terisi':'')}
+ <table class="t stack"><thead><tr><th>Nama</th><th>Peran</th><th>Kehadiran ${esc(fD(KDAY))}</th><th class="n">Rekap</th></tr></thead><tbody>${people.length?'':'<tr><td colspan="4" class="empty">Belum ada mentor atau panitia kulsub.</td></tr>'}${people.map(p=>{const ds=KDAYS.filter(d=>HPAN[d]);const h=ds.filter(d=>HPAN[d][p.n]).length;return`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.r)}</td><td><button type="button" class="chk" aria-pressed="${!!hp[p.n]}" data-hp="${esc(p.n)}" ${EDIT?'':'disabled'}><i></i>${hp[p.n]?'Hadir':hp[p.n]===false?'Tidak hadir':'Belum diisi'}</button></td><td class="n">${h}/${ds.length}</td></tr>`}).join('')}</tbody></table>
+ <p class="note">Presensi panitia dan mentor diisi oleh ketua divisi Fikrah atau sekretaris setiap selesai kulsub.</p>${people.length?'':'<p class="note">Isi nama mentor dan panitia kulsub dulu lewat Mode edit.</p>'}${ed}`}
+let TJ=0;
+function vTakjil(){const x=TAKJIL[TJ];const fs='style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:38px;font-size:14px;color:var(--ink)"';
+ return`<div class="days">${TAKJIL.map((t,i)=>{const done=t.p.some(q=>q.h!==null),miss=t.p.some(q=>q.h===false);return`<button type="button" aria-selected="${i===TJ}" data-tj="${i}">${i+1} Ramadhan<small>${fD(t.d)}${done?(miss?' · ada absen':' · lengkap'):''}</small></button>`}).join('')}</div>
+ <div class="two"><div class="doc"><h4>${esc(fL(x.d))} · ${TJ+1} Ramadhan</h4><dl><dt>Penyedia takjil</dt><dd>${EDIT?`<input value="${esc(x.rt)}" data-tjf="rt" aria-label="Penyedia takjil" placeholder="mis. RT 03" ${fs}>`:esc(x.rt)||'<span class="empty">belum diisi</span>'}</dd><dt>Divisi piket</dt><dd>${EDIT?sel(x.div||'–',['–',...DIV],`data-tjf="div" aria-label="Divisi piket" ${fs}`):esc(x.div)||'<span class="empty">belum diisi</span>'}</dd><dt>Standby</dt><dd>15.30 di serambi masjid</dd><dt>Petugas piket</dt><dd>${x.p.map((q,j)=>`<button type="button" class="chk" aria-pressed="${!!q.h}" data-tjp="${j}" ${EDIT?'':'disabled'}><i></i>${esc(q.n)}${q.h===false?' · tidak hadir':q.h===null?' · belum diisi':''}</button>`).join('')||'<span class="empty">belum ada petugas</span>'}${EDIT?`<input value="${esc(x.p.map(q=>q.n).join(', '))}" data-tjn="1" aria-label="Nama petugas piket" placeholder="Nama petugas, pisahkan dengan koma" ${fs.replace('width:100%','width:100%;margin-top:8px')}>`:''}</dd></dl>${EDIT?'<p class="note">Klik nama petugas untuk mencatat hadir atau tidak hadir.</p>':''}</div>
+ <div class="doc"><h4>Rekap piket per divisi</h4><table class="t" style="border:0"><thead><tr><th>Divisi</th><th>Hari</th><th>Petugas</th><th class="n">Hadir</th></tr></thead><tbody>${DIV.map(d=>{const days=TAKJIL.filter(t=>t.div===d);if(!days.length)return'';const names=[...new Set(days.flatMap(t=>t.p.map(q=>q.n)))];let h=0,t=0;days.forEach(x=>x.p.forEach(q=>{if(q.h!==null){t++;if(q.h)h++}}));return`<tr><td>${esc(d)}</td><td>${days.length}</td><td>${esc(names.join(', '))}</td><td class="n">${h}/${t}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Jadwal piket belum diisi.</td></tr>'}</tbody></table><p class="note">Piket bergilir tiap divisi. Pilih hari di atas untuk mengisi penyedia takjil, divisi, dan petugasnya.</p></div></div>`}
+function vTarawih(){return`<div class="scroll"><table class="t ${EDIT?'':'stack'}"><thead><tr><th>Malam</th><th>Imam terjadwal</th><th>Imam bertugas</th><th>Petugas & kehadiran</th></tr></thead><tbody>${TARAWIH.map((x,i)=>{const ok=x.act&&x.act===x.im;return`<tr><td><b>${i+1}</b> · ${esc(fD(x.d))}<br><small style="color:var(--mut)">${HARI[d0(x.d).getDay()]} malam</small></td><td>${EDIT?inp(x.im,`data-tim="${i}" aria-label="Imam terjadwal malam ${i+1}"`):esc(x.im)||'<span class="empty">belum diisi</span>'}</td><td>${EDIT?sel(x.act?(ok?'Sesuai jadwal':'Diganti'):'(belum diisi)',['(belum diisi)','Sesuai jadwal','Diganti'],`data-ta="${i}" aria-label="Imam bertugas malam ${i+1}"`)+(x.act&&!ok?`<div style="margin-top:6px">${inp(x.act==='Diganti'?'':x.act,`data-tag="${i}" placeholder="Nama imam pengganti" aria-label="Nama imam pengganti malam ${i+1}"`)}</div>`:''):x.act?`${esc(x.act)} ${ok?stTag('Sesuai',{Sesuai:'s-ok'}):stTag('Diganti',{Diganti:'s-mid'})}`:'<span class="empty">belum diisi</span>'}</td><td>${x.pt.map((q,j)=>EDIT?`<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button type="button" class="chk" aria-pressed="${!!q.h}" data-tp="${i}:${j}" title="Tandai hadir"><i></i>${esc(q.r)}</button>${inp(q.n,`data-tpn="${i}:${j}" placeholder="Nama" aria-label="${esc(q.r)} malam ${i+1}"`)}</div>`:`<button type="button" class="chk" aria-pressed="${!!q.h}" disabled><i></i>${esc(q.r)}: ${esc(q.n)||'–'}</button>`).join('')}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="note">Sesuai: imam yang bertugas sama dengan jadwal. Kelas 9 menjadi petugas cadangan di 10 malam terakhir.</p>`}
+const MST={'Materi terkumpul':'s-ok','Menunggu materi':'s-mid','Belum':'s-no'};
+function vMateri(){return`<table class="t stack"><thead><tr><th>Hari</th><th>Moderator</th><th>Pemateri</th><th>Judul materi</th><th>Materi</th><th>Pemateri cadangan</th>${EDIT?'<th></th>':''}</tr></thead><tbody>${MAT.map((m,i)=>EDIT?`<tr><td>${esc(HARI[d0(m.d).getDay()].slice(0,3))} ${esc(fD(m.d))}</td><td>${inp(m.m,`data-mt="${i}" data-f="m" aria-label="Moderator"`)}</td><td>${inp(m.p,`data-mt="${i}" data-f="p" aria-label="Pemateri"`)}</td><td>${inp(m.j,`data-mt="${i}" data-f="j" aria-label="Judul"`)}</td><td>${sel(m.st,['Belum','Menunggu materi','Materi terkumpul'],`data-mt="${i}" data-f="st" aria-label="Status materi"`)}</td><td>${sel(m.cad,['Belum','Ada'],`data-mt="${i}" data-f="cad" aria-label="Cadangan"`)}</td><td></td></tr>`:`<tr><td><b>${esc(HARI[d0(m.d).getDay()].slice(0,3))} ${esc(fD(m.d))}</b></td><td>${esc(m.m)}</td><td>${esc(m.p)}</td><td>${esc(m.j)}</td><td>${stTag(m.st,MST)}</td><td>${stTag(m.cad,{Ada:'s-ok',Belum:'s-n'})}</td></tr>`).join('')}</tbody></table>
+ <p class="note">Pemateri dari alumni dan panitia (dikurasi). Judul disediakan tim kulsub dengan tema hybrid: sebagian NAWA/Ramadhan, sebagian umum. Materi dikumpulkan jauh sebelum hari-H supaya ada cadangan bila pemateri berhalangan.</p>`}
+function vKonten(){const wk={};for(const k of [...KONTEN].sort((a,b)=>a.tg.localeCompare(b.tg))){const d=d0(k.tg);d.setDate(d.getDate()-((d.getDay()+6)%7));const key=iso(d);(wk[key]=wk[key]||[]).push(k)}
+ return`<div class="cal">${Object.keys(wk).map(w=>`<div class="wk"><h4>Pekan mulai ${esc(fL(w))}</h4>${wk[w].map(k=>EDIT?`<div class="ci" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">${inp(k.tg,`type="date" data-kt="${k.id}" data-f="tg" aria-label="Tanggal"`)}${sel(k.pl,['Instagram','TikTok','YouTube','WhatsApp'],`data-kt="${k.id}" data-f="pl" aria-label="Platform"`)}${sel(k.f,['Feed','Reels','Story','Carousel','Video'],`data-kt="${k.id}" data-f="f" aria-label="Format"`)}${inp(k.j,`data-kt="${k.id}" data-f="j" aria-label="Judul" style="grid-column:span 2"`)}${sel(k.s,['Ide','Produksi','Terjadwal','Tayang'],`data-kt="${k.id}" data-f="s" aria-label="Status"`)}<button class="lnk red" type="button" data-ktx="${k.id}">Hapus</button></div>`
+  :`<div class="ci"><span><b>${esc(HARI[d0(k.tg).getDay()].slice(0,3))} ${esc(fD(k.tg))}</b></span><span>${esc(k.j)}<br><small>${esc(k.pl)} · ${esc(k.f)} · ${esc(k.p)}</small></span>${stTag(k.s,KST)}</div>`).join('')}</div>`).join('')}</div>
+ ${EDIT?'<div class="add"><button class="btn ghost" type="button" data-ktadd="1">Tambah konten</button></div>':''}`}
+
+/* ---------- surat ---------- */
+function nextNo(tg,kd){const n=SURAT.reduce((m,s)=>Math.max(m,parseInt(s.no)||0),0)+1,d=d0(tg);return String(n).padStart(3,'0')+'/'+(kd||'SP')+'-HARISMA/'+ROM[d.getMonth()]+'/'+d.getFullYear()}
+function renderSurat(){EDIT=MODE&&can('surat');const st=SST.map(s=>[s,SURAT.filter(x=>x.st===s).length]);
+ $('sStats').innerHTML=`<div><b>${SURAT.length}</b><span>surat tercatat</span></div>`+st.map(([s,n])=>`<div class="${s==='Draf'&&n?'warn':''}"><b>${n}</b><span>${s.toLowerCase()}</span></div>`).join('');
+ $('sFil').innerHTML=['Semua',...SST].map(s=>`<option${s===SFIL?' selected':''}>${s}</option>`).join('');
+ $('sNew').hidden=!EDIT;
+ const L=SURAT.filter(s=>SFIL==='Semua'||s.st===SFIL).sort((a,b)=>b.no.localeCompare(a.no));
+ $('sTbl').tBodies[0].innerHTML=L.map(s=>`<tr style="${s.id===SSEL?'background:var(--soft)':''}"><td><b style="font-size:13px">${esc(s.no)}</b></td><td>${esc(fD(s.tg))}</td><td>${esc(s.hal)}<br><small style="color:var(--mut)">${esc(JN[s.kd])} · kepada ${esc(s.tuj.split('\n')[0])}${s.tuj.split('\n').length>1?` (+${s.tuj.split('\n').length-1} penerima)`:''}</small></td><td>${esc(s.keg)}</td><td>${stTag(s.st,SSTC)}<div class="pipe" aria-hidden="true">${SST.map((x,i)=>`<span class="${i<=SST.indexOf(s.st)?'on':''}"></span>`).join('')}</div></td><td><button class="lnk" type="button" data-sv="${s.id}">Lihat</button><button class="lnk" type="button" data-sp="${s.id}">Cetak</button>${EDIT?`<button class="lnk" type="button" data-se="${s.id}">Ubah</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Tidak ada surat.</td></tr>';
+ const f=$('sForm');f.hidden=!(EDIT&&SEDIT);
+ if(EDIT&&SEDIT){const s=SEDIT==='new'?{tg:iso(new Date()),kd:'SU',hal:'',lamp:'-',tuj:'',keg:'Umum',st:'Draf',isi:'',acara:true,hari:'',pukul:'',tempat:'Masjid Jami’ Al-Muslimin',tutup:'',rw:false}:SURAT.find(x=>x.id===SEDIT);
+  f.innerHTML=`<h4>${SEDIT==='new'?'Surat baru':'Ubah surat '+esc(s.no)}</h4><form class="sfrm" id="sF" style="margin-top:10px"><label>Tanggal<input name="tg" type="date" value="${esc(s.tg)}"></label><label>Jenis surat<select name="kd">${JENIS.map(([k,l])=>`<option value="${k}"${k===s.kd?' selected':''}>${l} (${k})</option>`).join('')}</select></label><label class="full">Hal<input name="hal" value="${esc(s.hal)}"></label><label>Lampiran<input name="lamp" value="${esc(s.lamp)}"></label><label>Kegiatan${sel(s.keg,['Umum',...PROGS.map(p=>p.n)],'name="keg"')}</label><label class="full">Kepada (satu penerima per baris; tiap penerima dapat satu lembar)<textarea name="tuj" style="min-height:70px">${esc(s.tuj)}</textarea></label><label class="full">Isi pembuka<textarea name="isi">${esc(s.isi)}</textarea></label><label class="full" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="acara" style="width:22px;min-height:22px"${s.acara?' checked':''}> Cantumkan waktu dan tempat acara</label><label>Hari/tanggal<input name="hari" value="${esc(s.hari)}"></label><label>Pukul<input name="pukul" value="${esc(s.pukul)}"></label><label class="full">Tempat<input name="tempat" value="${esc(s.tempat)}"></label><label class="full">Paragraf tambahan (opsional)<textarea name="tutup" style="min-height:60px">${esc(s.tutup||'')}</textarea></label><label class="full" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="rw" style="width:22px;min-height:22px"${s.rw?' checked':''}> Tambahkan "Mengetahui Ketua RW 08"</label><label>Status${sel(s.st,SST,'name="st"')}</label><div class="full add" style="margin:0"><button class="btn">Simpan</button><button class="lnk" type="button" data-sc="1">Batal</button>${SEDIT!=='new'?`<span style="flex:1"></span><button class="lnk red" type="button" data-sd="${s.id}">Hapus surat</button>`:''}</div></form>`}
+ $('sTtd').hidden=!EDIT;$('sTtd').innerHTML=EDIT?`<h4>Penanda tangan surat</h4><div class="sfrm" style="margin-top:8px">${[['ketua','Ketua Pelaksana'],['sek','Sekretaris'],['dkm','Ketua DKM Al-Muslimin'],['rw','Ketua RW 08']].map(([k,l])=>`<label>${l}<input data-ttd="${k}" value="${esc(TTD[k])}"></label>`).join('')}</div>`:''
+ $('sDraft').innerHTML=draft(SURAT.find(x=>x.id===SSEL)||SURAT[0])||'<p class="empty" style="font-family:Poppins,sans-serif">Belum ada surat. Sekretaris bisa membuat surat baru lewat Mode edit.</p>'}
+function tglP(s){return d0(s).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}
+function sigBlock(s){return`<div class="ttd2"><div>Ketua Pelaksana,<b>${esc(TTD.ketua)}</b></div><div>Sekretaris,<b>${esc(TTD.sek)}</b></div></div><div class="ttd2" style="margin-top:6px"><div style="grid-column:1/-1">Mengetahui,</div>${s.rw?'':'<div></div>'}<div${s.rw?'':' style="grid-column:1/-1"'}>Ketua DKM Al-Muslimin<b>${esc(TTD.dkm)}</b></div>${s.rw?`<div>Ketua RW 08<b>${esc(TTD.rw)}</b></div>`:''}</div>`}
+function letterHTML(s,to){if(!s)return'';const ac=s.acara?`<div class="lh ind">${[['Hari/tanggal',s.hari],['Pukul',s.pukul],['Tempat',s.tempat]].map(([a,b])=>`<span>${a}</span><span>: ${esc(b)}</span>`).join('')}</div>`:'';
+ return`${KOP}<div class="lhead"><div class="lh">${[['Nomor',s.no],['Lampiran',s.lamp||'-'],['Hal',s.hal]].map(([a,b])=>`<span>${a}</span><span>: ${esc(b)}</span>`).join('')}</div><span>Bandung, ${esc(tglP(s.tg))}</span></div>
+<p>Kepada Yth.<br>${esc(to)}<br>di tempat</p><p>Assalamu’alaikum warohmatullaahi wabarokaatuh</p><p class="jt">Segala puji hanya milik Allah Subhanahu wa Ta’ala, shalawat serta salam semoga selalu tercurah untuk Rasulullah Shallallahu ’alaihi wasallam, keluarga dan para sahabatnya serta pengikutnya sampai akhir zaman.</p><p class="jt">${esc(s.isi)}</p>${ac}${s.tutup?`<p class="jt">${esc(s.tutup)}</p>`:''}<p class="jt">Demikian surat ini kami sampaikan, semoga Allah Subhanahu wa Ta’ala selalu memberikan kelancaran serta kemudahan dan meridhoi niat baik kita semua. Aamiin ya Rabbal’alamin.</p><p>Wassalamu’alaikum warohmatullaahi wabarokaatuh</p>${sigBlock(s)}${s.kd==='SI'?`<div class="slip"><b>SURAT IZIN ORANG TUA</b><div style="display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:10px;align-items:end"><div><p>Dengan ini saya mengizinkan santri yang bernama:</p><div class="lh ind" style="margin-bottom:4px"><span>Nama</span><span>: ................................</span><span>Kelas</span><span>: ................................</span><span>No. WhatsApp</span><span>: ................................</span></div><p>untuk mengikuti kegiatan ${esc(s.hal.replace(/^Permohonan Izin Kegiatan\s*/i,''))}.</p></div><div style="text-align:center">Menyetujui,<br>Orang tua/wali<br><br><br>(..............................)</div></div></div>`:''}`}
+function draftTxt(s){if(!s)return'';return[`Nomor\t: ${s.no}`,`Lampiran\t: ${s.lamp||'-'}`,`Hal\t: ${s.hal}`,'',`Bandung, ${tglP(s.tg)}`,'','Kepada Yth.',s.tuj.split('\n')[0],'di tempat','','Assalamu’alaikum warohmatullaahi wabarokaatuh','','Segala puji hanya milik Allah Subhanahu wa Ta’ala, shalawat serta salam semoga selalu tercurah untuk Rasulullah Shallallahu ’alaihi wasallam, keluarga dan para sahabatnya serta pengikutnya sampai akhir zaman.','',s.isi,...(s.acara?['',`Hari/tanggal\t: ${s.hari}`,`Pukul\t: ${s.pukul}`,`Tempat\t: ${s.tempat}`]:[]),...(s.tutup?['',s.tutup]:[]),'','Demikian surat ini kami sampaikan, semoga Allah Subhanahu wa Ta’ala selalu memberikan kelancaran serta kemudahan dan meridhoi niat baik kita semua. Aamiin ya Rabbal’alamin.','','Wassalamu’alaikum warohmatullaahi wabarokaatuh','',`Ketua Pelaksana: ${TTD.ketua}`,`Sekretaris: ${TTD.sek}`,`Mengetahui, Ketua DKM Al-Muslimin: ${TTD.dkm}`,...(s.rw?[`Ketua RW 08: ${TTD.rw}`]:[])].join('\n')}
+function draft(s){return s?letterHTML(s,s.tuj.split('\n')[0]):''}
+
+
+/* ---------- lomba: juklak & juara ---------- */
+const LOMBA=[
+ {n:'Adzan',kelas:'Kelas 7–9 (ikhwan)',pj:'Fikrah',waktu:'Jumat, 12 Februari 2027 · 10.30',tempat:'Masjid utama',pel:'Peserta mengumandangkan adzan sesuai kaidah tajwid dan makharijul huruf.\nDurasi maksimal 3 menit.',tek:'Peserta tampil bergiliran sesuai nomor urut/daftar hadir.\nTanpa mikrofon/pengeras suara.',nilai:'Tajwid, suara, penghayatan, kekhusyukan',juara:['','','']},
+ {n:'MTQ',kelas:'Kelas 7–9',pj:'Fikrah',waktu:'Sabtu, 13 Februari 2027 · 09.30',tempat:'Masjid utama',pel:'Peserta membaca ayat Al-Qur’an tentang keutamaan bulan Ramadhan; ayat ditentukan panitia.\nDurasi maksimal 5 menit.',tek:'Juri menilai berdasarkan kriteria yang ditetapkan.',nilai:'Tajwid, fashohah, kelancaran, penghayatan',juara:['','','']},
+ {n:'Mewarnai',kelas:'Kelas 1–2',pj:'Fikrah',waktu:'Jumat, 12 Februari 2027 · 08.30',tempat:'Kelas masing-masing',pel:'Media kertas A4 dari panitia, tema "Ramadhan Ceria".\nPeserta membawa alat mewarnai dan papan dada/meja lipat.',tek:'Waktu pengerjaan 60 menit.',nilai:'Kerapihan, kreativitas, kesesuaian warna dengan tema',juara:['','','']},
+ {n:'Kaligrafi',kelas:'Kelas 3–4',pj:'Fikrah',waktu:'Jumat, 12 Februari 2027 · 09.30',tempat:'Kelas masing-masing',pel:'Tema ditentukan panitia. Kertas A4 dari panitia; peserta membawa alat mewarnai.',tek:'Waktu pengerjaan 60 menit.',nilai:'Keindahan, kreativitas, ketepatan huruf',juara:['','','']},
+ {n:'Cerdas cermat',kelas:'Kelas 5–9 (tim 3 orang)',pj:'Fikrah',waktu:'Ahad, 14 Februari 2027 · 08.00',tempat:'Aula',pel:'Materi pengetahuan agama Islam dan bulan Ramadhan.\nBabak penyisihan dan final di hari yang sama.',tek:'Tiap babak 2 sesi: sesi 1 tiap kelompok 10 pertanyaan, sesi 2 rebutan 10 pertanyaan.\nKisi-kisi: Juz Amma, sifat Allah, bacaan dan rukun salat, puasa, zakat, rukun iman dan Islam, hukum tajwid, Khulafaur Rasyidin, kisah nabi, doa sehari-hari, bahasa Arab.',nilai:'Jumlah jawaban benar',juara:['','','']},
+ {n:'Tahfidz',kelas:'Kelas 4–9',pj:'Fikrah',waktu:'Sabtu, 13 Februari 2027 · 08.00',tempat:'Masjid utama',pel:'Hafalan diuji acak; surat wajib dan surat pilihan ditentukan panitia.\nWaktu maksimal 5 menit per peserta.',tek:'Peserta bergiliran sesuai nomor urut; pertanyaan diambil dari amplop pilihan peserta.\nPengurangan nilai bila ada kesalahan hafalan. Penilaian disamakan untuk semua kelas.',nilai:'Kelancaran, tajwid, makharijul huruf',juara:['','','']},
+ {n:'Da’i',kelas:'Kelas 3, 4, dan 9',pj:'Fikrah',waktu:'Sabtu, 13 Februari 2027 · 10.30',tempat:'Aula',pel:'Ceramah singkat bertema Ramadhan (puasa, zakat, keutamaan ibadah).\nDurasi maksimal 7 menit.',tek:'Boleh memakai teks sebagai panduan, tidak membaca penuh.\nTanpa mikrofon.',nilai:'Isi ceramah, kefasihan, ekspresi, penguasaan materi',juara:['','','']},
+ {n:'Puisi',kelas:'Kelas 9',pj:'Fikrah',waktu:'Sabtu, 13 Februari 2027 · 10.30',tempat:'Aula',pel:'Puisi bertema Ramadhan.',tek:'Tampil bergiliran.',nilai:'Penghayatan, vokal, ekspresi',juara:['','','']},
+ {n:'Fashion show',kelas:'Kelas 1–2 dan 7–9',pj:'Fikrah',waktu:'Ahad, 14 Februari 2027 · 10.00',tempat:'Aula',pel:'Busana muslim yang sopan dan sesuai syariat.\nTiap kelas maksimal 5 peserta.',tek:'Tampil satu per satu, maksimal 2 menit per peserta; nasyid disediakan panitia. Penilaian dibedakan per jenjang.',nilai:'Busana, ekspresi, kepercayaan diri',juara:['','','']},
+ {n:'Short movie',kelas:'Kelas 7–9 (per kelas)',pj:'Fikrah + Kreatif',waktu:'Ahad, 14 Februari 2027 · 11.00',tempat:'Aula',pel:'Film pendek 5–10 menit, boleh bertema Ramadhan (NAWA).',tek:'File dikumpulkan ke panitia sebelum hari-H; diputar saat puncak acara.',nilai:'Pesan, kreativitas, sinematografi',juara:['','','']},
+ {n:'Karaoke religi',kelas:'Umum',pj:'Fikrah',waktu:'Ahad, 14 Februari 2027 · 12.00',tempat:'Aula',pel:'Terbuka untuk umum sebagai hiburan puncak acara.',tek:'Lagu religi pilihan peserta.',nilai:'Vokal dan penampilan',juara:['','','']}
+];
+const LF=[['kelas','Peserta'],['pj','Penanggung jawab'],['waktu','Waktu'],['tempat','Tempat'],['pel','Petunjuk pelaksanaan'],['tek','Petunjuk teknis'],['nilai','Kriteria penilaian']];
+function vJuklak(){return`<p class="note" style="margin:0 0 10px">Disusun dari Juklak & Juknis Lomba 1446 H; jadwal sudah disesuaikan dengan rundown 12–14 Februari 2027.</p><div class="lgrid">${LOMBA.map((l,i)=>`<div class="doc" style="margin:0"><h4>${EDIT?inp(l.n,`data-lm="${i}" data-f="n" aria-label="Nama lomba" style="font-weight:700"`):(i+1)+'. Lomba '+esc(l.n)}</h4><dl>${LF.map(([k,lb])=>`<dt>${lb}</dt><dd>${EDIT?(k==='pel'||k==='tek'?`<textarea data-lm="${i}" data-f="${k}" aria-label="${lb}">${esc(l[k])}</textarea>`:inp(l[k],`data-lm="${i}" data-f="${k}" aria-label="${lb}"`)):esc(l[k])}</dd>`).join('')}</dl>${EDIT?`<div class="add"><button class="lnk red" type="button" data-lmx="${i}">Hapus lomba</button></div>`:''}</div>`).join('')}</div>${EDIT?'<div class="add"><button class="btn ghost" type="button" data-lmadd="1">Tambah lomba</button></div>':''}`}
+function vJuara(){return`<table class="t stack"><thead><tr><th>Lomba</th><th>Peserta</th><th>Juara 1</th><th>Juara 2</th><th>Juara 3</th></tr></thead><tbody>${LOMBA.map((l,i)=>`<tr><td><b>${esc(l.n)}</b></td><td>${esc(l.kelas)}</td>${[0,1,2].map(j=>`<td>${EDIT?inp(l.juara[j],`data-jr="${i}:${j}" aria-label="Juara ${j+1} ${esc(l.n)}"`):l.juara[j]?esc(l.juara[j]):'<span class="empty">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Diisi tim Fikrah setelah penjurian; ikut tercetak di LPJ dan sertifikat.</p>`}
+
+/* ---------- cetak ---------- */
+const KOP=`<div class="kop"><img class="lg" src="logo.webp" alt="Logo HARISMA"><div><b>HIMPUNAN REMAJA ISLAM MASJID AL-MUSLIMIN</b><b>( H A R I S M A )</b><small>Jalan Mengger Girang IV No. 8, Pasirluyu, Regol, Kota Bandung, 40254</small><small>e-mail: remajamanufal@gmail.com · telepon 0851-6117-0734</small></div><span></span></div>`;
+const PDOC={kajian:[['rd','Rundown'],['tor','TOR pengisi'],['lg','Logistik']],lomba:[['rd','Rundown'],['jk','Juklak & juknis'],['jr','Daftar juara'],['lg','Logistik']],kulsub:[['jp','Jadwal pengisi'],['kel','Pembagian kelompok & mentor'],['ps','Lembar presensi santri'],['rk','Rekap kehadiran']],takjil:[['tj','Jadwal takjil & piket']],berbagi:[['rd','Rundown']],tarawih:[['tw','Jadwal imam & petugas']],mabit:[['rd','Rundown'],['tor','TOR pengisi'],['lg','Logistik']],bukber:[['lg','Logistik']],kreatif:[['kt','Jadwal konten']],logistik:[['lga','Rekap logistik (checklist)']],tarling:[['lg','Logistik']]};
+const pg=(x,cls='')=>`<div class="paper ${cls}">${x}</div>`;
+const ttl=(t,s)=>`<h1>${esc(t)}</h1>${s?`<p class="c">${esc(s)}</p>`:''}`;
+const tbl=(head,rows,num=[])=>`<table><thead><tr>${head.map((h,i)=>`<th${num.includes(i)?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${num.includes(i)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sign=(a,b)=>`<div class="ttd2" style="margin-top:28px"><div>${a[0]}<b>${esc(a[1])}</b></div><div>${b[0]}<b>${esc(b[1])}</b></div></div>`;
+const multi=s=>esc(s).replace(/\n/g,'<br>');
+function openPrint(title,pages){$('pTitle').textContent=title;$('pPages').innerHTML=pages;$('printOv').classList.add('on');$('printOv').scrollTop=0;document.body.style.overflow='hidden';$('pClose').focus()}
+function closePrint(){$('printOv').classList.remove('on');document.body.style.overflow=''}
+function logRows(L){return L.map((l,i)=>[i+1,esc(l.b),esc(l.j),esc(l.s),esc(l.p),l.c?rp(l.c):'–','<span class="ck"></span>'])}
+function printDoc(k){const p=PROGS.find(x=>x.id===PID),T=`${p.n} · Ramadhan 1448 H`;let out='',title='';if(!ROLE&&['kel','ps','rk'].includes(k)){openPrint('Data santri',pg(KOP+'<p>Masuk dengan kode panitia untuk mencetak data santri.</p>'));return}
+ if(k==='rd'){title='Rundown '+p.n;out=pg(KOP+ttl('RUNDOWN '+p.n.toUpperCase(),'Kegiatan Ramadhan 1448 H · '+p.d)+RD[p.id].map(d=>`<h3>${esc(d.l)}</h3>`+tbl(['Waktu','Acara','PJ','Keterangan'],d.rows.map(r=>r.map(esc)))).join('')+sign(['Ketua Tim '+TIM[p.t]+',','(..............................)'],['Ketua Pelaksana,',TTD.ketua]))}
+ else if(k==='tor'){title='TOR '+p.n;out=TOR[p.id].map(t=>pg(KOP+ttl('TERM OF REFERENCE (TOR)',t.judul)+tbl(['Hal','Keterangan'],TORF.map(([f,l])=>[l,multi(t[f])]))+`<p class="jt">Atas kesediaan Ustadz/Ustadzah/Kakak sebagai pengisi acara, kami ucapkan jazakumullahu khairan.</p>`+sign(['Narahubung,',t.kontak],['Ketua Pelaksana,',TTD.ketua]))).join('')}
+ else if(k==='lg'){title='Logistik '+p.n;const L=LOG.filter(l=>l.k===p.id);out=pg(KOP+ttl('DAFTAR KEBUTUHAN LOGISTIK',T)+tbl(['No','Barang','Jumlah','Sumber','PJ','Perkiraan biaya','✓'],logRows(L),[2,5])+`<p><b>Total perkiraan biaya: ${rp(L.reduce((s,l)=>s+(+l.c||0),0))}</b></p>`)}
+ else if(k==='lga'){title='Rekap logistik';out=pg(KOP+ttl('REKAP KEBUTUHAN LOGISTIK','Seluruh kegiatan Ramadhan 1448 H')+PROGS.filter(x=>LOG.some(l=>l.k===x.id)).map(x=>{const L=LOG.filter(l=>l.k===x.id);return`<h3>${esc(x.n)} · Tim ${esc(TIM[x.t])}</h3>`+tbl(['No','Barang','Jumlah','Sumber','PJ','Perkiraan biaya','✓'],logRows(L),[2,5])}).join('')+`<p><b>Total perkiraan biaya: ${rp(LOG.reduce((s,l)=>s+(+l.c||0),0))}</b></p>`)}
+ else if(k==='jk'){title='Juklak & juknis lomba';out=pg(KOP+ttl('PETUNJUK PELAKSANAAN (JUKLAK) DAN PETUNJUK TEKNIS (JUKNIS)','Lomba Menyambut Ramadhan 1448 H')+LOMBA.map((l,i)=>`<h3>${i+1}. LOMBA ${esc(l.n.toUpperCase())} (${esc(l.pj)})</h3><p><i>Peserta:</i> ${esc(l.kelas)} · <i>Waktu:</i> ${esc(l.waktu)} · <i>Tempat:</i> ${esc(l.tempat)}</p><p><b>Petunjuk pelaksanaan</b></p><ul>${l.pel.split('\n').map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Petunjuk teknis</b></p><ul>${l.tek.split('\n').map(x=>`<li>${esc(x)}</li>`).join('')}<li>Penilaian: ${esc(l.nilai)}.</li></ul>`).join(''))}
+ else if(k==='jr'){title='Daftar juara lomba';out=pg(KOP+ttl('DAFTAR JUARA LOMBA','Lomba Menyambut Ramadhan 1448 H')+tbl(['No','Lomba','Peserta','Juara 1','Juara 2','Juara 3'],LOMBA.map((l,i)=>[i+1,esc(l.n),esc(l.kelas),...l.juara.map(j=>esc(j)||'')]))+sign(['Ketua Tim Fikrah,','(..............................)'],['Ketua Pelaksana,',TTD.ketua]))}
+ else if(k==='jp'){title='Jadwal pengisi kulsub';out=pg(KOP+ttl('JADWAL PENGISI KULIAH SUBUH','Ramadhan 1448 H · Masjid Al-Muslimin')+tbl(['Hari/tanggal','Moderator','Pemateri','Materi'],KDAYS.map(d=>{const m=MAT.find(x=>x.d===d);return[esc(HARI[d0(d).getDay()]+', '+d0(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})),esc(m?m.m:''),esc(m?m.p:''),esc(m?m.j:'')]}))+`<p>Jumat libur. Ahad diisi sesi games.</p>`)}
+ else if(k==='kel'){title='Pembagian kelompok kulsub';const G=[...new Set(SANTRI.map(s=>s.g))].sort();const sec=jk=>{const gs=G.filter(g=>g.startsWith(jk));if(!gs.length)return'';const mx=Math.max(...gs.map(g=>SANTRI.filter(s=>s.g===g).length));return`<h3 class="c">${jk}</h3>`+tbl(gs.map(g=>`${esc(g)}<br><small>Mentor: ${esc((MENTOR.find(m=>m.g===g)||{}).n||'-')}</small>`),Array.from({length:mx},(_,i)=>gs.map(g=>{const s=SANTRI.filter(x=>x.g===g)[i];return s?`${esc(s.n)} (${s.k})`:''})))};out=pg(KOP+ttl('PEMBAGIAN KELOMPOK DAN MENTOR KULSUB','Ramadhan 1448 H')+sec('Ikhwan')+sec('Akhwat')+`<p>Kelompok dibagi menurut kelas dan kelancaran membaca. Target hafalan: kelas kecil Juz 30, kelas besar 1 surat panjang.</p>`)}
+ else if(k==='ps'){title='Lembar presensi kulsub';const ds=KDAYS.slice(0,13);out=pg(KOP+ttl('LEMBAR PRESENSI KULIAH SUBUH','Ramadhan 1448 H · H = hadir, I = izin, S = sakit, A = alpa')+`<table style="font-size:9.5pt"><thead><tr><th>No</th><th>Nama</th><th>Kls</th><th>Kel.</th>${ds.map(d=>`<th class="c">${d0(d).getDate()}/${d0(d).getMonth()+1}</th>`).join('')}</tr></thead><tbody>${SANTRI.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.n)}</td><td>${s.k}</td><td>${esc(s.g)}</td>${ds.map(d=>`<td class="c">${PRES[d]&&PRES[d][s.id]||''}</td>`).join('')}</tr>`).join('')}</tbody></table><p>Kolom yang sudah terisi di tracker ikut tercetak; sisanya untuk diisi manual.</p>`)}
+ else if(k==='rk'){title='Rekap kehadiran kulsub';const ds=KDAYS.filter(d=>PRES[d]);out=pg(KOP+ttl('REKAP KEHADIRAN KULIAH SUBUH','Dari '+ds.length+' hari presensi')+tbl(['No','Nama','Kelompok','Hadir','Izin','Sakit','Alpa','%'],SANTRI.map((s,i)=>{const c=v=>ds.filter(d=>PRES[d][s.id]===v).length;return[i+1,esc(s.n),esc(s.g),c('H'),c('I'),c('S'),c('A'),ds.length?Math.round(c('H')/ds.length*100)+'%':'–']}),[3,4,5,6,7])+`<h3>Kehadiran mentor dan panitia</h3>`+tbl(['Nama','Peran','Hadir'],[...MENTOR.map(m=>[m.n,'Mentor '+m.g]),...PKUL.map(n=>[n,'Panitia Fikrah'])].map(([n,r])=>{const d2=KDAYS.filter(d=>HPAN[d]);return[esc(n),esc(r),d2.filter(d=>HPAN[d][n]).length+'/'+d2.length]}),[2]))}
+ else if(k==='tj'){title='Jadwal takjil';out=pg(KOP+ttl('JADWAL TAKJIL DAN PIKET PANITIA','Ramadhan 1448 H · piket standby pukul 15.30')+tbl(['Ramadhan ke-','Tanggal','Penyedia takjil','Divisi piket','Petugas','Hadir'],TAKJIL.map((x,i)=>[i+1,esc(fL(x.d)),esc(x.rt),esc(x.div),esc(x.p.map(q=>q.n).join(', ')),x.p.some(q=>q.h!==null)?x.p.filter(q=>q.h).length+'/'+x.p.length:''])))}
+ else if(k==='tw'){title='Jadwal tarawih';out=pg(KOP+ttl('JADWAL IMAM DAN PETUGAS TARAWIH','Ramadhan 1448 H · Masjid Al-Muslimin')+tbl(['Malam','Tanggal','Imam','Doa','Kamilin','Penghitung','Imam bertugas'],TARAWIH.map((x,i)=>[i+1,esc(fD(x.d)),esc(x.im),...x.pt.map(q=>esc(q.n)),x.act?esc(x.act)+(x.act===x.im?'':' (pengganti)'):''])))}
+ else if(k==='kt'){title='Jadwal konten';out=pg(KOP+ttl('JADWAL KONTEN MEDIA SOSIAL','Tim Kreatif · Ramadhan 1448 H')+tbl(['Tanggal','Platform','Format','Konten','PJ','Status'],[...KONTEN].sort((a,b)=>a.tg.localeCompare(b.tg)).map(x=>[esc(fL(x.tg)),esc(x.pl),esc(x.f),esc(x.j),esc(x.p),esc(x.s)])))}
+ openPrint(title,out)}
+function printSurat(id){const s=SURAT.find(x=>x.id===id)||SURAT.find(x=>x.id===SSEL);if(!s)return;const to=s.tuj.split('\n').map(x=>x.trim()).filter(Boolean);openPrint(`Surat ${s.no} · ${to.length} lembar`,to.map(t=>pg(`<div class="letter" style="box-shadow:none;border:0;padding:0;background:none">${letterHTML(s,t)}</div>`,'ltr')).join(''))}
+
+/* ---------- LPJ ---------- */
+const LPJ={tema:'NAWA',tag:'Niat, Aksi, Wujudkan Amal',tgl:'2027-03-31',umum:'(nama Ketua Umum HARISMA)',
+ latar:'Bulan Ramadhan bagi umat Islam sangatlah penting. Bulan suci ini menawarkan berlipat-lipat pahala dan ampunan, sehingga selalu dinanti dan menjadi penyemangat untuk lebih rajin beribadah serta meningkatkan ketakwaan.\nRamadhan juga menjadi ajang bagi anggota HARISMA untuk meningkatkan ukhuwah Islamiyah. Kegiatan Ramadhan menjadi media silaturahmi antara panitia dengan DKM, guru dan santri Madrasah Nuurul Falaah, serta masyarakat sekitar.\nPada tahun ini HARISMA kembali mengisi Ramadhan dengan kegiatan rutin seperti takjil dan kuliah subuh, serta kegiatan khusus seperti kajian, lomba, MABIT, buka bersama, dan Ramadhan berbagi bagi kaum dhuafa dan anak yatim.',
+ landasan:'Program kerja Himpunan Remaja Islam Masjid Al-Muslimin Tahun 2026/1448 H.',
+ tujuan:'Meningkatkan keimanan dan ketakwaan kepada Allah SWT, menjaga ukhuwah Islamiyah antarpanitia, membangun perilaku mandiri dan percaya diri dalam kebaikan, serta meningkatkan kepedulian dengan membantu memenuhi kebutuhan warga.',
+ evUmum:'Koordinasi antardivisi perlu ditingkatkan.\nPembagian jobdesk perlu konsisten agar tidak terjadi double job.',
+ rekUmum:'Konsep kegiatan dimatangkan lebih awal.\nKoordinasi panitia dibuat lebih jelas lewat tracker.',
+ penutup:'Syukur Alhamdulillah atas segala puji bagi Allah Subhanahu wa Ta’ala yang telah melimpahkan rahmat serta hidayah-Nya sehingga laporan ini dapat diselesaikan. Besar harapan kami semoga laporan ini dapat menjadi bahan pertimbangan dan evaluasi bagi pengurus dan anggota HARISMA pada periode mendatang, agar pelaksanaan kegiatan serupa bisa lebih baik.',
+ keg:{},ev:{}};
+const LPJTIM=[['ketua','Ketua Pelaksana'],['sek','Sekretaris'],['bend','Bendahara'],['fikrah','Tim Fikrah (Kulsub & Lomba)'],['atha','Tim Atha (Takjil & Berbagi)'],['qudwah','Tim Qudwah (Kajian & Tarawih)'],['widad','Tim Widad (MABIT & Bukber)'],['khidmah','Tim Khidmah (Kreatif & Logistik)']];
+let LTAB='umum';
+function kegDesc(p){const base={kulsub:'Kuliah subuh dilaksanakan setiap hari selama Ramadhan kecuali Jumat, diawali pembukaan oleh MC, tilawah, lalu pematerian dan hafalan berkelompok bersama mentor. Hari Ahad diisi sesi games.',takjil:'Panitia menetapkan jadwal takjil kepada warga RW 08 per RT, dengan piket panitia per divisi setiap hari mulai pukul 15.30.',tarawih:'Panitia menjadwalkan imam serta petugas doa, kamilin, dan penghitung setiap malam.'}[p.id];
+ if(base)return base;const r=RD[p.id];return`${p.n} dilaksanakan pada ${p.d} di Masjid Al-Muslimin.${r?' Rangkaian acara: '+r.flatMap(d=>d.rows.map(x=>x[1])).slice(0,6).join('; ')+'.':''}`}
+function renderLPJ(){EDIT=MODE&&can('lpj');const KEU=keuData();const keu=KEU.masuk.reduce((s,x)=>s+x[1],0),out=KEU.keluar.reduce((s,x)=>s+x[3],0),evDone=LPJTIM.filter(([k])=>(LPJ.ev[k]||{}).e).length;
+ $('lStats').innerHTML=`<div><b>${PROGS.length}</b><span>kegiatan dilaporkan</span></div><div><b>${rp(keu)}</b><span>total pemasukan</span></div><div><b>${rp(out)}</b><span>total pengeluaran</span></div><div><b>${rp(keu-out)}</b><span>saldo</span></div><div class="${evDone<LPJTIM.length?'warn':''}"><b>${evDone}/${LPJTIM.length}</b><span>evaluasi tim terisi</span></div>`;
+ const T=[['umum','Sampul & pendahuluan'],['keg','Pelaksanaan kegiatan'],['ev','Evaluasi'],['keu','Laporan bendahara']];
+ $('lTabs').innerHTML=T.map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===LTAB}" data-lt="${k}">${l}</button>`).join('');
+ const ro=!EDIT,ta=(k,v,l,o='')=>ro?`<div class="doc" style="margin:0"><h4>${l}</h4><p class="pre" style="margin:6px 0 0;white-space:pre-wrap">${esc(v)}</p></div>`:`<label>${l}<textarea data-lp="${k}" ${o}>${esc(v)}</textarea></label>`;
+ let b='';
+ if(LTAB==='umum')b=`<div class="lsec">${ro?`<div class="doc" style="margin:0"><dl><dt>Tema</dt><dd>${esc(LPJ.tema)} · “${esc(LPJ.tag)}”</dd><dt>Tanggal LPJ</dt><dd>${esc(fL(LPJ.tgl))}</dd><dt>Ketua Umum HARISMA</dt><dd>${esc(LPJ.umum)}</dd></dl></div>`:`<div class="lgrid"><label>Tema<input data-lp="tema" value="${esc(LPJ.tema)}"></label><label>Tagline<input data-lp="tag" value="${esc(LPJ.tag)}"></label><label>Tanggal LPJ<input type="date" data-lp="tgl" value="${esc(LPJ.tgl)}"></label><label>Ketua Umum HARISMA<input data-lp="umum" value="${esc(LPJ.umum)}"></label></div>`}${ta('latar',LPJ.latar,'A. Latar belakang')}${ta('landasan',LPJ.landasan,'B. Landasan kegiatan','style="min-height:60px"')}${ta('tujuan',LPJ.tujuan,'D. Tujuan dan sasaran')}${ta('penutup',LPJ.penutup,'Bab IV Penutup')}${ta('pan',panTxt(),'Lampiran 1 · Susunan kepanitiaan (satu jabatan per baris, format Jabatan: Nama)')}<p class="note">C. Bentuk kegiatan terisi otomatis dari daftar kegiatan.</p></div>`;
+ if(LTAB==='keg')b=`<div class="lsec">${PROGS.map(p=>{const v=LPJ.keg[p.id]??kegDesc(p);return ro?`<div class="doc" style="margin:0"><h4>${esc(p.n)}</h4><p style="margin:6px 0 0">${esc(v)}</p></div>`:`<label>${esc(p.n)} · ${esc(p.d)}<textarea data-lk2="${p.id}">${esc(v)}</textarea></label>`}).join('')}<p class="note">Draf deskripsi dibuat otomatis dari tanggal dan rundown tiap kegiatan; tim tinggal menyesuaikan dengan yang benar-benar terjadi (jumlah peserta, pengisi, kendala).</p></div>`;
+ if(LTAB==='ev')b=`<div class="lsec">${ta('evUmum',LPJ.evUmum,'A. Evaluasi umum (satu poin per baris)')}${ta('rekUmum',LPJ.rekUmum,'B. Rekomendasi umum (satu poin per baris)')}<h3 style="margin-top:8px">C. Evaluasi khusus per tim</h3>${LPJTIM.map(([k,l])=>{const e=LPJ.ev[k]||{e:'',r:''};const ro=!(MODE&&can('lpj.ev.'+k));return ro?`<div class="doc" style="margin:0"><h4>${l}</h4>${e.e?`<p class="pre" style="white-space:pre-wrap;margin:6px 0">${esc(e.e)}</p><p class="pre" style="white-space:pre-wrap;margin:0;color:var(--mut)">Rekomendasi: ${esc(e.r)}</p>`:'<p class="empty" style="margin:6px 0 0">Belum diisi.</p>'}</div>`:`<div class="lgrid"><label>${l}: evaluasi<textarea data-le="${k}" data-f="e">${esc(e.e)}</textarea></label><label>${l}: rekomendasi<textarea data-le="${k}" data-f="r">${esc(e.r)}</textarea></label></div>`}).join('')}</div>`;
+ if(LTAB==='keu')b=`<div class="two"><div><h3 style="margin-bottom:8px">A. Pemasukan</h3><table class="t"><tbody>${KEU.masuk.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="n">${rp(v)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${rp(keu)}</b></td></tr><tr><td>Pengeluaran</td><td class="n">${rp(out)}</td></tr><tr><td><b>Saldo</b></td><td class="n"><b>${rp(keu-out)}</b></td></tr></tbody></table></div><div><h3 style="margin-bottom:8px">B. Pengeluaran</h3><table class="t stack"><thead><tr><th>Tanggal</th><th>Keterangan</th><th class="n">Nominal</th></tr></thead><tbody>${KEU.keluar.map(x=>`<tr><td>${esc(fD(x[0]))}</td><td>${esc(x[1])}<br><small style="color:var(--mut)">${esc(pn(x[2]))}</small></td><td class="n">${rp(x[3])}</td></tr>`).join('')}</tbody></table></div></div><p class="note">Angka diambil langsung dari bagian Keuangan, TPOC, dan Donatur (status Diterima) di halaman utama tracker.${FIN?'':' Data keuangan belum termuat.'}</p>`;
+ $('lBody').innerHTML=b}
+function lpjPages(onlyB){const KEU=keuData();const pages=[],keu=KEU.masuk.reduce((s,x)=>s+x[1],0),out=KEU.keluar.reduce((s,x)=>s+x[3],0),yr=d0(LPJ.tgl).getFullYear();const li=s=>`<ul>${s.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;const par=s=>s.split('\n').filter(Boolean).map(x=>`<p class="jt">${esc(x)}</p>`).join('');
+ const bend=pg(KOP+`<h2>Lampiran 2<br>LAPORAN PERTANGGUNGJAWABAN BENDAHARA PANITIA</h2><p>Nota: terlampir</p><h3>A. Pemasukan</h3>`+tbl(['No','Pemasukan','Nominal'],[...KEU.masuk.map(([n,v],i)=>[i+1,esc(n),rp(v)]),['','<b>TOTAL</b>',`<b>${rp(keu)}</b>`],['','PENGELUARAN',rp(out)],['','<b>SALDO</b>',`<b>${rp(keu-out)}</b>`]],[2])+`<h3>B. Rincian donatur diterima</h3>`+tbl(['No','Donatur','Tim','Nominal'],KEU.donor.length?KEU.donor.map((d,i)=>[i+1,esc(d[0]),esc(d[1]),rp(d[2])]):[['','Belum ada donatur berstatus Diterima','','']],[3])+`<h3>C. Rincian pengeluaran</h3>`+tbl(['Tanggal','Keterangan','Kegiatan','Nominal'],KEU.keluar.map(x=>[esc(fL(x[0])),esc(x[1]),esc(pn(x[2])),rp(x[3])]),[3])+sign(['Bendahara,','Shakira Keyla P.'],['Ketua Pelaksana,',TTD.ketua]));
+ if(onlyB)return bend;
+ pages.push(pg(`<div class="cover"><div><div class="big">LAPORAN PERTANGGUNG JAWABAN<br>KEGIATAN RAMADHAN 1448 H</div><div class="tm">${esc(LPJ.tema)}</div><div class="tg">“${esc(LPJ.tag)}”</div></div><img class="lg2" src="logo.webp" alt="Logo HARISMA"><div><p>Disusun oleh:</p><p><b>PANITIA PELAKSANA<br>HIMPUNAN REMAJA ISLAM MASJID AL-MUSLIMIN</b></p><p><b>BANDUNG<br>${yr}</b></p></div></div>`,''));
+ pages.push(pg(KOP+`<h2>LEMBAR PENGESAHAN</h2><p class="c">Laporan ini disusun sebagai bentuk pertanggungjawaban atas terselesaikannya seluruh kegiatan yang dilaksanakan pada bulan Ramadhan 1448 H.</p><p class="c" style="margin-top:20px">Menyetujui,</p><div class="ttd2"><div style="grid-column:1/-1">Ketua Umum HARISMA<b>${esc(LPJ.umum)}</b></div></div><p class="c" style="margin-top:20px">Mengetahui,</p><div class="ttd2"><div>Ketua DKM Al-Muslimin<b>${esc(TTD.dkm)}</b></div><div>Ketua RW 08 Mengger Girang<b>${esc(TTD.rw)}</b></div><div>Ketua Pelaksana<b>${esc(TTD.ketua)}</b></div><div>Sekretaris Pelaksana<b>${esc(TTD.sek)}</b></div></div>`));
+ pages.push(pg(KOP+`<h2>KATA PENGANTAR</h2><p class="jt">Puji dan syukur selayaknya milik Allah SWT atas segala limpahan rahmat dan kasih sayang-Nya sehingga laporan ini dapat terselesaikan. Salawat serta salam senantiasa tercurah kepada Nabi Muhammad SAW. Melalui kesempatan ini, panitia menyampaikan terima kasih kepada rekan-rekan yang selalu memberikan semangat dan dukungan, baik moral maupun materil.</p><p class="jt">Ucapan terima kasih juga kami sampaikan kepada para donatur dan dermawan yang telah menyisihkan sebagian rezekinya untuk membantu program selama bulan Ramadhan. Semoga Allah Subhanahu wa Ta’ala menilainya sebagai ibadah dan amal jariyah.</p><p class="jt">Atas segala salah dan khilaf, kami mohon maaf. Semoga laporan ini bermanfaat bagi kita semua.</p><p style="text-align:right;margin-top:20px">Bandung, ${esc(tglP(LPJ.tgl))}<br>Ketua Panitia Ramadhan 1448 H</p><div class="ttd2"><div></div><div><b>${esc(TTD.ketua)}</b></div></div>`));
+ const toc=[['LEMBAR PENGESAHAN'],['KATA PENGANTAR'],['BAB I PENDAHULUAN'],['BAB II PELAKSANAAN KEGIATAN'],['BAB III EVALUASI'],['BAB IV PENUTUP'],['LAMPIRAN 1 SUSUNAN KEPANITIAAN'],['LAMPIRAN 2 LPJ BENDAHARA PANITIA'],['LAMPIRAN 3 DOKUMENTASI KEGIATAN']];
+ pages.push(pg(KOP+`<h2>DAFTAR ISI</h2><div class="toc">${toc.map(([t],i)=>`<div><span>${t}</span><span></span><span>${i+2}</span></div>`).join('')}</div><p style="margin-top:10px;font-size:10pt;color:#555">Nomor halaman menyesuaikan saat dicetak.</p>`));
+ pages.push(pg(KOP+`<h2>BAB I<br>PENDAHULUAN</h2><h3>A. Latar Belakang</h3>${par(LPJ.latar)}<h3>B. Landasan Kegiatan</h3>${par(LPJ.landasan)}<h3>C. Bentuk Kegiatan</h3><p>Kegiatan rutin selama Ramadhan:</p><ul>${PROGS.filter(p=>['kulsub','takjil','tarawih'].includes(p.id)).map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul><p>Kegiatan khusus yang dilaksanakan panitia:</p><ul>${PROGS.filter(p=>!['kulsub','takjil','tarawih','kreatif','logistik'].includes(p.id)).map(p=>`<li>${esc(p.n)} (${esc(p.d)})</li>`).join('')}</ul><h3>D. Tujuan dan Sasaran Kegiatan</h3>${par(LPJ.tujuan)}`));
+ pages.push(pg(KOP+`<h2>BAB II<br>PELAKSANAAN KEGIATAN</h2><h3>A. Kegiatan Ramadhan 1448 H</h3><p class="jt">Berbagai acara pada Ramadhan 1448 H dilaksanakan di Masjid Al-Muslimin dengan arahan dari pihak DKM, dihadiri guru dan santri Madrasah Nuurul Falaah, jamaah Masjid Al-Muslimin, dan warga RW 08 Mengger Girang. Susunan panitia terlampir.</p><h3>B. Deskripsi Pelaksanaan Kegiatan</h3>${PROGS.filter(p=>!['logistik'].includes(p.id)).map(p=>`<p><b>• ${esc(p.n)}</b></p><p class="jt" style="margin-left:14px">${esc(LPJ.keg[p.id]??kegDesc(p))}</p>`).join('')}${LOMBA.some(l=>l.juara[0])?`<h3>Daftar juara lomba</h3>`+tbl(['Lomba','Juara 1','Juara 2','Juara 3'],LOMBA.map(l=>[esc(l.n),...l.juara.map(esc)])):''}`));
+ pages.push(pg(KOP+`<h2>BAB III<br>EVALUASI</h2><p class="jt">Evaluasi merupakan bagian terpenting dalam pertanggungjawaban ini, karena dengan evaluasi dapat diketahui sejauh mana tingkat keberhasilan suatu kegiatan.</p><h3>A. Evaluasi Umum</h3>${li(LPJ.evUmum)}<h3>B. Rekomendasi Secara Umum</h3>${li(LPJ.rekUmum)}<h3>C. Evaluasi Khusus</h3>${LPJTIM.map(([k,l],i)=>{const e=LPJ.ev[k]||{};return`<p><b>${i+1}. ${esc(l)}</b></p><p style="margin-left:14px">• Evaluasi:</p>${li(e.e||'(belum diisi)')}<p style="margin-left:14px">• Rekomendasi:</p>${li(e.r||'(belum diisi)')}`}).join('')}`));
+ pages.push(pg(KOP+`<h2>BAB IV<br>PENUTUP</h2>${par(LPJ.penutup)}`));
+ pages.push(pg(KOP+`<h2>LAMPIRAN<br>Lampiran 1<br>SUSUNAN KEPANITIAAN</h2>`+tbl(['Jabatan','Nama'],panRows().map(([a,b])=>[esc(a),esc(b)]))));
+ pages.push(bend);
+ pages.push(pg(KOP+`<h2>Lampiran 3<br>DOKUMENTASI KEGIATAN</h2><p class="c">Foto dokumentasi tiap kegiatan diambil dari folder dokumentasi tim Kreatif.</p>`));
+ return pages.join('')}
+
+/* ---------- render & events ---------- */
+function all(){renderProg();renderPanel();renderSurat();renderLPJ()}
+function copyText(t,btn){const n=btn.parentNode.querySelector('[data-copied]')||$('sCopied');navigator.clipboard.writeText(t).then(()=>{n.textContent='Tersalin.'},()=>{n.textContent='Tidak bisa menyalin otomatis di pratinjau ini.'});setTimeout(()=>n.textContent='',2500)}
+document.querySelector('.mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m==='1';document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!EDIT)SEDIT=null;all()});
+$('prog').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PID=b.dataset.p;TAB=PROGS.find(p=>p.id===PID).tabs[0];DAY=0;renderProg();renderPanel()});
+$('panel').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset,p=PROGS.find(x=>x.id===PID);
+ if(D.pr){printDoc(D.pr);return}
+ if(D.lmx!==undefined){LOMBA.splice(+D.lmx,1)}
+ else if(D.lmadd){LOMBA.push({n:'Lomba baru',kelas:'',pj:'',waktu:'',tempat:'',pel:'',tek:'',nilai:'',juara:['','','']})}
+ else if(D.t){TAB=D.t;DAY=0}
+ else if(D.day)DAY=+D.day;
+ else if(D.rdadd)RD[PID][DAY].rows.push(['','','','']);
+ else if(D.rdx)RD[PID][DAY].rows.splice(+D.rdx,1);
+ else if(D.toradd)TOR[PID].push({judul:'Judul sesi',pengisi:'',waktu:'',tempat:'Masjid Al-Muslimin',sasaran:'',tujuan:'',materi:'',teknis:'',kontak:TIM[p.t]});
+ else if(D.torx)TOR[PID].splice(+D.torx,1);
+ else if(D.lgadd)LOG.push({id:'l'+Date.now(),k:PID,b:'',j:1,s:'Beli',p:TIM[p.t],st:'Belum',c:0});
+ else if(D.lgx)LOG.splice(LOG.findIndex(l=>l.id===D.lgx),1);
+ else if(D.ktadd)KONTEN.push({id:'k'+Date.now(),tg:'2027-02-10',pl:'Instagram',f:'Feed',j:'Konten baru',p:'Khidmah',s:'Ide'});
+ else if(D.ktx)KONTEN.splice(KONTEN.findIndex(k=>k.id===D.ktx),1);
+ else if(D.kd)KDAY=D.kd;
+ else if(D.kg)KGRP=D.kg;
+ else if(D.ps&&pe()){(PRES[KDAY]=PRES[KDAY]||{})[D.ps]=D.v}
+ else if(D.allh&&pe()){PRES[KDAY]=PRES[KDAY]||{};SANTRI.forEach(s=>PRES[KDAY][s.id]='H')}
+ else if(D.nsx){if(!pe())return;SANTRI.splice(SANTRI.findIndex(s=>s.id===D.nsx),1)}
+ else if(D.nsbulk){const lines=$('nsBulk').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return;const gs=MENTOR.map(m=>m.g);lines.forEach((ln,i)=>{const[n,k,g]=ln.split(/\t|;|,/).map(x=>x.trim());if(!n)return;const kk=parseInt(k)||'';const gg=gs.find(x=>x.toLowerCase()===String(g||'').toLowerCase())||gs[0]||'';SANTRI.push({id:'s'+Date.now().toString(36)+i,n,k:kk,g:gg,l:'Belum lancar',t:kk&&kk<=4?'Juz 30':'1 surat panjang'})})}
+ else if(D.mx!==undefined){MENTOR.splice(+D.mx,1)}
+ else if(D.madd){MENTOR.push({n:'',g:'Kelompok '+(MENTOR.length+1)})}
+ else if(D.nsadd){const n=$('nsN').value.trim();if(!n)return;const k=+$('nsK').value||'';SANTRI.push({id:'s'+Date.now().toString(36),n,k,g:$('nsG').value,l:$('nsL').value,t:k&&k<=4?'Juz 30':'1 surat panjang'})}
+ else if(D.hp&&pe()){const h=(HPAN[KDAY]=HPAN[KDAY]||{});h[D.hp]=!h[D.hp]}
+ else if(D.tj)TJ=+D.tj;
+ else if(D.tjp&&pe()){const q=TAKJIL[TJ].p[+D.tjp];q.h=q.h===true?false:true}
+ else if(D.tp&&pe()){const[i,j]=D.tp.split(':').map(Number);const q=TARAWIH[i].pt[j];q.h=q.h===true?false:true}
+ else if(D.copy==='rundown'){const d=RD[PID][DAY];copyText(`Rundown ${p.n} · ${d.l}\n`+d.rows.map(r=>`${r[0]}  ${r[1]}${r[2]?' (PJ: '+r[2]+')':''}${r[3]?' · '+r[3]:''}`).join('\n'),t);return}
+ else if(D.copy==='tor'){const x=TOR[PID][+D.i];copyText(`TERM OF REFERENCE\n${x.judul}\n\n`+TORF.map(([k,l])=>`${l}:\n${x[k]}`).join('\n\n')+`\n\nPanitia Ramadhan 1448 H HARISMA Masjid Al-Muslimin`,t);return}
+ else return;
+ renderPanel()});
+$('panel').addEventListener('input',e=>{const t=e.target,D=t.dataset;
+ if(D.rd!==undefined)RD[PID][DAY].rows[+D.rd][+D.c]=t.value;
+ else if(D.tor!==undefined)TOR[PID][+D.tor][D.f]=t.value;
+ else if(D.lg){const l=LOG.find(x=>x.id===D.lg);l[D.f]=D.f==='c'||D.f==='j'?t.value.replace(/\D/g,''):t.value}
+ else if(D.kt){const k=KONTEN.find(x=>x.id===D.kt);k[D.f]=t.value}
+ else if(D.lk){LK=t.value;renderPanel();return}
+ else if(D.ls){LS=t.value;renderPanel();return}
+ else if(D.tjf)TAKJIL[TJ][D.tjf]=t.value==='–'?'':t.value;
+ else if(D.tjn){const old=TAKJIL[TJ].p;TAKJIL[TJ].p=t.value.split(',').map(s=>s.trim()).filter(Boolean).map(n=>({n,h:(old.find(q=>q.n===n)||{h:null}).h}));return}
+ else if(D.tim!==undefined){const x=TARAWIH[+D.tim];if(x.act&&x.act===x.im)x.act=t.value;x.im=t.value}
+ else if(D.tag!==undefined){TARAWIH[+D.tag].act=t.value.trim()||'Diganti';return}
+ else if(D.tpn!==undefined){const[i,j]=D.tpn.split(':').map(Number);TARAWIH[i].pt[j].n=t.value}
+ else if(D.mg!==undefined){const m=MENTOR[+D.mg],o=m.g;m.g=t.value;SANTRI.forEach(s=>{if(s.g===o)s.g=t.value})}
+ else if(D.mn!==undefined){MENTOR[+D.mn].n=t.value}
+ else if(D.pkul){PKUL.splice(0,PKUL.length,...t.value.split(',').map(s=>s.trim()).filter(Boolean));return}
+ else if(D.mt!==undefined)MAT[+D.mt][D.f]=t.value;
+ else if(D.lm!==undefined)LOMBA[+D.lm][D.f]=t.value;
+ else if(D.jr!==undefined){const[a,b]=D.jr.split(':').map(Number);LOMBA[a].juara[b]=t.value}
+ else if(D.ta!==undefined){const x=TARAWIH[+D.ta];x.act=t.value==='(belum diisi)'?'':t.value==='Sesuai jadwal'?(x.im||'Sesuai jadwal'):'Diganti'}
+ else return;
+ if(t.tagName==='SELECT'){const id=document.activeElement&&document.activeElement.getAttribute('aria-label');renderPanel()}
+ else{const s=document.querySelector('.stats');if(s)s.innerHTML=stats(PROGS.find(p=>p.id===PID))}});
+function keepFocus(fn){const a=document.activeElement;let sel=null;if(a&&a.closest&&a.closest('#panel')){const ds=Object.entries(a.dataset);if(ds.length)sel=ds.map(([k,v])=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(v)}"]`).join('')}fn();if(sel){const n=$('panel').querySelector(sel);if(n)n.focus()}}
+$('panel').addEventListener('change',e=>{const D=e.target.dataset;if(D.tjn||D.pkul||D.mg!==undefined||D.mn!==undefined||D.tag!==undefined||D.tim!==undefined)setTimeout(()=>keepFocus(renderPanel),0)});
+$('sFil').addEventListener('change',e=>{SFIL=e.target.value;renderSurat()});
+$('sNew').addEventListener('click',()=>{SEDIT='new';renderSurat();$('sForm').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('sTbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sp){printSurat(b.dataset.sp);return}if(b.dataset.sv){SSEL=b.dataset.sv;renderSurat()}else if(b.dataset.se){SEDIT=b.dataset.se;SSEL=b.dataset.se;renderSurat()}});
+$('sForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sc){SEDIT=null;renderSurat()}else if(b.dataset.sd){SURAT.splice(SURAT.findIndex(s=>s.id===b.dataset.sd),1);SEDIT=null;SSEL=(SURAT[0]||{}).id;renderSurat()}});
+$('sForm').addEventListener('submit',e=>{e.preventDefault();const F=new FormData(e.target),o=Object.fromEntries(F.entries());
+ o.acara=!!o.acara;o.rw=!!o.rw;
+ if(SEDIT==='new'){const s={...o,id:'u'+Date.now(),no:nextNo(o.tg,o.kd)};SURAT.push(s);SSEL=s.id}else{const s=SURAT.find(x=>x.id===SEDIT);if(s.kd!==o.kd)s.no=s.no.replace(/\/[A-Z]+-HARISMA/,'/'+o.kd+'-HARISMA');Object.assign(s,o)}
+ SEDIT=null;renderSurat()});
+$('sCopy').addEventListener('click',e=>copyText(draftTxt(SURAT.find(x=>x.id===SSEL)),e.target));
+
+$('sPrint').addEventListener('click',()=>printSurat(SSEL));
+$('sTtd').addEventListener('input',e=>{const k=e.target.dataset.ttd;if(!k)return;TTD[k]=e.target.value;$('sDraft').innerHTML=draft(SURAT.find(x=>x.id===SSEL)||SURAT[0])||''});
+$('pClose').addEventListener('click',closePrint);
+$('printOv').addEventListener('keydown',e=>{if(e.key==='Escape')closePrint()});
+$('pGo').addEventListener('click',()=>{try{window.print()}catch(_){}});
+$('lPrint').addEventListener('click',()=>openPrint('LPJ Kegiatan Ramadhan 1448 H',lpjPages(false)));
+$('lPrintB').addEventListener('click',()=>openPrint('LPJ Bendahara',lpjPages(true)));
+$('lTabs').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;LTAB=b.dataset.lt;renderLPJ()});
+$('lBody').addEventListener('input',e=>{const t=e.target,D=t.dataset;if(D.lp)LPJ[D.lp]=t.value;else if(D.lk2)LPJ.keg[D.lk2]=t.value;else if(D.le){(LPJ.ev[D.le]=LPJ.ev[D.le]||{e:'',r:''})[D.f]=t.value}});
+$('lBody').addEventListener('change',()=>{const a=document.activeElement;renderLPJStatsOnly()});
+function renderLPJStatsOnly(){const evDone=LPJTIM.filter(([k])=>(LPJ.ev[k]||{}).e).length;const s=$('lStats').lastElementChild;if(s){s.className=evDone<LPJTIM.length?'warn':'';s.querySelector('b').textContent=evDone+'/'+LPJTIM.length}}
+
+/* ---------- keuangan & panitia dari halaman utama ---------- */
+let FIN=null;
+const pn=id=>(PROGS.find(p=>p.id===id)||{n:'Umum'}).n;
+function keuData(){const F=FIN||{keuangan:[],donors:[]},K=F.keuangan||[],don=(F.donors||[]).filter(d=>d.status==='Diterima'),sum=a=>a.reduce((s,x)=>s+(+x.nominal||0),0);
+ return{masuk:[['Donatur',sum(don)],['TPOC',sum(K.filter(x=>x.jenis==='tpoc'))],...K.filter(x=>x.jenis==='pemasukan').map(x=>[x.uraian||'Pemasukan lain',+x.nominal||0])],
+  keluar:K.filter(x=>x.jenis==='pengeluaran').sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal))).map(x=>[x.tanggal||'',x.uraian||'',x.kegiatan||'umum',+x.nominal||0]),
+  donor:don.map(d=>[d.nama,d.tim,+d.nominal||0])}}
+function panTxt(){if(LPJ.pan!=null)return LPJ.pan;const names=((FIN&&FIN.panitia)||[]).map(p=>p.nama).filter(Boolean);
+ return[`Penanggung jawab: ${LPJ.umum}`,`Ketua Pelaksana: ${TTD.ketua}`,`Sekretaris: ${TTD.sek}`,'Bendahara: Shakira Keyla P.',...['Fikrah','Atha','Qudwah','Widad','Khidmah'].map(t=>`Tim ${t}: `),names.length?`Anggota panitia: ${names.join(', ')}`:''].filter(Boolean).join('\n')}
+function panRows(){return panTxt().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i<0?['',l]:[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
+
+/* ---------- sinkron ke spreadsheet ---------- */
+const API_URL='https://script.google.com/macros/s/AKfycbxeqYMfZsCUEjSbzud-djHJN5ak6_4O7AarOjqWEfzIA4ssvJDckYg3YtmDuDaUMpg/exec';
+const REG={};
+const fill=(t,v)=>{if(Array.isArray(t))t.splice(0,t.length,...(Array.isArray(v)?v:[]));else{for(const k of Object.keys(t))delete t[k];Object.assign(t,v&&typeof v==='object'?v:{})}};
+for(const p of PROGS){const id=p.id;
+ if(RD[id])REG['rd.'+id]=[()=>RD[id],v=>{if(Array.isArray(v)&&v.length)RD[id]=v}];
+ if(TOR[id])REG['tor.'+id]=[()=>TOR[id],v=>{if(Array.isArray(v))TOR[id]=v}];
+ REG['log.'+id]=[()=>LOG.filter(l=>l.k===id),v=>{if(!Array.isArray(v))return;fill(LOG,[...LOG.filter(l=>l.k!==id),...v.map(l=>({...l,k:id}))])}]}
+REG.lomba=[()=>LOMBA,v=>fill(LOMBA,v)];
+REG['kulsub.santri']=[()=>({santri:SANTRI,mentor:MENTOR,pkul:PKUL}),v=>{if(!v)return;fill(SANTRI,v.santri);fill(MENTOR,v.mentor);fill(PKUL,v.pkul)}];
+REG['kulsub.pres']=[()=>PRES,v=>fill(PRES,v)];
+REG['kulsub.hpan']=[()=>HPAN,v=>fill(HPAN,v)];
+REG['kulsub.mat']=[()=>MAT,v=>fill(MAT,v)];
+REG.takjil=[()=>TAKJIL,v=>fill(TAKJIL,v)];
+REG.tarawih=[()=>TARAWIH,v=>fill(TARAWIH,v)];
+REG.konten=[()=>KONTEN,v=>fill(KONTEN,v)];
+REG.surat=[()=>({surat:SURAT,ttd:TTD}),v=>{if(!v)return;fill(SURAT,v.surat);Object.assign(TTD,v.ttd||{});if(!SURAT.some(s=>s.id===SSEL))SSEL=(SURAT[SURAT.length-1]||{}).id||null}];
+REG.lpj=[()=>{const{ev,...r}=LPJ;return r},v=>{if(!v)return;const ev=LPJ.ev;for(const k of Object.keys(LPJ))delete LPJ[k];Object.assign(LPJ,v,{ev,keg:v.keg||{}})}];
+for(const[k]of LPJTIM)REG['lpj.ev.'+k]=[()=>LPJ.ev[k]||{e:'',r:''},v=>{LPJ.ev[k]=v&&typeof v==='object'?v:{e:'',r:''}}];
+const PRIV=['kulsub.santri','kulsub.pres'];
+const snap=k=>JSON.stringify(REG[k][0]());
+const DEF={},SAVED={},VER={},INFL={};
+for(const k in REG){DEF[k]=snap(k);SAVED[k]=DEF[k];VER[k]=0}
+const dirty=k=>can(k)&&snap(k)!==SAVED[k];
+const pending=()=>Object.keys(REG).some(dirty);
+function setSync(t){$('sync').textContent=t}
+let TT=null;function notice(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(TT);TT=setTimeout(()=>t.hidden=true,6000)}
+let LATER=false;
+function safeRender(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!a.closest('#loginPanel')){LATER=true;return}LATER=false;all()}
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(LATER&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))safeRender()},0));
+function renderAuth(){$('who').innerHTML=ROLE?`<span class="rb">${esc(ROLE.label)}</span><button class="lnk" type="button" id="logout">Keluar</button>`:`<button class="lnk" type="button" id="loginBtn">Masuk panitia</button>`;
+ $('modeBox').hidden=!ROLE;if(!ROLE)MODE=false;document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.m==='1')===MODE))}
+function setRole(r){const was=ROLE&&ROLE.id;ROLE=r||null;if(was!==(ROLE&&ROLE.id))renderAuth()}
+async function loadDocs(first){try{const r=await fetch(API_URL+'?action=docs&key='+encodeURIComponent(KEY),{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error(j.error||'');
+ setRole(j.role);let ch=!!first;
+ for(const k in REG){const d=j.docs[k];if(!d||d.t<=VER[k]||INFL[k])continue;if(!first&&snap(k)!==SAVED[k])continue;REG[k][1](d.v);VER[k]=d.t;SAVED[k]=snap(k);ch=true}
+ if(ch)safeRender();setSync(pending()?'Belum tersimpan':'Tersinkron');return j}catch(e){setSync('Gagal memuat data');return null}}
+async function loadFin(){try{const r=await fetch(API_URL+'?action=get&key='+encodeURIComponent(KEY),{cache:'no-store'});const j=await r.json();if(j.ok){FIN={keuangan:j.keuangan||[],donors:j.donors||[],panitia:j.panitia||[]};renderLPJ()}}catch(e){}}
+let ST=null;function schedule(){clearTimeout(ST);ST=setTimeout(flush,900)}
+async function flush(){if(!ROLE)return;let err=false;
+ for(const k in REG){if(!dirty(k)||INFL[k])continue;const cur=snap(k);INFL[k]=1;setSync('Menyimpan…');
+  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'saveDoc',key:KEY,doc:k,data:JSON.parse(cur),base:VER[k]})});const j=await r.json();
+   if(j.ok){SAVED[k]=cur;VER[k]=j.t}
+   else if(j.conflict){REG[k][1](j.v);VER[k]=j.t;SAVED[k]=snap(k);notice(j.error);delete INFL[k];all()}
+   else{err=true;notice('Gagal menyimpan: '+(j.error||'coba lagi'))}}
+  catch(e){err=true;notice('Gagal menyimpan. Periksa koneksi internet; perubahan dicoba lagi otomatis.')}
+  finally{delete INFL[k]}}
+ if(pending()){setSync('Belum tersimpan');if(!err)schedule();else{clearTimeout(ST);ST=setTimeout(flush,15000)}}else setSync('Tersimpan')}
+['input','change','click'].forEach(ev=>document.addEventListener(ev,e=>{if(ROLE&&MODE&&!e.target.closest('#loginPanel,nav'))schedule()},true));
+addEventListener('beforeunload',e=>{if(ROLE&&pending()){e.preventDefault();e.returnValue=''}});
+$('who').addEventListener('click',e=>{if(e.target.id==='loginBtn'){$('loginPanel').hidden=false;$('kode').focus()}
+ else if(e.target.id==='logout'){if(pending()&&!window.confirm('Ada perubahan yang belum tersimpan. Tetap keluar?'))return;KEY='';try{localStorage.removeItem('harisma_kode')}catch(_){}setRole(null);
+  for(const k of PRIV){REG[k][1](JSON.parse(DEF[k]));VER[k]=0;SAVED[k]=snap(k)}all();loadDocs();loadFin()}});
+$('loginClose').addEventListener('click',()=>{$('loginPanel').hidden=true});
+$('login').addEventListener('submit',async e=>{e.preventDefault();const k=$('kode').value.trim();if(!k)return;$('loginInfo').textContent='Memeriksa kode…';const old=KEY;KEY=k;
+ const j=await loadDocs(true);if(!j||!j.role){KEY=old;$('loginInfo').textContent=j?'Kode tidak dikenali. Periksa lagi kode panitia kamu.':'Tidak bisa terhubung. Coba lagi.';return}
+ try{localStorage.setItem('harisma_kode',k)}catch(_){}$('kode').value='';$('loginPanel').hidden=true;$('loginInfo').textContent='';loadFin();notice('Masuk sebagai '+j.role.label+'. Pilih Mode edit untuk mengubah data.')});
+try{KEY=localStorage.getItem('harisma_kode')||''}catch(_){}
+renderAuth();all();setSync('Memuat…');loadDocs(true);loadFin();
+setInterval(()=>{if(!document.hidden&&!pending())loadDocs()},30000);
+
+}
+</script>
+</body>
+</html>
